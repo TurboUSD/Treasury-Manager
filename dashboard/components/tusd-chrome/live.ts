@@ -12,9 +12,10 @@ export const TUSD_ORIGIN = "https://turbousd.com";
 /*
  * The API is read from whichever host serves the site directly. Vercel redirects one of turbousd.com /
  * www.turbousd.com to the other, and a cross-origin fetch fails on a redirect (the 308 carries no CORS
- * header), so both are tried and the one that answers is remembered.
+ * header), so both are tried and the one that answers is remembered. turbousd.com serves directly today
+ * (www redirects to it), so it goes first: no failed request on every page load.
  */
-const API_ORIGINS = ["https://www.turbousd.com", "https://turbousd.com"];
+const API_ORIGINS = ["https://turbousd.com", "https://www.turbousd.com"];
 let apiOrigin: string | null = null;
 
 export interface TusdLive {

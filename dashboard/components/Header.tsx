@@ -1,36 +1,31 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { hardhat } from "viem/chains";
-import { useAccount } from "wagmi";
-import { FaucetButton, RainbowKitCustomConnectButton } from "~~/components/scaffold-eth";
 import { TusdHeader } from "~~/components/tusd-chrome";
-import { useTargetNetwork } from "~~/hooks/scaffold-eth";
+import { useWallet } from "~~/components/wallet/WalletProvider";
+
+// the wallet's menu belongs to the wallet stack: fetched with it, only once a wallet is connected
+const RainbowKitCustomConnectButton = dynamic(
+  () => import("~~/components/scaffold-eth/RainbowKitCustomConnectButton").then(m => m.RainbowKitCustomConnectButton),
+  { ssr: false },
+);
 
 /**
  * The same header as turbousd.com (menu, live ticker, AMI eye and treasury donut, Get ₸USD), with the
  * connected wallet's menu next to Get ₸USD once a wallet is connected. No section bar: the dashboard is one page.
  */
 export const Header = () => {
-  const { targetNetwork } = useTargetNetwork();
-  const isLocalNetwork = targetNetwork.id === hardhat.id;
   // No Connect button in the header: wallets connect where an action needs one (burn, checkout,
   // my orders). Once a wallet is connected, its address menu shows here so it can be switched or
   // disconnected.
-  const { isConnected } = useAccount();
+  const { ready, isConnected } = useWallet();
 
   return (
     <TusdHeader
       site={{ label: "₸USD Treasury", href: "/" }}
       Link={Link}
-      connect={
-        isConnected || isLocalNetwork ? (
-          <>
-            {isConnected && <RainbowKitCustomConnectButton />}
-            {isLocalNetwork && <FaucetButton />}
-          </>
-        ) : undefined
-      }
+      connect={ready && isConnected ? <RainbowKitCustomConnectButton /> : undefined}
     />
   );
 };
