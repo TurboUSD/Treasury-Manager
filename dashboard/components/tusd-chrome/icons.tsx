@@ -68,7 +68,7 @@ export function ExtArrow() {
 export const SOCIALS = [
   { key: "x", title: "X / Twitter", Icon: XIcon, href: "https://x.com/turbousd" },
   { key: "telegram", title: "Telegram", Icon: TelegramIcon, href: "https://t.me/turbo_usd" },
-  { key: "dexscreener", title: "DexScreener", Icon: DexScreenerIcon, href: "https://dexscreener.com/base/0x3d5e487b21e0569048c4d1a60e98c36e1b09db07" },
+  { key: "dexscreener", title: "DexScreener", Icon: DexScreenerIcon, href: "https://dexscreener.com/base/0xd013725b904e76394a3ab0334da306c505d778f8" },
   {
     key: "uniswap",
     title: "Uniswap",

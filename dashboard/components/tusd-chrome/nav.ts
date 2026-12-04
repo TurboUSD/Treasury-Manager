@@ -12,7 +12,7 @@ export const LINKS = {
   dashboard: "https://treasury.turbousd.com",
   telegram: "https://t.me/turbo_usd",
   x: "https://x.com/turbousd",
-  dexscreener: `https://dexscreener.com/base/${TUSD_ADDRESS}`,
+  dexscreener: `https://dexscreener.com/base/0xd013725b904e76394a3ab0334da306c505d778f8`,
   uniswap: "https://app.uniswap.org/swap?outputCurrency=0x3d5e487B21E0569048c4D1A60E98C36e1B09DB07&chain=base",
 };
 
