@@ -13,6 +13,7 @@ library Routes {
     address internal constant AMZNC = 0xb200000000000000000000d9192b6B456483C2E8;
     address internal constant NVDAC = 0xb20000000000000000000078ee7ce2fE4908108C;
     address internal constant MUC = 0xb200000000000000000000Fd2f87532B90095211;
+    address internal constant AAPLC = 0xb200000000000000000000C2e324d24d7eEcd1fb;
 
     // strategic tokens
     address internal constant DGUY = 0xe34356DCD3d7bb991248F322E4ec31B5d60Bc54e;
@@ -20,6 +21,7 @@ library Routes {
     address internal constant BLUECHIP = 0xB200000000000000000000cFbdF64a8706a94a01;
     address internal constant BASECAT = 0xB2000000000000000000004c27f6523082f41D01;
     address internal constant TEMU = 0xa4CCdeaeB02e574aaF89EB39bCa73169327dcCcc; // symbol "TE"
+    address internal constant IPOD = 0xA6af0cEa8FBC93E1eCcC00f1FdD9a0BBa251FeE1;
 
     // CL pools (Uniswap V3 / Aerodrome Slipstream)
     address internal constant POOL_WETH_USDC = 0xd0b53D9277642d899DF5C87A3966A349A798F224; // Uniswap V3 0.05%
@@ -28,16 +30,19 @@ library Routes {
     address internal constant POOL_DGUY_DCAT = 0xF935bB81ba4003c8a63E9A87Dd3dDED40f98cEF8; // Slipstream
     address internal constant POOL_WETH_NVDAC = 0xCe56168C09f4B7FCa30523822C48008705C01156; // Slipstream
     address internal constant POOL_USDC_MUC = 0x41e21950362B1014bC629252ecFFF8fcA5F1646C; // Slipstream
+    address internal constant POOL_USDC_AAPLC = 0xF5FCB9CDAFcE67d50AfEf298F88E709d2B946BA6; // Slipstream
 
     // V4 hooks (pool keys read from swaps on each pool)
     address internal constant HOOK_BLUECHIP = 0x3b2b979DF21036CEe51B8debB13100e2CB8DeaCC;
     address internal constant HOOK_BASECAT = 0x985C14BAa2a18316ffdA0aeFB3a632fAdfcA2AcC;
     address internal constant HOOK_TEMU = 0x5E320eA6278107968C119942E57d876c5F922AcC;
+    address internal constant HOOK_IPOD = 0xBDF938149ac6a781F94FAa0ed45E6A0e984c6544; // dynamic fee
 
     // what the V4 hooks take on top of the LP fee, for quoting: ~1% each, measured by test_owner_buys_every_route
     uint16 internal constant HOOK_FEE_BLUECHIP = 100;
     uint16 internal constant HOOK_FEE_BASECAT = 100;
     uint16 internal constant HOOK_FEE_TEMU = 100;
+    uint16 internal constant HOOK_FEE_IPOD = 100;
 
     function cl(address pool, address tokenOut) internal pure returns (RouteLib.Hop memory) {
         return RouteLib.Hop(RouteLib.Dex.CL, tokenOut, pool, 0, 0, address(0), false, 0);
@@ -87,5 +92,13 @@ library Routes {
         h[0] = cl(POOL_WETH_USDC, USDC);
         h[1] = cl(POOL_USDC_MUC, MUC);
         h[2] = v4(TEMU, 0, 200, HOOK_TEMU, false, HOOK_FEE_TEMU);
+    }
+
+    /// @notice WETH → USDC → AAPLc → IPOD (V4, dynamic fee)
+    function ipod() internal pure returns (RouteLib.Hop[] memory h) {
+        h = new RouteLib.Hop[](3);
+        h[0] = cl(POOL_WETH_USDC, USDC);
+        h[1] = cl(POOL_USDC_AAPLC, AAPLC);
+        h[2] = v4(IPOD, 0x800000, 200, HOOK_IPOD, false, HOOK_FEE_IPOD);
     }
 }

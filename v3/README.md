@@ -17,6 +17,7 @@ the TurboX collab's 2.5% strategic share, is spent the usual way with `buyStrate
 | BLUECHIP | WETH → NVDAc (Slipstream) → BLUECHIP (Uniswap V4) |
 | BASECAT | ETH → Basecat (Uniswap V4, native ETH pool) |
 | TEMU (TE) | WETH → USDC → MUc (Slipstream) → TEMU (Uniswap V4) |
+| IPOD | WETH → USDC → AAPLc (Slipstream) → IPOD (Uniswap V4, dynamic fee) |
 
 Pools and V4 pool keys are in `script/Routes.sol`. More tokens later with `addStrategicRoute`, no redeploy.
 
@@ -51,4 +52,4 @@ BASE_RPC_URL=https://mainnet.base.org forge test -vv
 Fork tests against Base. B20 tokens cannot run in a fork (their code is 0xef), so the tests replace them with a
 plain ERC20 holding the real balances of every pool that trades them; the smoke test on mainnet is the real check.
 
-Gas measured in the fork: buys 250k to 850k, rebalances 370k to 730k. AMI's 1.2M gas limit is enough; 1.5M gives margin.
+Gas measured in the fork: buys 250k to 1.05M (IPOD the highest), rebalances 370k to 730k. AMI should send these with a 1.5M gas limit.

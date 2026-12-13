@@ -11,7 +11,7 @@ interface IOldTreasury {
 
 /// @notice Deploys TreasuryManager v3 from the wallet that runs it (AMI's hot wallet), which stays owner for the
 ///         smoke test; ownership goes to turbousd.base.eth afterwards (treasury-v3.sh handover / accept).
-///         - the 5 routed strategic tokens: DGUY, DCAT, BLUECHIP, BASECAT, TEMU (entry price = price at deploy)
+///         - the 6 routed strategic tokens: DGUY, DCAT, BLUECHIP, BASECAT, TEMU, IPOD (entry price = price at deploy)
 ///         - the same operator as the v2 treasury (AMI's keeper), unless OPERATOR is set
 ///         - limits: the v2 defaults, which are also what the v2 treasury runs with today
 ///
@@ -32,6 +32,7 @@ contract DeployTreasuryV3 is Script {
         t.addStrategicRoute(Routes.BLUECHIP, Routes.bluechip(), 0, 0, ROUTE_SLIPPAGE_BPS);
         t.addStrategicRoute(Routes.BASECAT, Routes.basecat(), 0, 0, ROUTE_SLIPPAGE_BPS);
         t.addStrategicRoute(Routes.TEMU, Routes.temu(), 0, 0, ROUTE_SLIPPAGE_BPS);
+        t.addStrategicRoute(Routes.IPOD, Routes.ipod(), 0, 0, ROUTE_SLIPPAGE_BPS);
         if (operator != address(0)) t.setOperator(operator);
         vm.stopBroadcast();
 

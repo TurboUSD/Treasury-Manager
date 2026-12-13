@@ -2,8 +2,8 @@
 # TreasuryManager v3 on Base: deploy, smoke test, hand over, check.
 #
 #   ./treasury-v3.sh deploy     from AMI's hot wallet: deploys v3 (+ its two libraries), registers DGUY, DCAT,
-#                               BLUECHIP, BASECAT and TEMU with their routes, sets AMI's operator (the same as v2)
-#   ./treasury-v3.sh smoke      from AMI's hot wallet, still the owner: wraps 0.003 ETH into the treasury, buys
+#                               BLUECHIP, BASECAT, TEMU and IPOD with their routes, sets AMI's operator (the same as v2)
+#   ./treasury-v3.sh smoke      from AMI's hot wallet, still the owner: wraps 0.0035 ETH into the treasury, buys
 #                               0.0005 ETH of each token, sells half of each back (75% ₸USD kept, 25% USDC to the
 #                               owner), checks every step. The only real test of the tokenized-stock routes:
 #                               Base's B20 tokens cannot be run in a fork.
@@ -22,8 +22,8 @@ WETH=0x4200000000000000000000000000000000000006
 USDC=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913
 TUSD=0x3d5e487B21E0569048c4D1A60E98C36e1B09DB07
 NEW_OWNER=0x29c3246636977351B7F7238F77A873E62320799D # turbousd.base.eth (owner of the v2 treasury)
-TOKENS=(0xe34356DCD3d7bb991248F322E4ec31B5d60Bc54e 0x2e39d91ebbf9d032Fe119AEF84Be115F13DB5B0C 0xB200000000000000000000cFbdF64a8706a94a01 0xB2000000000000000000004c27f6523082f41D01 0xa4CCdeaeB02e574aaF89EB39bCa73169327dcCcc)
-NAMES=(DGUY DCAT BLUECHIP BASECAT TEMU)
+TOKENS=(0xe34356DCD3d7bb991248F322E4ec31B5d60Bc54e 0x2e39d91ebbf9d032Fe119AEF84Be115F13DB5B0C 0xB200000000000000000000cFbdF64a8706a94a01 0xB2000000000000000000004c27f6523082f41D01 0xa4CCdeaeB02e574aaF89EB39bCa73169327dcCcc 0xA6af0cEa8FBC93E1eCcC00f1FdD9a0BBa251FeE1)
+NAMES=(DGUY DCAT BLUECHIP BASECAT TEMU IPOD)
 SMOKE_EACH=500000000000000 # 0.0005 ETH
 
 [ -f "$ENVF" ] && source "$ENVF"
@@ -64,7 +64,7 @@ deploy() {
 check_setup() { # EXPECTED_OWNER
   [ "$(cast call $TREASURY_V3 'owner()(address)' -r $RPC)" = "$1" ] && pass "owner $1" || fail "owner"
   echo "   operator $(cast call $TREASURY_V3 'authorizedOperator()(address)' -r $RPC)"
-  for i in 0 1 2 3 4; do
+  for i in 0 1 2 3 4 5; do
     if [ "$(cast call $TREASURY_V3 'isRouted(address)(bool)' ${TOKENS[$i]} -r $RPC)" = "true" ]; then
       p=$(cast call $TREASURY_V3 'routedPriceUsd(address)(uint256,uint256)' ${TOKENS[$i]} -r $RPC | num | tr '\n' ' ')
       set -- $p
@@ -78,8 +78,8 @@ smoke() {
   ask_key "Private key of AMI's hot wallet (the v3 owner)"
   [ "$(cast call $TREASURY_V3 'owner()(address)' -r $RPC)" = "$ME" ] || { echo "This wallet is not the v3 owner."; exit 1; }
 
-  step "1. 0.003 ETH into the treasury as WETH"
-  local need=$(( SMOKE_EACH * 6 )) have
+  step "1. 0.0035 ETH into the treasury as WETH"
+  local need=$(( SMOKE_EACH * 7 )) have
   have=$(bal $WETH $TREASURY_V3)
   if [ "$have" -lt "$need" ]; then
     tx $WETH "deposit()" --value $(( need - have ))
@@ -88,7 +88,7 @@ smoke() {
   ! gt "$need" "$(bal $WETH $TREASURY_V3)" && pass "treasury holds $(cast from-wei $(bal $WETH $TREASURY_V3)) WETH" || fail "WETH in"
 
   step "2. Buying 0.0005 ETH of each token"
-  for i in 0 1 2 3 4; do
+  for i in 0 1 2 3 4 5; do
     local t=${TOKENS[$i]} b0 b1 q
     q=$(cast call $TREASURY_V3 'quoteRoute(address,uint256,bool)(uint256)' $t $SMOKE_EACH true -r $RPC | num)
     b0=$(bal $t $TREASURY_V3)
@@ -100,7 +100,7 @@ smoke() {
   done
 
   step "3. Selling half of each back (75% → ₸USD in the treasury, 25% → USDC to you)"
-  for i in 0 1 2 3 4; do
+  for i in 0 1 2 3 4 5; do
     local t=${TOKENS[$i]} b tu0 tu1 u0 u1
     b=$(bal $t $TREASURY_V3); gt "$b" 1 || { fail "${NAMES[$i]}: nothing to sell"; continue; }
     tu0=$(bal $TUSD $TREASURY_V3); u0=$(bal $USDC $ME)
@@ -111,7 +111,7 @@ smoke() {
   done
 
   step "4. Nothing stuck halfway"
-  for s in 0xb200000000000000000000d9192b6B456483C2E8:AMZNc 0xb20000000000000000000078ee7ce2fE4908108C:NVDAc 0xb200000000000000000000Fd2f87532B90095211:MUc $USDC:USDC; do
+  for s in 0xb200000000000000000000d9192b6B456483C2E8:AMZNc 0xb20000000000000000000078ee7ce2fE4908108C:NVDAc 0xb200000000000000000000Fd2f87532B90095211:MUc 0xb200000000000000000000C2e324d24d7eEcd1fb:AAPLc $USDC:USDC; do
     [ "$(bal ${s%%:*} $TREASURY_V3)" = "0" ] && pass "no ${s##*:} left in the treasury" || fail "${s##*:} left in the treasury"
   done
   [ "$(cast balance $TREASURY_V3 -r $RPC)" = "0" ] && pass "no loose ETH" || fail "loose ETH"
@@ -143,7 +143,7 @@ status() {
   echo "owner $(cast call $TREASURY_V3 'owner()(address)' -r $RPC)   pending $(cast call $TREASURY_V3 'pendingOwner()(address)' -r $RPC)"
   echo "WETH $(cast from-wei $(bal $WETH $TREASURY_V3))   ₸USD $(cast from-wei $(bal $TUSD $TREASURY_V3))"
   check_setup "$(cast call $TREASURY_V3 'owner()(address)' -r $RPC)"
-  for i in 0 1 2 3 4; do echo "   ${NAMES[$i]} held: $(cast from-wei $(bal ${TOKENS[$i]} $TREASURY_V3))"; done
+  for i in 0 1 2 3 4 5; do echo "   ${NAMES[$i]} held: $(cast from-wei $(bal ${TOKENS[$i]} $TREASURY_V3))"; done
 }
 
 case "${1:-}" in

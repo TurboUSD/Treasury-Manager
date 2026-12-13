@@ -239,11 +239,15 @@ library RouteLib {
         keyTokenIn; // the pool key is rebuilt from the currencies themselves
 
         uint256 value;
+        bool approved; // some tokens (e.g. IPOD) give Permit2 a fixed infinite allowance and refuse approve()
         if (cIn == address(0)) {
             IWETH9(weth).withdraw(amountIn);
             value = amountIn;
         } else {
-            IERC20(cIn).forceApprove(permit2, amountIn);
+            if (IERC20(cIn).allowance(address(this), permit2) < amountIn) {
+                IERC20(cIn).forceApprove(permit2, amountIn);
+                approved = true;
+            }
             IPermit2(permit2).approve(cIn, router, uint160(amountIn), uint48(block.timestamp + 1 hours));
         }
         uint256 before = cOut == address(0) ? address(this).balance : IERC20(cOut).balanceOf(address(this));
@@ -268,6 +272,6 @@ library RouteLib {
         } else {
             out = IERC20(cOut).balanceOf(address(this)) - before;
         }
-        if (cIn != address(0)) IERC20(cIn).forceApprove(permit2, 0);
+        if (approved) IERC20(cIn).forceApprove(permit2, 0);
     }
 }

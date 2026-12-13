@@ -59,8 +59,8 @@ contract TreasuryV3ForkTest is Test {
     address owner = makeAddr("owner");
     address operator = makeAddr("operator");
     address collab = makeAddr("collab");
-    address[5] tokens = [Routes.DGUY, Routes.DCAT, Routes.BLUECHIP, Routes.BASECAT, Routes.TEMU];
-    string[5] names = ["DGUY", "DCAT", "BLUECHIP", "BASECAT", "TEMU"];
+    address[6] tokens = [Routes.DGUY, Routes.DCAT, Routes.BLUECHIP, Routes.BASECAT, Routes.TEMU, Routes.IPOD];
+    string[6] names = ["DGUY", "DCAT", "BLUECHIP", "BASECAT", "TEMU", "IPOD"];
     bool forked;
 
     function setUp() public {
@@ -89,6 +89,10 @@ contract TreasuryV3ForkTest is Test {
         cat[0] = POOL_MANAGER;
         cat[1] = Routes.HOOK_BASECAT;
         _mockB20(Routes.BASECAT, cat);
+        address[] memory aapl = new address[](2);
+        aapl[0] = Routes.POOL_USDC_AAPLC;
+        aapl[1] = POOL_MANAGER;
+        _mockB20(Routes.AAPLC, aapl);
 
         t = new TreasuryManagerV3(owner);
         vm.startPrank(owner);
@@ -97,6 +101,7 @@ contract TreasuryV3ForkTest is Test {
         t.addStrategicRoute(Routes.BLUECHIP, Routes.bluechip(), 0, 0, 500);
         t.addStrategicRoute(Routes.BASECAT, Routes.basecat(), 0, 0, 500);
         t.addStrategicRoute(Routes.TEMU, Routes.temu(), 0, 0, 500);
+        t.addStrategicRoute(Routes.IPOD, Routes.ipod(), 0, 0, 500);
         t.setOperator(operator);
         vm.stopPrank();
         deal(WETH, address(t), 5 ether);
@@ -140,8 +145,8 @@ contract TreasuryV3ForkTest is Test {
 
     function test_routes_registered_with_prices() public {
         if (!forked) return;
-        assertEq(t.knownTokenCount(), 8);
-        for (uint256 i; i < 5; ++i) {
+        assertEq(t.knownTokenCount(), 9);
+        for (uint256 i; i < 6; ++i) {
             (bool enabled,,,,,,,,,,,,,,,,,,,,,,) = t.strategicTokens(tokens[i]);
             assertTrue(enabled);
             assertTrue(t.isRouted(tokens[i]));
@@ -156,7 +161,7 @@ contract TreasuryV3ForkTest is Test {
     ///      own fees were measured for Routes.HOOK_FEE_*)
     function test_owner_buys_every_route() public {
         if (!forked) return;
-        for (uint256 i; i < 5; ++i) {
+        for (uint256 i; i < 6; ++i) {
             uint256 q = t.quoteRoute(tokens[i], 0.01 ether, true);
             uint256 w0 = IERC20(WETH).balanceOf(address(t));
             vm.prank(owner);
@@ -174,17 +179,18 @@ contract TreasuryV3ForkTest is Test {
         assertEq(IERC20(Routes.AMZNC).balanceOf(address(t)), 0);
         assertEq(IERC20(Routes.NVDAC).balanceOf(address(t)), 0);
         assertEq(IERC20(Routes.MUC).balanceOf(address(t)), 0);
+        assertEq(IERC20(Routes.AAPLC).balanceOf(address(t)), 0);
         assertEq(address(t).balance, 0);
     }
 
     /// @dev the operator (AMI) buys with WETH the collab sent, inside its caps and the route's slippage floor
     function test_operator_buys_with_collab_weth() public {
         if (!forked) return;
-        deal(WETH, collab, 0.05 ether);
+        deal(WETH, collab, 0.06 ether);
         vm.prank(collab);
-        IERC20(WETH).transfer(address(t), 0.05 ether);
+        IERC20(WETH).transfer(address(t), 0.06 ether);
         uint256 ts = block.timestamp;
-        for (uint256 i; i < 5; ++i) {
+        for (uint256 i; i < 6; ++i) {
             ts += 61 minutes;
             vm.warp(ts);
             uint256 g = gasleft();
@@ -210,7 +216,7 @@ contract TreasuryV3ForkTest is Test {
     /// @dev selling back: owner rebalance sells along the route in reverse, 75% → ₸USD kept, 25% → USDC to owner
     function test_owner_rebalance_every_route() public {
         if (!forked) return;
-        for (uint256 i; i < 5; ++i) {
+        for (uint256 i; i < 6; ++i) {
             vm.prank(owner);
             t.buyStrategicToken(tokens[i], 0.02 ether);
             uint256 bal = IERC20(tokens[i]).balanceOf(address(t));
