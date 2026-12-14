@@ -8,7 +8,7 @@
 #                               owner), checks every step. The only real test of the tokenized-stock routes:
 #                               Base's B20 tokens cannot be run in a fork.
 #   ./treasury-v3.sh handover   from AMI's hot wallet: proposes turbousd.base.eth as the new owner
-#   ./treasury-v3.sh accept     from turbousd.base.eth's wallet: accepts ownership (two-step, as in v2)
+#   ./treasury-v3.sh accept     with turbousd.base.eth's Trezor plugged in: accepts ownership (two-step, as in v2)
 #   ./treasury-v3.sh status     owner, operator, routes, balances and prices
 #
 # Keys are asked for when needed and kept in memory only. The deployed address is kept in .treasury-v3.env.
@@ -131,9 +131,13 @@ handover() {
 
 accept() {
   need_t
-  ask_key "Private key of turbousd.base.eth's wallet"
-  [ "$ME" = "$NEW_OWNER" ] || { echo "This is not turbousd.base.eth's wallet."; exit 1; }
-  tx $TREASURY_V3 "acceptOwnership()"
+  # turbousd.base.eth lives on a Trezor: cast signs on the device, no key leaves it.
+  # Another account on the Trezor: TREZOR_HD_PATH="m/44'/60'/0'/0/N" ./treasury-v3.sh accept
+  local hd=(); [ -n "${TREZOR_HD_PATH:-}" ] && hd=(--mnemonic-derivation-path "$TREZOR_HD_PATH")
+  ME=$(cast wallet address --trezor "${hd[@]}")
+  [ "$ME" = "$NEW_OWNER" ] || { echo "The Trezor account is $ME, not turbousd.base.eth. Set TREZOR_HD_PATH."; exit 1; }
+  echo "Confirm acceptOwnership() on the Trezor..."
+  cast send --rpc-url "$RPC" --trezor "${hd[@]}" $TREASURY_V3 "acceptOwnership()" >/dev/null
   [ "$(cast call $TREASURY_V3 'owner()(address)' -r $RPC)" = "$NEW_OWNER" ] && pass "turbousd.base.eth owns v3" || fail "accept"
 }
 
