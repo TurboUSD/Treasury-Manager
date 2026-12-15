@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # TreasuryManager v3 on Base: deploy, smoke test, hand over, check.
 #
+#   ./treasury-v3.sh all        the whole thing, guided step by step (start here): checks the wallet and its ETH,
+#                               deploys and verifies, smoke test, handover, and the Trezor's accept (here or on
+#                               Basescan). It can be run again: it resumes where it stopped.
 #   ./treasury-v3.sh deploy     from AMI's hot wallet: deploys v3 (+ its two libraries), registers DGUY, DCAT,
 #                               BLUECHIP, BASECAT, TEMU and IPOD with their routes, sets AMI's operator (the same as v2)
 #   ./treasury-v3.sh smoke      from AMI's hot wallet, still the owner: wraps 0.0035 ETH into the treasury, buys
@@ -36,7 +39,8 @@ num() { awk '{print $1}'; }
 gt() { [ "$(echo "$1 > $2" | bc)" = 1 ]; } # big numbers: token amounts overflow bash integers
 sub() { echo "$1 - $2" | bc; }
 bal() { cast call "$1" 'balanceOf(address)(uint256)' "$2" -r "$RPC" | num; }
-ask_key() { # PROMPT → PK
+ask_key() { # PROMPT → PK (asked once per run: the guided run reuses it)
+  if [ -n "${PK:-}" ] && [ -n "${ME:-}" ]; then return; fi
   read -r -s -p "$1: " PK; echo
   [[ "$PK" == 0x* ]] || PK="0x$PK"
   ME=$(cast wallet address --private-key "$PK")
@@ -150,11 +154,87 @@ status() {
   for i in 0 1 2 3 4 5; do echo "   ${NAMES[$i]} held: $(cast from-wei $(bal ${TOKENS[$i]} $TREASURY_V3))"; done
 }
 
+# ─────────────────────────── the guided run ───────────────────────────
+pause() { read -r -p "   $1 [Enter] " _; }
+yes_no() { local a; read -r -p "   $1 [Y/n] " a; [[ ! "$a" =~ ^[nN] ]]; }
+
+all() {
+  echo "TreasuryManager v3, step by step. Keys are asked once and kept in memory only."
+
+  step "1/5 · AMI's hot wallet (it deploys, runs the smoke test as owner, then hands over)"
+  ask_key "Private key of AMI's hot wallet"
+  local need=6000000000000000 have
+  while :; do
+    have=$(cast balance "$ME" -r "$RPC")
+    if [ -n "${TREASURY_V3:-}" ] || ! gt "$need" "$have"; then pass "ETH $(cast from-wei $have)"; break; fi
+    echo "   It has $(cast from-wei $have) ETH; it needs about 0.006 (deploy ~0.0003, smoke 0.0035 into the treasury, gas)."
+    local q; read -r -p "   Send ETH to $ME, then press Enter (q to quit) " q
+    [ "$q" = "q" ] && exit 1
+  done
+  if [ -z "${TREASURY_V3:-}" ] && [ -z "${ETHERSCAN_API_KEY:-}" ]; then
+    read -r -s -p "   Etherscan API key, to verify the contract on Basescan (Enter to skip): " ETHERSCAN_API_KEY; echo
+    export ETHERSCAN_API_KEY
+  fi
+
+  step "2/5 · Deploy"
+  if [ -n "${TREASURY_V3:-}" ]; then
+    pass "already deployed: $TREASURY_V3"
+  else
+    echo "   This wallet is also AMI's operator: make sure AMI is not sending an operation right now."
+    pause "Ready to deploy?"
+    deploy
+  fi
+
+  step "3/5 · Smoke test"
+  local owner; owner=$(cast call $TREASURY_V3 'owner()(address)' -r $RPC)
+  if [ "$owner" != "$ME" ]; then
+    echo "   Skipped: this wallet is no longer the owner."
+  else
+    echo "   0.0035 ETH into the treasury; 0.0005 ETH of each token bought and half sold back. The only real"
+    echo "   test of the tokenized-stock routes (they cannot be simulated), done while this wallet is still owner."
+    if yes_no "Run it?"; then smoke || { echo "   The smoke test failed: stopping before the handover. Send me the output."; exit 1; }; fi
+  fi
+
+  step "4/5 · Handover to turbousd.base.eth"
+  owner=$(cast call $TREASURY_V3 'owner()(address)' -r $RPC)
+  if [ "$owner" = "$NEW_OWNER" ]; then
+    pass "turbousd.base.eth already owns it"
+  elif [ "$(cast call $TREASURY_V3 'pendingOwner()(address)' -r $RPC)" = "$NEW_OWNER" ]; then
+    pass "turbousd.base.eth already proposed"
+  else
+    pause "Propose turbousd.base.eth as the new owner?"
+    handover
+  fi
+
+  step "5/5 · turbousd.base.eth accepts (Trezor)"
+  if [ "$(cast call $TREASURY_V3 'owner()(address)' -r $RPC)" != "$NEW_OWNER" ]; then
+    echo "   1) Trezor plugged into this Mac: sign here"
+    echo "   2) Basescan: https://basescan.org/address/$TREASURY_V3#writeContract"
+    echo "      Connect Wallet (the Trezor through MetaMask or Rabby) → acceptOwnership → Write"
+    local how; read -r -p "   1 or 2? " how
+    if [ "$how" = "1" ]; then
+      accept
+    else
+      while [ "$(cast call $TREASURY_V3 'owner()(address)' -r $RPC)" != "$NEW_OWNER" ]; do pause "Sign acceptOwnership on Basescan, then press"; done
+      pass "turbousd.base.eth owns v3"
+    fi
+  else
+    pass "turbousd.base.eth owns v3"
+  fi
+
+  echo
+  status
+  echo
+  echo "Done. TreasuryManager v3: $TREASURY_V3"
+  echo "Next: the real collab is deployed with COLLAB_TREASURY=$TREASURY_V3, and AMI is pointed to this address."
+}
+
 case "${1:-}" in
+all) all ;;
 deploy) deploy ;;
 smoke) smoke ;;
 handover) handover ;;
 accept) accept ;;
 status) status ;;
-*) sed -n 2,17p "$0" ;;
+*) sed -n 2,20p "$0" ;;
 esac
