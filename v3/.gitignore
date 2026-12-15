@@ -3,5 +3,7 @@ out/
 cache/
 broadcast/
 .treasury-v3.env
+.collab-router.env
+collab-burns-*.log
 .rehearsal-treasury.env
 rehearsal-*.log
