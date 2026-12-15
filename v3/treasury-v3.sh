@@ -62,8 +62,8 @@ deploy() {
   local try ok_deploy=""
   for try in 1 2 3 4; do
     log=$(PRIVATE_KEY=$PK BASE_RPC_URL=$RPC forge script script/DeployTreasuryV3.s.sol --rpc-url "$RPC" --fork-block-number $(( $(cast block-number -r "$RPC") - 5 )) --broadcast --slow ${verify[@]+"${verify[@]}"} 2>&1) && { ok_deploy=1; break; }
-    echo "$log" | grep -q "block not found" || break
-    echo "   the RPC was a block behind; trying again ($try/4)"; sleep 4
+    echo "$log" | grep -qiE "block not found|dns error|error sending request|connect|timed out|429|rate limit" || break
+    echo "   the RPC did not answer well (a lagging node or a network blip); trying again ($try/4)"; sleep 6
   done
   [ -n "$ok_deploy" ] || { echo "$log" | tail -30; exit 1; }
   TREASURY_V3=$(echo "$log" | awk -F= '/TREASURY_V3=/ {print $2}' | tr -d ' ' | head -1)
