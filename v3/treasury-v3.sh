@@ -57,7 +57,15 @@ deploy() {
   [ -n "${ETHERSCAN_API_KEY:-}" ] && verify=(--verify --etherscan-api-key "$ETHERSCAN_API_KEY" --chain 8453)
   step "Deploying"
   local log
-  log=$(PRIVATE_KEY=$PK BASE_RPC_URL=$RPC forge script script/DeployTreasuryV3.s.sol --rpc-url "$RPC" --broadcast --slow ${verify[@]+"${verify[@]}"} 2>&1) || { echo "$log" | tail -30; exit 1; }
+  # Base's public RPC is several nodes behind one address: the newest block may not have reached the node that
+  # answers next ("block not found"). The simulation starts a few blocks back, and is retried if it still happens.
+  local try ok_deploy=""
+  for try in 1 2 3 4; do
+    log=$(PRIVATE_KEY=$PK BASE_RPC_URL=$RPC forge script script/DeployTreasuryV3.s.sol --rpc-url "$RPC" --fork-block-number $(( $(cast block-number -r "$RPC") - 5 )) --broadcast --slow ${verify[@]+"${verify[@]}"} 2>&1) && { ok_deploy=1; break; }
+    echo "$log" | grep -q "block not found" || break
+    echo "   the RPC was a block behind; trying again ($try/4)"; sleep 4
+  done
+  [ -n "$ok_deploy" ] || { echo "$log" | tail -30; exit 1; }
   TREASURY_V3=$(echo "$log" | awk -F= '/TREASURY_V3=/ {print $2}' | tr -d ' ' | head -1)
   echo "TREASURY_V3=$TREASURY_V3" >> "$ENVF"
   pass "TreasuryManager v3 at $TREASURY_V3"
