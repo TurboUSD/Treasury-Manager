@@ -48,18 +48,18 @@ echo; echo "════════ 1. Test treasury ════════"
 if [ -f "$ENVF" ] && grep -q '^TREASURY_V3=0x' "$ENVF"; then
   echo "Already deployed in an earlier run: $(grep '^TREASURY_V3=' "$ENVF" | cut -d= -f2)"; T_DEPLOY=yes
 else
-  ./treasury-v3.sh deploy && T_DEPLOY=yes
+  bash ./treasury-v3.sh deploy && T_DEPLOY=yes
 fi
 TREASURY=$(grep '^TREASURY_V3=' "$ENVF" 2>/dev/null | tail -1 | cut -d= -f2)
 
 if [ "$T_DEPLOY" = yes ]; then
   echo; echo "════════ 2. Smoke test of the 6 routes ════════"
-  ./treasury-v3.sh smoke && T_SMOKE=yes
+  bash ./treasury-v3.sh smoke && T_SMOKE=yes
 fi
 
 echo; echo "════════ 3. TurboX sale test ════════"
 if [ -n "$TREASURY" ]; then
-  (cd "$STORE" && REHEARSAL=1 COLLAB_ENVF=.collab-rehearsal.env TEST_TREASURY=$TREASURY ./collab-test.sh all) && C_TEST=yes
+  (cd "$STORE" && REHEARSAL=1 COLLAB_ENVF=.collab-rehearsal.env TEST_TREASURY=$TREASURY bash ./collab-test.sh all) && C_TEST=yes
 else
   echo "Skipped: no test treasury."
 fi
