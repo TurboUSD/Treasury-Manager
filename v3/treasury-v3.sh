@@ -105,7 +105,8 @@ smoke() {
     q=$(cast call $TREASURY_V3 'quoteRoute(address,uint256,bool)(uint256)' $t $SMOKE_EACH true -r $RPC | num)
     b0=$(bal $t $TREASURY_V3)
     if tx $TREASURY_V3 "buyStrategicToken(address,uint256)" $t $SMOKE_EACH --gas-limit 1500000; then
-      b1=$(bal $t $TREASURY_V3)
+      # the public RPC's nodes can be a block apart: read again for a few seconds before calling it a miss
+      local r; for r in 1 2 3 4 5; do b1=$(bal $t $TREASURY_V3); gt "$b1" "$b0" && break; sleep 2; done
       if gt "$b1" "$b0"; then pass "${NAMES[$i]}: got $(cast from-wei $(sub $b1 $b0)) (quote $(cast from-wei $q), $(echo "($b1 - $b0) * 100 / $q" | bc)% of it)"
       else fail "${NAMES[$i]}: nothing received"; fi
     else fail "${NAMES[$i]}: buy reverted"; fi

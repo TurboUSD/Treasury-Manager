@@ -54,7 +54,11 @@ TREASURY=$(grep '^TREASURY_V3=' "$ENVF" 2>/dev/null | tail -1 | cut -d= -f2)
 
 if [ "$T_DEPLOY" = yes ]; then
   echo; echo "════════ 2. Smoke test of the 6 routes ════════"
-  bash ./treasury-v3.sh smoke && T_SMOKE=yes
+  if grep -qs '^SMOKE_DONE=1' "$ENVF"; then
+    echo "Already done in an earlier run: not repeated."; T_SMOKE=yes
+  else
+    bash ./treasury-v3.sh smoke && { T_SMOKE=yes; echo "SMOKE_DONE=1" >> "$ENVF"; }
+  fi
 fi
 
 echo; echo "════════ 3. TurboX sale test ════════"
