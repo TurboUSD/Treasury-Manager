@@ -57,7 +57,7 @@ deploy() {
   [ -n "${ETHERSCAN_API_KEY:-}" ] && verify=(--verify --etherscan-api-key "$ETHERSCAN_API_KEY" --chain 8453)
   step "Deploying"
   local log
-  log=$(PRIVATE_KEY=$PK BASE_RPC_URL=$RPC forge script script/DeployTreasuryV3.s.sol --rpc-url "$RPC" --broadcast --slow "${verify[@]}" 2>&1) || { echo "$log" | tail -30; exit 1; }
+  log=$(PRIVATE_KEY=$PK BASE_RPC_URL=$RPC forge script script/DeployTreasuryV3.s.sol --rpc-url "$RPC" --broadcast --slow ${verify[@]+"${verify[@]}"} 2>&1) || { echo "$log" | tail -30; exit 1; }
   TREASURY_V3=$(echo "$log" | awk -F= '/TREASURY_V3=/ {print $2}' | tr -d ' ' | head -1)
   echo "TREASURY_V3=$TREASURY_V3" >> "$ENVF"
   pass "TreasuryManager v3 at $TREASURY_V3"
@@ -138,10 +138,10 @@ accept() {
   # turbousd.base.eth lives on a Trezor: cast signs on the device, no key leaves it.
   # Another account on the Trezor: TREZOR_HD_PATH="m/44'/60'/0'/0/N" ./treasury-v3.sh accept
   local hd=(); [ -n "${TREZOR_HD_PATH:-}" ] && hd=(--mnemonic-derivation-path "$TREZOR_HD_PATH")
-  ME=$(cast wallet address --trezor "${hd[@]}")
+  ME=$(cast wallet address --trezor ${hd[@]+"${hd[@]}"})
   [ "$ME" = "$NEW_OWNER" ] || { echo "The Trezor account is $ME, not turbousd.base.eth. Set TREZOR_HD_PATH."; exit 1; }
   echo "Confirm acceptOwnership() on the Trezor..."
-  cast send --rpc-url "$RPC" --trezor "${hd[@]}" $TREASURY_V3 "acceptOwnership()" >/dev/null
+  cast send --rpc-url "$RPC" --trezor ${hd[@]+"${hd[@]}"} $TREASURY_V3 "acceptOwnership()" >/dev/null
   [ "$(cast call $TREASURY_V3 'owner()(address)' -r $RPC)" = "$NEW_OWNER" ] && pass "turbousd.base.eth owns v3" || fail "accept"
 }
 
