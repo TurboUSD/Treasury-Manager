@@ -20,7 +20,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 RPC=${RPC:-https://mainnet.base.org}
-ENVF=.treasury-v3.env
+ENVF=${ENVF:-.treasury-v3.env} # rehearsal.sh keeps its own
 WETH=0x4200000000000000000000000000000000000006
 USDC=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913
 TUSD=0x3d5e487B21E0569048c4D1A60E98C36e1B09DB07
@@ -41,7 +41,7 @@ sub() { echo "$1 - $2" | bc; }
 bal() { cast call "$1" 'balanceOf(address)(uint256)' "$2" -r "$RPC" | num; }
 ask_key() { # PROMPT → PK (asked once per run: the guided run reuses it)
   if [ -n "${PK:-}" ] && [ -n "${ME:-}" ]; then return; fi
-  read -r -s -p "$1: " PK; echo
+  [ -n "${PK:-}" ] || { read -r -s -p "$1: " PK; echo; } # rehearsal.sh hands the key over in PK
   [[ "$PK" == 0x* ]] || PK="0x$PK"
   ME=$(cast wallet address --private-key "$PK")
   echo "   wallet $ME   ETH $(cast balance "$ME" -e -r "$RPC")"

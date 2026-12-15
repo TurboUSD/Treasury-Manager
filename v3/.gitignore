@@ -3,3 +3,5 @@ out/
 cache/
 broadcast/
 .treasury-v3.env
+.rehearsal-treasury.env
+rehearsal-*.log
