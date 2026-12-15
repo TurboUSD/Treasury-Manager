@@ -47,7 +47,7 @@ ask_key() { # PROMPT → PK (asked once per run: the guided run reuses it)
   echo "   wallet $ME   ETH $(cast balance "$ME" -e -r "$RPC")"
 }
 need_t() { [ -n "${TREASURY_V3:-}" ] || { echo "No v3 deployed yet: ./treasury-v3.sh deploy"; exit 1; }; }
-tx() { cast send --rpc-url "$RPC" --private-key "$PK" "$@" >/dev/null; }
+tx() { cast send --rpc-url "$RPC" --private-key "$PK" "$@" >/dev/null && sleep 2; } # sleep: let the next read see it
 
 deploy() {
   [ -z "${TREASURY_V3:-}" ] || { echo "Already deployed: $TREASURY_V3 (delete $ENVF to deploy again)"; exit 1; }
