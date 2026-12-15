@@ -5,21 +5,22 @@
 #   ./rehearsal.sh
 #
 #   1. a test TreasuryManager v3 (same code, unverified), owned and operated by the test wallet
-#   2. its smoke test: 0.0005 ETH of each of the 6 tokens bought and half sold back
+#   2. its smoke test: 0.0001 ETH of each of the 6 tokens bought and half sold back
 #   3. the TurboX sale test (store/packages/foundry/collab-test.sh): the test sales contract with the
 #      neutral "Sample Collectible" NFT, 3 orders at 0.10 USDC (USDC bought with ETH), burns, the strategic
 #      2.5% sent to the test treasury as WETH and the treasury buying DGUY with it, the draw, leftovers back
 #
 # It asks for the test wallet's private key (memory only); the Pinata JWT comes from store/packages/nft/.env.
 # Everything is written to rehearsal-<date>.log here (no keys). Fund the wallet from an exchange, not from
-# one of our wallets, so nothing links it to us. It needs about 0.012 ETH; what is not spent stays in it.
+# one of our wallets, so nothing links it to us. It needs about 0.003 ETH: ~0.001 of gas, 0.0007 left in the test treasury as tokens,
+# 0.0002 for the test order paid in ETH; the rest stays in the wallet.
 set -uo pipefail
 cd "$(dirname "$0")"
 
 RPC=${RPC:-https://mainnet.base.org}
 STORE=$(cd ../../store/packages/foundry 2>/dev/null && pwd) || { echo "store/packages/foundry not found next to turbousd-treasury"; exit 1; }
 LOG="$(pwd)/rehearsal-$(date +%Y%m%d-%H%M%S).log"
-NEED=10000000000000000 # 0.01 ETH at the start
+NEED=2500000000000000 # 0.0025 ETH at the start
 
 echo "Rehearsal on Base from a throwaway wallet. The key is asked once and kept in memory only."
 read -r -s -p "Private key of the test wallet: " PK; echo
@@ -33,7 +34,7 @@ echo "Test wallet $ME"
 while :; do
   have=$(cast balance "$ME" -r "$RPC")
   [ "$(echo "$have >= $NEED" | bc)" = 1 ] && { echo "ETH $(cast from-wei $have) ✅"; break; }
-  echo "It has $(cast from-wei $have) ETH; it needs 0.01 (0.012 recommended)."
+  echo "It has $(cast from-wei $have) ETH; it needs 0.0025 (0.003 recommended)."
   read -r -p "Send ETH to $ME, then press Enter (q to quit) " q </dev/tty
   [ "$q" = "q" ] && exit 1
 done

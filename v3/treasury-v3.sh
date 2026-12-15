@@ -6,8 +6,8 @@
 #                               Basescan). It can be run again: it resumes where it stopped.
 #   ./treasury-v3.sh deploy     from AMI's hot wallet: deploys v3 (+ its two libraries), registers DGUY, DCAT,
 #                               BLUECHIP, BASECAT, TEMU and IPOD with their routes, sets AMI's operator (the same as v2)
-#   ./treasury-v3.sh smoke      from AMI's hot wallet, still the owner: wraps 0.0035 ETH into the treasury, buys
-#                               0.0005 ETH of each token, sells half of each back (75% ₸USD kept, 25% USDC to the
+#   ./treasury-v3.sh smoke      from AMI's hot wallet, still the owner: wraps 0.0007 ETH into the treasury, buys
+#                               0.0001 ETH of each token, sells half of each back (75% ₸USD kept, 25% USDC to the
 #                               owner), checks every step. The only real test of the tokenized-stock routes:
 #                               Base's B20 tokens cannot be run in a fork.
 #   ./treasury-v3.sh handover   from AMI's hot wallet: proposes turbousd.base.eth as the new owner
@@ -27,7 +27,7 @@ TUSD=0x3d5e487B21E0569048c4D1A60E98C36e1B09DB07
 NEW_OWNER=0x29c3246636977351B7F7238F77A873E62320799D # turbousd.base.eth (owner of the v2 treasury)
 TOKENS=(0xe34356DCD3d7bb991248F322E4ec31B5d60Bc54e 0x2e39d91ebbf9d032Fe119AEF84Be115F13DB5B0C 0xB200000000000000000000cFbdF64a8706a94a01 0xB2000000000000000000004c27f6523082f41D01 0xa4CCdeaeB02e574aaF89EB39bCa73169327dcCcc 0xA6af0cEa8FBC93E1eCcC00f1FdD9a0BBa251FeE1)
 NAMES=(DGUY DCAT BLUECHIP BASECAT TEMU IPOD)
-SMOKE_EACH=500000000000000 # 0.0005 ETH
+SMOKE_EACH=${SMOKE_EACH:-100000000000000} # 0.0001 ETH of each token: enough to prove a route
 
 [ -f "$ENVF" ] && source "$ENVF"
 
@@ -82,7 +82,7 @@ smoke() {
   ask_key "Private key of AMI's hot wallet (the v3 owner)"
   [ "$(cast call $TREASURY_V3 'owner()(address)' -r $RPC)" = "$ME" ] || { echo "This wallet is not the v3 owner."; exit 1; }
 
-  step "1. 0.0035 ETH into the treasury as WETH"
+  step "1. $(cast from-wei $(( SMOKE_EACH * 7 ))) ETH into the treasury as WETH"
   local need=$(( SMOKE_EACH * 7 )) have
   have=$(bal $WETH $TREASURY_V3)
   if [ "$have" -lt "$need" ]; then
@@ -91,7 +91,7 @@ smoke() {
   fi
   ! gt "$need" "$(bal $WETH $TREASURY_V3)" && pass "treasury holds $(cast from-wei $(bal $WETH $TREASURY_V3)) WETH" || fail "WETH in"
 
-  step "2. Buying 0.0005 ETH of each token"
+  step "2. Buying $(cast from-wei $SMOKE_EACH) ETH of each token"
   for i in 0 1 2 3 4 5; do
     local t=${TOKENS[$i]} b0 b1 q
     q=$(cast call $TREASURY_V3 'quoteRoute(address,uint256,bool)(uint256)' $t $SMOKE_EACH true -r $RPC | num)
@@ -163,11 +163,11 @@ all() {
 
   step "1/5 · AMI's hot wallet (it deploys, runs the smoke test as owner, then hands over)"
   ask_key "Private key of AMI's hot wallet"
-  local need=6000000000000000 have
+  local need=1500000000000000 have
   while :; do
     have=$(cast balance "$ME" -r "$RPC")
     if [ -n "${TREASURY_V3:-}" ] || ! gt "$need" "$have"; then pass "ETH $(cast from-wei $have)"; break; fi
-    echo "   It has $(cast from-wei $have) ETH; it needs about 0.006 (deploy ~0.0003, smoke 0.0035 into the treasury, gas)."
+    echo "   It has $(cast from-wei $have) ETH; it needs about 0.0015 (gas ~0.0005, smoke 0.0007 into the treasury)."
     local q; read -r -p "   Send ETH to $ME, then press Enter (q to quit) " q
     [ "$q" = "q" ] && exit 1
   done
@@ -190,7 +190,7 @@ all() {
   if [ "$owner" != "$ME" ]; then
     echo "   Skipped: this wallet is no longer the owner."
   else
-    echo "   0.0035 ETH into the treasury; 0.0005 ETH of each token bought and half sold back. The only real"
+    echo "   0.0007 ETH into the treasury; 0.0001 ETH of each token bought and half sold back. The only real"
     echo "   test of the tokenized-stock routes (they cannot be simulated), done while this wallet is still owner."
     if yes_no "Run it?"; then smoke || { echo "   The smoke test failed: stopping before the handover. Send me the output."; exit 1; }; fi
   fi
