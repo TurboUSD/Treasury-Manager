@@ -7,6 +7,7 @@ import { base } from "viem/chains";
 import { useReadContract, useWaitForTransactionReceipt, useWriteContract } from "wagmi";
 import OpsChart from "~~/components/ops-chart/OpsChart";
 import { useWallet } from "~~/components/wallet/WalletProvider";
+import McapGatePanel from "~~/components/McapGatePanel";
 
 // ── Contract Addresses ─────────────────────────────────────────────────────
 const TREASURY_V1 = "0x3dbF93D110C677A1c063A600cb42940262f3BBd6" as const;
@@ -4178,6 +4179,9 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
 
       {/* Permissionless Fee Burner — below BurnEngine */}
       <LegacyFeeBurnerPanel />
+
+      {/* v3.1: the permissionless sale's $100M market cap gate (hidden until v3.1 is deployed; ?gate=preview) */}
+      <McapGatePanel />
 
       {/* Owner-only panels */}
       {isOwner && (
