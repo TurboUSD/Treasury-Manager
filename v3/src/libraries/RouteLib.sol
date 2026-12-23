@@ -206,11 +206,87 @@ library RouteLib {
         return FullMath.mulDiv(wethOut, wethUsd, 1e18);
     }
 
-    /// @notice market cap in USD (18 decimals) from the real supply
+    /// @notice market cap in USD (18 decimals) from the circulating supply (see circulatingSupply)
     function marketCapUsd(address token, uint256 price) public view returns (uint256) {
+        return FullMath.mulDiv(price, circulatingSupply(token), 10 ** decimalsOf(token));
+    }
+
+    /// @notice market cap in USD (18 decimals) of a token priced against WETH: `priceInWeth` is WETH per token in
+    ///         raw units, times 1e18 (SwapLib's prices); `wethUsd` is USDC per WETH in raw units, times 1e18
+    function marketCapFromWethPrice(address token, uint256 priceInWeth, uint256 wethUsd) public view returns (uint256) {
+        uint256 wethValue = FullMath.mulDiv(circulatingSupply(token), priceInWeth, 1e18);
+        return FullMath.mulDiv(wethValue, wethUsd * 1e12, 1e18);
+    }
+
+    /// @notice market cap of a strategic token (USD, 18 decimals), routed or single-pool: a routed token through
+    ///         its route's quote; a single-pool one from its own pool (V3 TWAP or V4 spot) and the WETH/USDC TWAP
+    function marketCapOf(
+        Hop[] storage hops,
+        address token,
+        bool isV4,
+        address v3Pool,
+        bytes32 v4PoolId,
+        address v4Currency0,
+        address weth,
+        address stateView,
+        address usdcWethPool
+    ) public view returns (uint256) {
+        if (hops.length != 0) return marketCapUsd(token, priceUsd(hops, token, weth, stateView, usdcWethPool));
+        if (v3Pool == address(0) && v4PoolId == bytes32(0)) return 0;
+        uint256 pW = isV4
+            ? SwapLib.getV4SpotPrice(IStateView(stateView), v4PoolId, v4Currency0, token)
+            : SwapLib.getV3TwapPrice(IUniswapV3Pool(v3Pool), token);
+        return marketCapFromWethPrice(token, pW, SwapLib.getV3TwapPrice(IUniswapV3Pool(usdcWethPool), weth));
+    }
+
+    /// @notice the unlock share (bps) of a strategic token for the operator's rebalance: the larger of the ROI rule
+    ///         (10x its entry price = 25%, +5% per further multiple) and the market cap rule ($100M = 25%, +5% per
+    ///         $10M more), both capped at 100%. The ROI price is the one v2 used for a single-pool token (its pool
+    ///         times the WETH/USDC TWAP, in the units its entry price was set in) and the route's for a routed one.
+    function unlockBps(
+        Hop[] storage hops,
+        address token,
+        bool isV4,
+        address v3Pool,
+        bytes32 v4PoolId,
+        address v4Currency0,
+        uint256 buyPriceUsd,
+        address weth,
+        address stateView,
+        address usdcWethPool
+    ) external view returns (uint256) {
+        uint256 p;
+        if (hops.length != 0) {
+            p = priceUsd(hops, token, weth, stateView, usdcWethPool);
+        } else {
+            uint256 pW = isV4
+                ? SwapLib.getV4SpotPrice(IStateView(stateView), v4PoolId, v4Currency0, token)
+                : SwapLib.getV3TwapPrice(IUniswapV3Pool(v3Pool), token);
+            p = FullMath.mulDiv(pW, SwapLib.getV3TwapPrice(IUniswapV3Pool(usdcWethPool), weth), 1e18);
+        }
+        uint256 roi;
+        if (buyPriceUsd != 0 && p >= buyPriceUsd * 10) roi = 2500 + (p / buyPriceUsd - 10) * 500;
+        uint256 mcap = marketCapOf(hops, token, isV4, v3Pool, v4PoolId, v4Currency0, weth, stateView, usdcWethPool);
+        uint256 m;
+        if (mcap >= 100_000_000e18) m = 2500 + (mcap - 100_000_000e18) / 10_000_000e18 * 500;
+        uint256 bps = roi > m ? roi : m;
+        return bps > 10_000 ? 10_000 : bps;
+    }
+
+    /// @notice the real supply in circulation: totalSupply minus what sits at the dead address and at address(0).
+    ///         A token that burns by destroying lowers totalSupply itself; one that burns by sending to dead does
+    ///         not, so dead is taken off here; the two never overlap. 0 if the token does not answer totalSupply.
+    function circulatingSupply(address token) public view returns (uint256) {
         (bool ok, bytes memory r) = token.staticcall{gas: 100_000}(abi.encodeWithSelector(IERC20.totalSupply.selector));
         if (!ok || r.length < 32) return 0;
-        return FullMath.mulDiv(price, abi.decode(r, (uint256)), 10 ** decimalsOf(token));
+        uint256 s = abi.decode(r, (uint256));
+        uint256 gone = _balance(token, 0x000000000000000000000000000000000000dEaD) + _balance(token, address(0));
+        return gone >= s ? 0 : s - gone;
+    }
+
+    function _balance(address token, address who) private view returns (uint256) {
+        (bool ok, bytes memory r) = token.staticcall{gas: 100_000}(abi.encodeWithSelector(IERC20.balanceOf.selector, who));
+        return ok && r.length >= 32 ? abi.decode(r, (uint256)) : 0;
     }
 
     function decimalsOf(address token) public view returns (uint8) {

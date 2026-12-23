@@ -13,6 +13,7 @@ import {IPermit2} from "./interfaces/IPermit2.sol";
 import {SwapLib} from "./libraries/SwapLib.sol";
 import {FullMath} from "./libraries/FullMath.sol";
 import {RouteLib} from "./libraries/RouteLib.sol";
+import {McapGateLib} from "./libraries/McapGateLib.sol";
 import {ICLPool} from "./interfaces/ICLPool.sol";
 
 /// @title TreasuryManager v3: Custodied Treasury for ₸USD Monetary Policy
@@ -67,8 +68,6 @@ contract TreasuryManagerV3 is Ownable2Step, ReentrancyGuard {
     /// @dev Canonical Permit2 on Base
     address public constant PERMIT2 = 0x000000000022D473030F116dDEE9F6B43aC78BA3;
 
-    /// @dev Assumed supply for all strategic tokens (for market cap calc)
-    uint256 public constant ASSUMED_SUPPLY = 100_000_000_000;
 
     // ══════════════════════════════════════════════════════════════════
     //               PERMISSIONLESS REBALANCE CONSTANTS
@@ -185,6 +184,9 @@ contract TreasuryManagerV3 is Ownable2Step, ReentrancyGuard {
 
     uint256 public constant MAX_ROUTE_SLIPPAGE_BPS = 1000;
 
+    /// @dev v3.1: the $100M market cap gate of the permissionless rebalance, per token (McapGateLib)
+    mapping(address => McapGateLib.Gate) internal _mcapGates;
+
     // ══════════════════════════════════════════════════════════════════
     //                           EVENTS
     // ══════════════════════════════════════════════════════════════════
@@ -241,6 +243,7 @@ contract TreasuryManagerV3 is Ownable2Step, ReentrancyGuard {
     error SlippageTooHigh();
     error RollingWindowOverflow(uint256 amount);
     error NotRouted();
+    error MarketCapGateClosed();
 
     // ══════════════════════════════════════════════════════════════════
     //                         MODIFIERS
@@ -605,6 +608,8 @@ contract TreasuryManagerV3 is Ownable2Step, ReentrancyGuard {
 
         // Check fallback eligibility and compute available
         _evaluateAndAdvanceFallbackWindow(cfg);
+        // v3.1: only a token held at or above $100M market cap across several readings (McapGateLib)
+        if (!McapGateLib.isOpen(_mcapGates[token], _marketCapUsd(cfg, token))) revert MarketCapGateClosed();
         uint256 available = _permissionlessUnlockedAvailable(cfg);
         if (amount > available) revert ExceedsUnlockedAmount(amount, available);
 
@@ -717,6 +722,20 @@ contract TreasuryManagerV3 is Ownable2Step, ReentrancyGuard {
     }
 
     /// @notice A routed token's price in USD per whole token (18 decimals) and its market cap (18 decimals)
+    /// @notice Records a market cap reading for the permissionless rebalance's $100M gate. Anyone may call it, any
+    ///         time; see McapGateLib for what counts. Returns the streak and whether this reading counted.
+    function pokeMarketCap(address token) external returns (uint256 streak, bool counted) {
+        StrategicTokenConfig storage cfg = strategicTokens[token];
+        if (!cfg.enabled) revert TokenNotEnabled();
+        return McapGateLib.poke(_mcapGates[token], token, _marketCapUsd(cfg, token));
+    }
+
+    /// @notice The gate as the dashboard shows it: market cap now, streak, timings and the last readings, as the
+    ///         ABI encoding of McapGateLib.Status (passed through as bytes: it keeps the treasury under the size limit)
+    function marketCapGate(address token) external view returns (bytes memory) {
+        return abi.encode(McapGateLib.status(_mcapGates[token], _marketCapUsd(strategicTokens[token], token)));
+    }
+
     function routedPriceUsd(address token) external view returns (uint256 priceUsd, uint256 marketCapUsd) {
         if (_routes[token].length == 0) revert NotRouted();
         priceUsd = _routedPriceUsd(token);
@@ -815,47 +834,13 @@ contract TreasuryManagerV3 is Ownable2Step, ReentrancyGuard {
     //                  INTERNAL: UNLOCK CALCULATIONS
     // ══════════════════════════════════════════════════════════════════
 
-    /// @dev Compute the effective unlock BPS from ROI and market cap checks
+    /// @dev the unlock share from the ROI and market cap rules (RouteLib.unlockBps; v3.1: market cap from the
+    ///      circulating supply for every token, it was an assumed 100B for single-pool ones)
     function _effectiveUnlockBps(StrategicTokenConfig storage cfg, address token) internal view returns (uint256) {
-        if (_routes[token].length != 0) {
-            // routed: real decimals and real supply
-            uint256 p = _routedPriceUsd(token);
-            uint256 r = _computeRoiUnlockBps(p, cfg.buyPriceUsd);
-            uint256 m = _computeMarketCapUnlockBps(_routedMarketCapUsd(token, p));
-            return r > m ? r : m;
-        }
-        uint256 currentPrice = _getStrategicTokenPrice(cfg, token);
-
-        // ROI unlock: 10x = 25%, +5% per integer multiple
-        uint256 roiBps = _computeRoiUnlockBps(currentPrice, cfg.buyPriceUsd);
-
-        // [HIGH-4] Market cap unlock: using assumed 100B supply — use FullMath to prevent overflow
-        uint256 currentMarketCap = FullMath.mulDiv(currentPrice, ASSUMED_SUPPLY, 1);
-        uint256 mcapBps = _computeMarketCapUnlockBps(currentMarketCap);
-
-        // Use max of the two
-        return roiBps > mcapBps ? roiBps : mcapBps;
-    }
-
-    /// @dev ROI unlock: >= 10x => 25%, >= 11x => 30%, ..., capped at 100%
-    function _computeRoiUnlockBps(uint256 currentPrice, uint256 buyPrice) internal pure returns (uint256) {
-        if (buyPrice == 0 || currentPrice < buyPrice * 10) return 0;
-
-        uint256 multiplier = currentPrice / buyPrice;
-        // 10x = 2500, 11x = 3000, 12x = 3500, ...
-        uint256 bps = 2500 + (multiplier - 10) * 500;
-        return bps > BPS ? BPS : bps;
-    }
-
-    /// @dev Market cap unlock: >= 100M = 25%, >= 110M = 30%, ..., capped at 100%
-    function _computeMarketCapUnlockBps(uint256 currentMarketCap) internal pure returns (uint256) {
-        // currentMarketCap has 18 decimals, thresholds in raw USD
-        uint256 threshold = 100_000_000e18;
-        if (currentMarketCap < threshold) return 0;
-
-        uint256 stepsAbove = (currentMarketCap - threshold) / 10_000_000e18;
-        uint256 bps = 2500 + stepsAbove * 500;
-        return bps > BPS ? BPS : bps;
+        return RouteLib.unlockBps(
+            _routes[token], token, cfg.isV4, cfg.v3Pool, cfg.v4PoolId, cfg.v4Currency0, cfg.buyPriceUsd,
+            WETH, STATE_VIEW, USDC_WETH_POOL
+        );
     }
 
     /// @dev Normal available = (trackedDeposits * unlockBps / 10000) - totalSold
@@ -1026,27 +1011,6 @@ contract TreasuryManagerV3 is Ownable2Step, ReentrancyGuard {
     //                   INTERNAL: PRICE HELPERS
     // ══════════════════════════════════════════════════════════════════
 
-    /// @dev [CRIT-1] Get current price of a strategic token in USD (18 decimals)
-    ///      Uses TWAP for V3 pools (30-min window) to resist flash-loan manipulation.
-    ///      V4 tokens use spot price (no V4 TWAP available), but WETH/USD leg uses V3 TWAP.
-    function _getStrategicTokenPrice(StrategicTokenConfig storage cfg, address token) internal view returns (uint256) {
-        // Price of token in WETH
-        uint256 tokenPriceInWeth;
-        if (!cfg.isV4) {
-            // [CRIT-1] V3 tokens: use TWAP for manipulation resistance
-            tokenPriceInWeth = SwapLib.getV3TwapPrice(IUniswapV3Pool(cfg.v3Pool), token);
-        } else {
-            // V4 tokens: spot only (no observe() in V4 StateView)
-            tokenPriceInWeth = SwapLib.getV4SpotPrice(IStateView(STATE_VIEW), cfg.v4PoolId, cfg.v4Currency0, token);
-        }
-
-        // [CRIT-1] Price of WETH in USD (using USDC as proxy) — TWAP for manipulation resistance
-        uint256 wethPriceUsd = SwapLib.getV3TwapPrice(IUniswapV3Pool(USDC_WETH_POOL), WETH);
-
-        // token price in USD = tokenPriceInWeth * wethPriceUsd / 1e18
-        return FullMath.mulDiv(tokenPriceInWeth, wethPriceUsd, 1e18);
-    }
-
     /// @dev [HIGH-9] Quote WETH output for a strategic token sell (for cap enforcement)
     ///      V4 path now uses FullMath.mulDiv for precision and accounts for token decimals.
     function _quoteStrategicToWeth(
@@ -1165,6 +1129,14 @@ contract TreasuryManagerV3 is Ownable2Step, ReentrancyGuard {
 
     function _routedMarketCapUsd(address token, uint256 priceUsd) internal view returns (uint256) {
         return RouteLib.marketCapUsd(token, priceUsd);
+    }
+
+    /// @dev market cap in USD (18 decimals) from the circulating supply: through the route's quote for a routed
+    ///      token, from its own pool (V3 TWAP or V4 spot) and the WETH/USDC TWAP for a single-pool one
+    function _marketCapUsd(StrategicTokenConfig storage cfg, address token) internal view returns (uint256) {
+        return RouteLib.marketCapOf(
+            _routes[token], token, cfg.isV4, cfg.v3Pool, cfg.v4PoolId, cfg.v4Currency0, WETH, STATE_VIEW, USDC_WETH_POOL
+        );
     }
 
     // ══════════════════════════════════════════════════════════════════

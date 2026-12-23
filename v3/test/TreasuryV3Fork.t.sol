@@ -6,6 +6,7 @@ import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {TreasuryManagerV3} from "../src/TreasuryManagerV3.sol";
 import {RouteLib} from "../src/libraries/RouteLib.sol";
 import {Routes} from "../script/Routes.sol";
+import {McapGateLib} from "../src/libraries/McapGateLib.sol";
 
 /// @dev Base's B20 tokens (tokenized stocks, BLUECHIP, Basecat) have code 0xef that only Base's own client runs,
 ///      so in a fork each one is replaced by this plain ERC20 holding the real balances of the pools that trade it
@@ -66,7 +67,10 @@ contract TreasuryV3ForkTest is Test {
     function setUp() public {
         string memory url = vm.envOr("BASE_RPC_URL", string(""));
         if (bytes(url).length == 0) return;
-        vm.createSelectFork(url);
+        // BASE_FORK_BLOCK pins the fork a few blocks back when the public RPC lags ("block not found")
+        uint256 at = vm.envOr("BASE_FORK_BLOCK", uint256(0));
+        if (at != 0) vm.createSelectFork(url, at);
+        else vm.createSelectFork(url);
         forked = true;
 
         address[] memory amzn = new address[](2);
@@ -306,5 +310,90 @@ contract TreasuryV3ForkTest is Test {
         vm.prank(safe);
         vm.expectRevert();
         t.renounceOwnership();
+    }
+
+    // ─────────────────────────── v3.1: real supply, $100M gate ───────────────────────────
+
+    function _gate(address token) internal view returns (McapGateLib.Status memory) {
+        return abi.decode(t.marketCapGate(token), (McapGateLib.Status));
+    }
+
+    /// @dev circulating = totalSupply - dead - address(0), never counting a burn twice
+    function test_circulating_supply_takes_off_dead() public {
+        if (!forked) return;
+        address dead = 0x000000000000000000000000000000000000dEaD;
+        uint256 s = IERC20(TUSD).totalSupply();
+        uint256 c = RouteLib.circulatingSupply(TUSD);
+        assertEq(c, s - IERC20(TUSD).balanceOf(dead) - IERC20(TUSD).balanceOf(address(0)));
+        console.log("TUSD circulating (whole tokens):", c / 1e18);
+        assertLt(c, 100_000_000_000e18);
+    }
+
+    /// @dev every known token, routed or single-pool, gets a market cap from its own supply
+    function test_market_caps_from_real_supply() public {
+        if (!forked) return;
+        address[] memory all = t.getKnownTokens();
+        for (uint256 i; i < all.length; ++i) {
+            (bool enabled,,,,,,,,,,,,,,,,,,,,,,) = t.strategicTokens(all[i]);
+            if (!enabled) continue;
+            McapGateLib.Status memory g = _gate(all[i]);
+            console.log(vm.toString(all[i]), "mcap USD:", g.marketCapUsd / 1e18);
+            assertGt(g.marketCapUsd, 0);
+            assertLt(g.marketCapUsd, 1e12 * 1e18, "no absurd market cap");
+            assertFalse(g.open);
+        }
+    }
+
+    /// @dev 180 days without AMI: the fallback window is open, but DGUY is under $100M, so the sale is refused
+    function test_permissionless_needs_the_gate() public {
+        if (!forked) return;
+        vm.prank(owner);
+        t.buyStrategicToken(Routes.DGUY, 0.05 ether);
+        uint256 bal = IERC20(Routes.DGUY).balanceOf(address(t));
+        vm.warp(block.timestamp + 181 days);
+        vm.roll(block.number + 1);
+        t.pokeMarketCap(Routes.DGUY);
+        vm.expectRevert(TreasuryManagerV3.MarketCapGateClosed.selector);
+        t.permissionlessRebalanceStrategicToken(Routes.DGUY, bal / 100);
+    }
+
+    /// @dev the same, with DGUY's supply made 10,000x bigger so its market cap clears $100M: four readings 12h
+    ///      apart open the gate, the sale goes through in a later block, and a reading below $100M shuts it again
+    function test_permissionless_after_the_gate_opens() public {
+        if (!forked) return;
+        vm.prank(owner);
+        t.buyStrategicToken(Routes.DGUY, 0.05 ether);
+        uint256 bal = IERC20(Routes.DGUY).balanceOf(address(t));
+        uint256 ts = block.timestamp + 181 days;
+        // block number and time kept in locals: with via_ir the test's own block.number reads can be cached
+        uint256 bn = block.number;
+        vm.mockCall(Routes.DGUY, abi.encodeWithSelector(IERC20.totalSupply.selector), abi.encode(IERC20(Routes.DGUY).totalSupply() * 10_000));
+        for (uint256 i; i < 4; ++i) {
+            vm.warp(ts + i * 12 hours);
+            vm.roll(++bn);
+            vm.prank(makeAddr("anyone"));
+            t.pokeMarketCap(Routes.DGUY);
+        }
+        McapGateLib.Status memory g = _gate(Routes.DGUY);
+        console.log("DGUY mocked mcap USD:", g.marketCapUsd / 1e18);
+        assertEq(g.streak, 4);
+        assertFalse(g.open, "not in the block of the last reading");
+        vm.expectRevert(TreasuryManagerV3.MarketCapGateClosed.selector);
+        t.permissionlessRebalanceStrategicToken(Routes.DGUY, bal / 100);
+
+        vm.roll(++bn);
+        assertTrue(_gate(Routes.DGUY).open);
+        uint256 tusd0 = IERC20(TUSD).balanceOf(address(t));
+        vm.prank(makeAddr("anyone"));
+        t.permissionlessRebalanceStrategicToken(Routes.DGUY, bal / 100);
+        assertGt(IERC20(TUSD).balanceOf(address(t)), tusd0, "TUSD bought");
+
+        // the real supply again: an honest reading under $100M shuts the gate
+        vm.clearMockedCalls();
+        vm.warp(ts + 37 hours);
+        vm.roll(++bn);
+        t.pokeMarketCap(Routes.DGUY);
+        assertEq(_gate(Routes.DGUY).streak, 0);
+        assertFalse(_gate(Routes.DGUY).open);
     }
 }
