@@ -31,16 +31,26 @@ contract CollabRouterForkTest is Test {
     /// the TEST collab already on Base, with the DCAT and IPOD halves still booked
     ITurboCollab constant COLLAB = ITurboCollab(0xdF102a587d9D2cbD8b8ae995410439eB8882a4b7);
 
+    /// @dev the block right before the TEST collab's own burns of the DCAT and IPOD halves (Dec 15, 2026: txs
+    ///      0xf25f2d27… and 0xe22b896e…): the burn tests run there, so they never depend on what is booked today
+    uint256 constant BEFORE_BURNS = 70_839_812;
+
     CollabRouter r;
     bool forked;
+    string url;
 
     function setUp() public {
-        string memory url = vm.envOr("BASE_RPC_URL", string(""));
+        url = vm.envOr("BASE_RPC_URL", string(""));
         if (bytes(url).length == 0) return;
         uint256 blk = vm.envOr("FORK_BLOCK", uint256(0));
+        _forkAt(blk);
+        forked = true;
+    }
+
+    /// @dev a fork at `blk` (0 = latest), the B20 tokens mocked there and a fresh router
+    function _forkAt(uint256 blk) internal {
         if (blk == 0) vm.createSelectFork(url);
         else vm.createSelectFork(url, blk);
-        forked = true;
         address[] memory amzn = new address[](2);
         amzn[0] = Routes.POOL_USDC_AMZNC;
         amzn[1] = Routes.POOL_AMZNC_DGUY;
@@ -84,6 +94,7 @@ contract CollabRouterForkTest is Test {
     }
 
     function _collabBurn(uint256 pid, RouteLib.Hop[] memory hops, address token) internal {
+        _forkAt(BEFORE_BURNS);
         (uint256 booked,,,,,, uint256 burnedBefore,,) = COLLAB.books(pid);
         assertGt(booked, 0, "nothing booked");
         uint256 deadBefore = IERC20(token).balanceOf(DEAD);

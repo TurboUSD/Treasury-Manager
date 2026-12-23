@@ -44,13 +44,16 @@ Pools and V4 pool keys are in `script/Routes.sol`. More tokens later with `addSt
     the last counted one; a reading under $100M, at any time, resets the streak; more than 36h between counted
     readings restarts it.
   - The sale needs 4 counted readings (at least 36h held above $100M), the last one under 24h old, the market cap
-    still above $100M at the sale, and a later block than the last reading (never in the same transaction).
+    at the sale still above $100M and at least 90% of the last counted reading, and a later block than the last
+    reading (never in the same transaction).
   - A price faked inside one transaction can fake one reading at most; any honest reading in between resets it.
     AMI should poke every few hours. The fallback's own rules (180 days without AMI, 2% per 14 days, 0.5 ETH per
     sale, 2 ETH a day, 3% slippage) all still apply.
 - `marketCapGate(token)` returns `abi.encode(McapGateLib.Status)` for the dashboard: market cap now, streak,
   needed, last counted reading, next count time, open until, open, and the last 8 readings (time, market cap,
   counted), newest first.
+- One permissionless sale per 14-day window, at most 0.5 ETH quoted: whatever an attacker could squeeze out of one
+  sale is bounded by that, while faking a $100M market cap means moving the pool's price at every reading.
 - Runtime size: 24,432 bytes (limit 24,576). A new deploy is needed: the live v3 keeps the old rules.
 
 ## Run
@@ -68,6 +71,7 @@ Pools and V4 pool keys are in `script/Routes.sol`. More tokens later with `addSt
 ```bash
 BASE_RPC_URL=https://mainnet.base.org forge test -vv
 # when the public RPC lags ("block not found"), pin the fork a minute back:
+# CollabRouter's burn tests run at a fixed block before the TEST collab's own burns (archive RPC needed).
 # BASE_FORK_BLOCK=$(( $(cast block-number --rpc-url https://mainnet.base.org) - 30 )) BASE_RPC_URL=https://mainnet.base.org forge test -vv
 ```
 
