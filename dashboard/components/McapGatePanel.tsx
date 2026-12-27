@@ -171,8 +171,7 @@ function PokeButton({ token, onDone }: { token: `0x${string}`; onDone: () => voi
       <button
         onClick={() => writeContract({ address: TREASURY_V31, abi: treasuryAbi, functionName: "pokeMarketCap", args: [token], chainId: base.id })}
         disabled={isPending || isLoading}
-        className="btn btn-sm w-full"
-        style={{ background: isPending || isLoading ? "#1a1a1a" : GOLD, border: `1px solid ${GOLD}`, color: "#000" }}
+        className="tc-btn tc-btn--primary w-full"
       >
         {isPending || isLoading ? "Confirming…" : "Record a reading"}
       </button>
@@ -250,7 +249,7 @@ function GateCard({ g, now, preview, onDone }: { g: Gate; now: number; preview: 
       {preview ? null : ready && address ? (
         <PokeButton token={g.token} onDone={onDone} />
       ) : (
-        <button onClick={connect} className="btn btn-sm w-full" style={{ background: "transparent", border: `1px solid ${GOLD}`, color: GOLD }}>
+        <button onClick={connect} className="tc-btn tc-btn--ghost w-full">
           Connect Wallet
         </button>
       )}

@@ -5,12 +5,16 @@ import { Area, AreaChart, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, 
 import { parseEther, parseUnits } from "viem";
 import { base } from "viem/chains";
 import { useReadContract, useWaitForTransactionReceipt, useWriteContract } from "wagmi";
-import OpsChart from "~~/components/ops-chart/OpsChart";
+import { OpsChart } from "~~/components/tusd-chrome";
 import { useWallet } from "~~/components/wallet/WalletProvider";
-import McapGatePanel from "~~/components/McapGatePanel";
+import McapGatePanel, { TREASURY_V31 } from "~~/components/McapGatePanel";
 
 // ── Contract Addresses ─────────────────────────────────────────────────────
 const TREASURY_V1 = "0x3dbF93D110C677A1c063A600cb42940262f3BBd6" as const;
+// Contracts and Wallets shows these two once they are deployed: put their addresses here (the first one in
+// McapGatePanel.tsx, where the panel of the permissionless sale reads it too)
+//   TREASURY_V31: the new Treasury Manager, compatible with tokenized stocks
+const TURBOX_SALE = "0x0000000000000000000000000000000000000000" as `0x${string}`; // TurboX's sale contract
 const TREASURY_V2 = "0xAF8b3FEBA3411430FAc757968Ac1c9FB25b84107" as const;
 const TREASURY_V2_OLD = "0x65D240dD9Aa9280DcFb4a5648de8C0668a854E1b" as const;
 const TREASURY_V2_OLDEST = "0xefd86aAd40Cb4340d4ace8B5d8bf7692ADdc02f8" as const;
@@ -33,10 +37,9 @@ const LP_FEE_SOURCE = "0x33e2Eda238edcF470309b8c6D228986A1204c8f9" as const;
 
 // Staking contract (TUSD staking on Base)
 const STAKING_CONTRACT = "0x2a70a42BC0524aBCA9Bff59a51E7aAdB575DC89A" as const;
-// AMI 9000's operator wallet is read live (authorizedOperator), today 0x956FC5c2D871D4D2C90A38F948F89eDDFf1F914B.
-// The previous one, ami9000.base.eth, was compromised and replaced: it stays listed under Contracts and Wallets
-// as "Previous operator (retired)" so the old address is never lost.
-const AMI_OPERATOR_PREVIOUS = "0x2a248b2e5d22507c6b1ade62d92f59ad4516ced4" as const;
+// AMI 9000's operator wallet is read live (authorizedOperator), today 0x956FC5c2D871D4D2C90A38F948F89eDDFf1F914B, which
+// is where ami9000.base.eth points now. The previous one, 0x2a248b2e5d22507c6b1ade62d92f59ad4516ced4, was compromised and
+// replaced: the Operator row's tooltip under Contracts and Wallets keeps the record.
 
 // The active treasury address — change when v2 is deployed
 const ACTIVE_TREASURY =
@@ -819,7 +822,7 @@ function StatCard({ title, value, subtitle, emoji, tooltip }: { title: React.Rea
       </h3>
       <p className="text-base sm:text-xl font-bold mt-1 text-white">{value}</p>
       {subtitle && (
-        <div className="text-[10px] sm:text-sm mt-2" style={{ color: TEXT_DIM }}>
+        <div className="text-[13px] sm:text-base mt-2 leading-snug tabular-nums" style={{ color: TEXT_MUTED }}>
           {subtitle}
         </div>
       )}
@@ -982,12 +985,7 @@ function ClaimBurnButton() {
       <button
         onClick={handleClaimBurn}
         disabled={cbPending || cbConfirming}
-        className="btn btn-sm w-full"
-        style={{
-          background: cbPending || cbConfirming ? "#1a1a1a" : GOLD,
-          border: `1px solid ${GOLD}`,
-          color: "#000",
-        }}
+        className="tc-btn tc-btn--primary w-full"
       >
         {cbPending || cbConfirming ? "Confirming…" : "Claim & Burn"}
       </button>
@@ -1052,7 +1050,7 @@ function LegacyFeeBurnerPanel() {
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-white/60 mb-1">Claim & Burn</p>
             <p className="text-xs" style={{ color: TEXT_DIM }}>
-              Everyone can claim the fees at any moment. No owner, no admin, no pause — permissionless hyperstructure
+              Everyone can claim the fees at any moment. No owner, no admin, no pause: a permissionless hyperstructure.
             </p>
           </div>
           {ready && connectedAddress ? (
@@ -1060,8 +1058,7 @@ function LegacyFeeBurnerPanel() {
           ) : (
             <button
               onClick={connect}
-              className="btn btn-sm w-full"
-              style={{ background: "transparent", border: `1px solid ${GOLD}`, color: GOLD }}
+              className="tc-btn tc-btn--ghost w-full"
             >
               Connect Wallet
             </button>
@@ -2290,7 +2287,6 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
   );
   let dbClaimedTusd = 0;
   let dbClaimedWeth = 0;
-  let lastClaimTs = 0;
   const hardcodedClaimTxs = new Set(
     HISTORICAL_OPS_RAW.filter(op => op.type === "BurnEngine").map(op => op.txHash),
   );
@@ -2301,21 +2297,10 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
     const amt = op.buy_amount || 0;
     if (cur === "TUSD2" || cur === "TUSD") dbClaimedTusd += amt;
     else if (cur === "WETH") dbClaimedWeth += amt;
-    if (op.date_utc) {
-      const ts = Date.parse(op.date_utc);
-      if (!Number.isNaN(ts) && ts > lastClaimTs) lastClaimTs = ts;
-    }
   }
   const totalClaimedTusd = legacyClaimedTusd + dbClaimedTusd;
   const totalClaimedWeth = dbClaimedWeth;
   const totalClaimedTusdUsd = totalClaimedTusd * tusdPriceUsd + totalClaimedWeth * wethPriceUsd;
-  // Last claim = the most recent of: engine cycle timestamp (contract) or the
-  // newest FeeClaim operation (covers claimLegacyAndBurn done via AMI/button).
-  const lastClaimDate: Date | null = (() => {
-    const engineTs = engineLastCycle ? engineLastCycle.getTime() : 0;
-    const best = Math.max(engineTs, lastClaimTs);
-    return best > 0 ? new Date(best) : null;
-  })();
 
   // ── Strategic token rows from API ──
   type StrategicRow = {
@@ -2934,7 +2919,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
             value={tusdBalNum > 0 ? `${fmtBig(tusdBalNum)} \u20B8USD` : `0 \u20B8USD`}
             subtitle={tusdBalUsd > 0 ? fmtUsd(tusdBalUsd) : "\u2014"}
           />
-          <StatCard title="Strategic Portfolio" value={fmtUsd(strategicTotalUsd)} subtitle="(Combined token value)" />
+          <StatCard title="Strategic Portfolio" value={fmtUsd(strategicTotalUsd)} subtitle="Combined value" />
           <StatCard
             title="USDC Balance"
             value={usdcBalNum > 0 ? `${usdcBalNum < 1000 ? usdcBalNum.toFixed(2) : fmtBig(usdcBalNum)} USDC` : "0 USDC"}
@@ -3253,7 +3238,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                       <InfoTip align="right">
                         <span style={{ color: "#fff", fontWeight: 600 }}>{pctOfPool.toFixed(1)}%</span> of the ₸USD currently available
                         in the Uniswap pool ({fmtBigRound(tusdPoolBal)} ₸USD) would be bought. The bigger this share, the stronger the
-                        price impact — that is where the "+% on price" comes from.
+                        price impact: that is where the &quot;+% on price&quot; comes from.
                       </InfoTip>
                     </span>
                   </div>
@@ -3314,7 +3299,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                       <InfoTip align="right">
                         <span style={{ color: "#fff", fontWeight: 600 }}>{pctOfPool.toFixed(1)}%</span> of the ₸USD currently available
                         in the Uniswap pool ({fmtBigRound(tusdPoolBal)} ₸USD) would be bought. The bigger this share, the stronger the
-                        price impact — that is where the "+% on price" comes from.
+                        price impact: that is where the &quot;+% on price&quot; comes from.
                       </InfoTip>
                     </span>
                   </div>
@@ -4172,7 +4157,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
           <StatCard
             title="Cycles"
             value={`${engineCycles} execution${engineCycles !== 1 ? "s" : ""}`}
-            subtitle={lastClaimDate ? `Last: ${lastClaimDate.toISOString().slice(0, 10)}` : "No cycles yet"}
+            subtitle={engineLastCycle ? `Last: ${engineLastCycle.toISOString().slice(0, 10)}` : "No cycles yet"}
           />
         </div>
       </div>
@@ -4208,14 +4193,15 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
               ["BurnEngine", BURN_ENGINE],
               ["LegacyFeeClaimer", LEGACY_FEE_CLAIMER],
               ["Treasury Manager", TREASURY_V2],
+              ["Treasury Manager v2", TREASURY_V31],
+              ["TurboX Sale", TURBOX_SALE],
               ["Owner", ownerAddr || "0x0000000000000000000000000000000000000000"],
               ["Operator", operatorAddr || "0x0000000000000000000000000000000000000000"],
-              ["Previous operator (retired)", AMI_OPERATOR_PREVIOUS],
             ] as [string, `0x${string}`][]
-          ).map(([label, addr]) => {
+          ).filter(([label, addr]) => !/v2$|Sale$/.test(label) || !/^0x0+$/.test(addr)).map(([label, addr]) => {
             const BASE_NAMES: Record<string, string> = {
               "0x29c3246636977351b7f7238f77a873e62320799d": "turbousd.base.eth",
-              "0x2a248b2e5d22507c6b1ade62d92f59ad4516ced4": "ami9000.base.eth",
+              "0x956fc5c2d871d4d2c90a38f948f89eddff1f914b": "ami9000.base.eth",
             };
             const baseName = BASE_NAMES[addr.toLowerCase()] || null;
             return (
@@ -4225,9 +4211,8 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                   {label === "Operator" ? (
                     // AMI 9000's wallet changed after the old one was compromised: keep the old address on record
                     <InfoTip align="left">
-                      AMI 9000&apos;s wallet, read live from the Treasury Manager. The previous one (ami9000.base.eth,
-                      0x2a24…ced4) was compromised and replaced; it is kept on the row below for the record and no longer
-                      has any role in the treasury.
+                      AMI 9000&apos;s wallet, read live from the Treasury Manager. It replaced an earlier one
+                      (0x2a24…ced4) that was compromised and no longer has any role in the treasury.
                     </InfoTip>
                   ) : null}
                 </span>

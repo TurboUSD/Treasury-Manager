@@ -12,7 +12,7 @@ const RainbowKitCustomConnectButton = dynamic(
 );
 
 /**
- * The same header as turbousd.com (menu, live ticker, AMI eye and treasury donut, Get ₸USD), with the
+ * turbousd.com's own header (menu, language picker, live ticker, AMI's eye, Get ₸USD), with the
  * connected wallet's menu next to Get ₸USD once a wallet is connected. No section bar: the dashboard is one page.
  */
 export const Header = () => {
@@ -25,6 +25,7 @@ export const Header = () => {
     <TusdHeader
       site={{ label: "₸USD Treasury", href: "/" }}
       Link={Link}
+      ticker
       connect={ready && isConnected ? <RainbowKitCustomConnectButton /> : undefined}
     />
   );

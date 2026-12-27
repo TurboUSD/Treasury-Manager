@@ -284,7 +284,9 @@ export async function GET() {
       .single();
 
     const cacheAge = cacheRow?.updated_at ? Date.now() - new Date(cacheRow.updated_at).getTime() : Infinity;
-    const isFresh = cacheAge < CACHE_TTL_MS;
+    // while Vercel builds the page, the last figures do whatever their age: scanning the chain there only makes the
+    // deploy slower, and the first rebuild (ten minutes at most) brings the new ones
+    const isFresh = cacheAge < CACHE_TTL_MS || process.env.NEXT_PHASE === "phase-production-build";
 
     // If cache is fresh, return it immediately (+ operations from DB)
     if (isFresh && cacheRow?.data && Object.keys(cacheRow.data).length > 0) {

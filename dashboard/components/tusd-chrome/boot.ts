@@ -1,0 +1,9 @@
+// Generated from turbousd.com's repo (scripts/chrome): do not edit here.
+/**
+ * Runs in <head> before the page paints: a visitor who reads another language (?lang=, the cookie shared by every
+ * turbousd.com site, or the browser's own) gets the page hidden until it is translated, never more than 2.5 s, so the
+ * English does not flash. The dictionary starts loading right away.
+ */
+export const TC_BOOT = "(function(){try{var H={\"es\":[\"es\",\"ltr\",\"c9737bd1\"],\"pt\":[\"pt-BR\",\"ltr\",\"312ba343\"],\"fr\":[\"fr\",\"ltr\",\"6903665f\"],\"de\":[\"de\",\"ltr\",\"4c3bafbf\"],\"nl\":[\"nl\",\"ltr\",\"6cb87c24\"],\"ru\":[\"ru\",\"ltr\",\"6256394c\"],\"zh\":[\"zh-CN\",\"ltr\",\"7d0b75cc\"],\"zh-tw\":[\"zh-TW\",\"ltr\",\"1e98dd6c\"],\"ja\":[\"ja\",\"ltr\",\"737d2398\"],\"ko\":[\"ko\",\"ltr\",\"0550766b\"],\"vi\":[\"vi\",\"ltr\",\"e21628b1\"],\"id\":[\"id\",\"ltr\",\"35306572\"],\"ar\":[\"ar\",\"rtl\",\"91bba313\"]};var q=new URLSearchParams(location.search).get(\"lang\");var c=(document.cookie.match(/(?:^|;\\s*)tusd_lang=([a-z-]+)/)||[])[1];var m=location.pathname.match(/^\\/(es|pt|fr|de|nl|ru|zh|zh-tw|ja|ko|vi|id|ar)(\\/|$)/);var l=m?m[1]:q||c;if(!l){var L=navigator.languages||[navigator.language];for(var i=0;i<L.length;i++){var t=String(L[i]).toLowerCase(),k=t.split(\"-\")[0];if(k===\"en\")break;if(k===\"zh\"){l=/^zh-(tw|hk|mo|hant)/.test(t)?\"zh-tw\":\"zh\";break;}if(H[k]){l=k;break;}}}if(H[l]){var h=document.documentElement;h.classList.add(\"i18n-pending\");h.lang=H[l][0];h.dir=H[l][1];var p=fetch(\"/i18n/\"+l+\".json\").then(function(r){if(!r.ok)throw 0;return r.json()});p.catch(function(){});window.__i18nPre={l:l,p:p};setTimeout(function(){h.classList.remove(\"i18n-pending\")},2500);}}catch(e){}})();";
+/** goes with it, in the same <head> */
+export const TC_BOOT_CSS = "html.i18n-pending body{opacity:0}";
