@@ -2711,12 +2711,13 @@ html[dir="rtl"] .tc-chrome { text-align: right; }
 /* the main site pins its header and strip by themselves; here the whole block sticks, with the site's own bar in it */
 .tc-top { position: sticky; top: 0; z-index: 1500; }
 .tc-chrome .site-header, .tc-chrome .site-ticker { position: relative; inset: auto; top: auto; }
-/* the phone menu open: the page behind stays still and out of sight. An iPhone draws the page under its floating bar,
-   below where the menu ends, so covering it is not enough; what the menu itself opens (Join, the tips) stays */
+/* the phone menu open: the header is pinned to the screen with the menu inside it, as on the main site, so it fills the
+   whole screen and an iPhone carries it on under its floating bar; its place in the block above is kept, so the page
+   does not move. The page behind stays still and out of sight; what the menu opens (Join, the tips) does not */
 html.lenis-stopped { overflow: hidden !important; background: #000 !important; }
 html.lenis-stopped body { visibility: hidden; background: #000 !important; }
+html.lenis-stopped .tc-top { padding-top: 4rem; }
+html.lenis-stopped .tc-top > .site-header { position: fixed; inset: 0 0 auto; }
 html.lenis-stopped .tc-top > .site-header, html.lenis-stopped .tc-portal { visibility: visible; }
-/* the menu hangs from the header, over the site's own bar and page, and moves nothing */
-.tc-chrome .nav-drawer { position: absolute; top: 100%; left: 0; right: 0; }
 /* what the header opens goes over it (the block above is at 1500) */
 .tc-portal > * { z-index: 1600 !important; }
