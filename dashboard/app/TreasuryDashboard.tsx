@@ -2919,9 +2919,9 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
             tip="start"
             tooltip={
               <TipRows rows={[
-                ["BurnEngine:", `${fmtBigRound(engineBurned)} ₸USD`],
-                ["Treasury:", `${fmtBigRound(treasuryBurnedTotal)} ₸USD`],
-                ["External:", `${fmtBigRound(externalBurned)} ₸USD`],
+                ["BurnEngine:", `₸${fmtBigRound(engineBurned)}`],
+                ["Treasury:", `₸${fmtBigRound(treasuryBurnedTotal)}`],
+                ["External:", `₸${fmtBigRound(externalBurned)}`],
               ]} />
             }
           />
@@ -2939,8 +2939,8 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
             emoji="💸"
             tooltip={
               <TipRows rows={[
-                ["WETH Buyback:", `${fmtBigRound(buybackWethTusd)} ₸USD`],
-                ["USDC Buyback:", `${fmtBigRound(buybackUsdcTusd)} ₸USD`],
+                ["WETH Buyback:", `₸${fmtBigRound(buybackWethTusd)}`],
+                ["USDC Buyback:", `₸${fmtBigRound(buybackUsdcTusd)}`],
                 ["Str. Token Buys:", fmtUsdShort(strategicInvestedUsd)],
               ]} />
             }
@@ -2957,9 +2957,9 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
             tip="end"
             tooltip={
               <TipRows rows={[
-                ["Staking:", `${fmtBigRound(tusdStakedNum)} ₸USD`],
-                ["Liquid Staking:", `${fmtBigRound(tusdLiquidStakedNum)} ₸USD`],
-                ["Treasury:", `${fmtBigRound(tusdBalNum)} ₸USD`],
+                ["Staking:", `₸${fmtBigRound(tusdStakedNum)}`],
+                ["Liquid Staking:", `₸${fmtBigRound(tusdLiquidStakedNum)}`],
+                ["Treasury:", `₸${fmtBigRound(tusdBalNum)}`],
               ]} />
             }
           />
