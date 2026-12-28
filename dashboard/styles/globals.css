@@ -335,3 +335,6 @@ body {
 .tre-card > p + div { margin-top: 0.7rem; }
 @media (min-width: 640px) { .tre-card { padding: 1rem 1.1rem !important; } .tre-card > p, .tre-card > p + div { font-size: 1.15rem; } }
 @media (min-width: 1024px) { .lg\:grid-cols-4 > .tre-card > p, .lg\:grid-cols-4 > .tre-card > p + div { font-size: 1.05rem; } }
+
+/* its name is lit by the same wave, from green to white and back, in step with the figure */
+.tre-total--label { background-image: linear-gradient(100deg, transparent 34%, #fff 48%, #fff 54%, transparent 68%), linear-gradient(#43e397, #43e397); }

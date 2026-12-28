@@ -2860,12 +2860,10 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
       {/* Hero: Managed Funds */}
       <div className="tre-top">
         <div
-          className="tc-panel--neon tre-glass rounded-2xl px-5 py-5 sm:py-6 w-full text-center"
+          className="tc-panel--neon rounded-2xl px-5 py-5 sm:py-6 w-full text-center"
           style={{ background: CARD_BG, borderWidth: 1, borderStyle: "solid" }}
         >
-          {/* light runs across the glass and dies in the corner */}
-          <span className="tre-glass-light" aria-hidden />
-          <p className="text-xs uppercase tracking-widest !mb-1 !mt-0" style={{ color: GOLD }}>
+          <p className="tre-total tre-total--label text-[13px] sm:text-sm font-bold uppercase tracking-widest !mb-1 !mt-0">
             Managed Funds
           </p>
           <p className="tre-total text-[2.6rem] sm:text-5xl font-bold leading-tight tabular-nums !my-0">{fmtUsd(totalManagedUsd + (engineBurned + treasuryBurnedTotal) * tusdPriceUsd)}</p>
@@ -3057,7 +3055,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                           {/* Mobile: tap to toggle ALL rows USD */}
                           <span className="sm:hidden cursor-pointer" onClick={() => setStratShowUsd(prev => !prev)}>
                             {stratShowUsd ? (
-                              <span style={{ color: TEXT_MUTED, fontWeight: 600 }}>
+                              <span>
                                 {row.valueUsd > 0 ? fmtUsd(row.valueUsd) : "—"}
                               </span>
                             ) : (
@@ -3065,13 +3063,13 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                             )}
                           </span>
                         </td>
-                        <td className="hidden sm:table-cell" style={{ color: TEXT_MUTED, fontWeight: 600 }}>
+                        <td className="hidden sm:table-cell text-white">
                           {row.valueUsd > 0 ? fmtUsd(row.valueUsd) : "—"}
                         </td>
-                        <td className="hidden sm:table-cell" style={{ color: TEXT_DIM }}>
+                        <td className="hidden sm:table-cell text-white">
                           {buyPriceFmt}
                         </td>
-                        <td style={{ color: TEXT_DIM }}>
+                        <td className="text-white">
                           <span className="inline-flex items-center whitespace-nowrap">
                           {/* Desktop: show date */}
                           <span className="hidden sm:inline">{row.lastOpDate || "—"}</span>
@@ -3081,7 +3079,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                             onClick={() => setStratShowBuyPrice(prev => !prev)}
                           >
                             {stratShowBuyPrice ? (
-                              <span style={{ color: TEXT_MUTED, fontWeight: 600 }}>{buyPriceFmt}</span>
+                              <span>{buyPriceFmt}</span>
                             ) : (
                               row.lastOpDate || "—"
                             )}
@@ -3656,7 +3654,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                         {/* Mobile: tap to toggle between amount and USD */}
                         <span className="sm:hidden cursor-pointer" onClick={() => setOpsShowUsd(prev => !prev)}>
                           {opsShowUsd ? (
-                            <span style={{ color: TEXT_MUTED, fontWeight: 600 }}>{op.usdValue || "\u2014"}</span>
+                            <span>{op.usdValue || "\u2014"}</span>
                           ) : (
                             <span>
                               {compactAmount(op.amount)}
@@ -3673,10 +3671,10 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                           )}
                         </span>
                       </td>
-                      <td className="hidden sm:table-cell" style={{ color: TEXT_MUTED, fontWeight: 600 }}>
+                      <td className="hidden sm:table-cell text-white">
                         {op.usdValue}
                       </td>
-                      <td style={{ color: TEXT_DIM }}>
+                      <td className="text-white">
                         <TxDate hash={op.txHash}>{op.date}</TxDate>
                       </td>
                     </tr>
