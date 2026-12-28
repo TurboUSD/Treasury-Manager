@@ -22,6 +22,7 @@
     --radius-lg: 0.5rem;
     --radius-xl: 0.75rem;
     --radius-2xl: 1rem;
+    --blur-sm: 8px;
     --blur-md: 12px;
     --blur-xl: 24px;
     --default-transition-duration: 150ms;
@@ -197,6 +198,9 @@
 .tc-chrome .visible {
     visibility: visible;
   }
+.tc-chrome .\!absolute {
+    position: absolute !important;
+  }
 .tc-chrome .absolute {
     position: absolute;
   }
@@ -269,6 +273,9 @@
 .tc-chrome .z-50 {
     z-index: 50;
   }
+.tc-chrome .z-\[1\] {
+    z-index: 1;
+  }
 .tc-chrome .z-\[60\] {
     z-index: 60;
   }
@@ -277,6 +284,9 @@
   }
 .tc-chrome .z-\[100\] {
     z-index: 100;
+  }
+.tc-chrome .z-\[130\] {
+    z-index: 130;
   }
 .tc-chrome .order-last {
     order: 9999;
@@ -932,6 +942,9 @@
       border-color: color-mix(in oklab, var(--color-white) 33%, transparent);
     }
   }
+.tc-chrome .bg-\[\#0b0d0c\] {
+    background-color: #0b0d0c;
+  }
 .tc-chrome .bg-\[\#0b0d0c\]\/95 {
     background-color: color-mix(in oklab, #0b0d0c 95%, transparent);
   }
@@ -942,6 +955,12 @@
     background-color: color-mix(in srgb, #000 60%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-black) 60%, transparent);
+    }
+  }
+.tc-chrome .bg-black\/70 {
+    background-color: color-mix(in srgb, #000 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 70%, transparent);
     }
   }
 .tc-chrome .bg-black\/80 {
@@ -1012,6 +1031,9 @@
   }
 .tc-chrome .p-3 {
     padding: calc(var(--spacing) * 3);
+  }
+.tc-chrome .p-4 {
+    padding: calc(var(--spacing) * 4);
   }
 .tc-chrome .\!px-3 {
     padding-inline: calc(var(--spacing) * 3) !important;
@@ -1209,6 +1231,9 @@
 .tc-chrome .text-\[14px\] {
     font-size: 14px;
   }
+.tc-chrome .text-\[15px\] {
+    font-size: 15px;
+  }
 .tc-chrome .text-\[16px\] {
     font-size: 16px;
   }
@@ -1365,6 +1390,11 @@
   }
 .tc-chrome .backdrop-blur-md {
     --tw-backdrop-blur: blur(var(--blur-md));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
+.tc-chrome .backdrop-blur-sm {
+    --tw-backdrop-blur: blur(var(--blur-sm));
     -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
     backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
   }
@@ -1886,6 +1916,11 @@
 @media (width < 40rem) {
     .tc-chrome .max-sm\:\[\&\>\*\]\:flex-1 > * {
       flex: 1;
+    }
+  }
+@media (hover:hover) and (pointer:fine) {
+    .tc-chrome .\[\@media\(hover\:hover\)_and_\(pointer\:fine\)\]\:inline-flex {
+      display: inline-flex;
     }
   }
 .tc-chrome {
