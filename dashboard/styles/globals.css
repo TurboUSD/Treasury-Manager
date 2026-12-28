@@ -230,22 +230,20 @@ body {
   position: absolute; inset: 0; pointer-events: none;
   background-image: linear-gradient(rgba(245, 245, 245, 0.075) 1px, transparent 1px), linear-gradient(90deg, rgba(245, 245, 245, 0.075) 1px, transparent 1px);
   background-size: 48px 48px;
-  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(#000 calc(100% - 220px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(#000 calc(100% - 220px), transparent);
   mask-composite: intersect;
 }
 .tre-page > :not(.tre-grid) { position: relative; }
-.tre-top, .tre-sec { width: 100%; max-width: 1024px; margin-inline: auto; padding-inline: 1rem; }
+.tre-top, .tre-sec { width: 100%; max-width: 848px; margin-inline: auto; padding-inline: 1rem; }
 .tre-top { margin-bottom: 1rem; }
 .tre-top + .tre-sec { margin-top: 1.5rem; }
-.tre-sec { padding-block: 2.5rem; scroll-margin-top: 6rem; }
-.tre-sec::before { content: ""; position: absolute; top: 0; left: 1rem; right: 1rem; height: 1px; background: rgba(255, 255, 255, 0.1); }
+.tre-sec { padding-block: 1.6rem; scroll-margin-top: 6rem; }
 .tre-eyebrow { font-size: 0.72rem !important; }
 .tre-card { transition: border-color 0.2s, box-shadow 0.2s; }
 @media (hover: hover) { .tre-card:hover { border-color: rgba(67, 227, 151, 0.55) !important; box-shadow: 0 0 22px rgba(0, 202, 106, 0.16); } }
 @media (min-width: 640px) {
   .tre-top, .tre-sec { padding-inline: 1.5rem; }
-  .tre-sec { padding-block: 3.5rem; }
-  .tre-sec::before { left: 1.5rem; right: 1.5rem; }
+  .tre-sec { padding-block: 2.1rem; }
   .tre-eyebrow { font-size: 0.8rem !important; }
 }
 
@@ -331,3 +329,9 @@ body {
 .tre-zero-n { height: calc(var(--z) * 4.55); margin-block: calc(var(--z) * -1); padding-block: calc(var(--z) * 0.9); box-sizing: border-box; font-size: calc(var(--z) * 3.5); font-weight: 900; line-height: calc(var(--z) * 2.75); }
 .tre-zero-l { font-size: calc(var(--z) * 0.88); font-weight: 800; line-height: calc(var(--z) * 1.5); white-space: nowrap; }
 @media (min-width: 640px) { .tre-zero-card { --z: 17px; } .tre-zero-text { flex: 0 1 auto; max-width: 21.5em; } }
+
+/* the stat cards hug what they hold: no paragraph margins left under the last line */
+.tre-card > p, .tre-card > div > p { margin-bottom: 0; }
+.tre-card > p + div { margin-top: 0.7rem; }
+@media (min-width: 640px) { .tre-card { padding: 1rem 1.1rem !important; } .tre-card > p, .tre-card > p + div { font-size: 1.15rem; } }
+@media (min-width: 1024px) { .lg\:grid-cols-4 > .tre-card > p, .lg\:grid-cols-4 > .tre-card > p + div { font-size: 1.05rem; } }
