@@ -19,9 +19,9 @@
  "Combined value": "Tổng giá trị",
  "USDC Balance": "Số dư USDC",
  "WETH Balance": "Số dư WETH",
- "The portfolio": "Danh mục",
- "Strategic token‖balance": [
-  "Token",
+ "Token by token": "Từng token",
+ "Strategic‖portfolio": [
+  "Danh mục",
   "chiến lược"
  ],
  "USD Value": "Giá trị USD",

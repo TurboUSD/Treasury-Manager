@@ -19,10 +19,10 @@
  "Combined value": "Общая стоимость",
  "USDC Balance": "Баланс USDC",
  "WETH Balance": "Баланс WETH",
- "The portfolio": "Портфель",
- "Strategic token‖balance": [
-  "Стратегические",
-  "токены"
+ "Token by token": "Токен за токеном",
+ "Strategic‖portfolio": [
+  "Стратегический",
+  "портфель"
  ],
  "USD Value": "В USD",
  "Buy Price": "Цена покупки",

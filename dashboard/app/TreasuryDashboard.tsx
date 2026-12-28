@@ -3003,7 +3003,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
       {/* Strategic Token Balance Table — hidden if no tokens held */}
       {hasStrategicTokens && (
         <div className="tre-sec">
-          <SectionTitle eyebrow="The portfolio" end="balance">Strategic token</SectionTitle>
+          <SectionTitle eyebrow="Token by token" end="portfolio">Strategic</SectionTitle>
           <div
             className="rounded-xl overflow-hidden text-xs sm:text-sm"
             style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}` }}

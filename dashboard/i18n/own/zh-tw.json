@@ -19,10 +19,10 @@
  "Combined value": "合計價值",
  "USDC Balance": "USDC 餘額",
  "WETH Balance": "WETH 餘額",
- "The portfolio": "投資組合",
- "Strategic token‖balance": [
-  "戰略代幣",
-  "餘額"
+ "Token by token": "逐個代幣",
+ "Strategic‖portfolio": [
+  "戰略",
+  "組合"
  ],
  "USD Value": "美元價值",
  "Buy Price": "買入價",

@@ -19,10 +19,10 @@
  "Combined value": "Valeur totale",
  "USDC Balance": "Solde USDC",
  "WETH Balance": "Solde WETH",
- "The portfolio": "Le portefeuille",
- "Strategic token‖balance": [
-  "Tokens",
-  "stratégiques"
+ "Token by token": "Token par token",
+ "Strategic‖portfolio": [
+  "Portefeuille",
+  "stratégique"
  ],
  "USD Value": "Valeur USD",
  "Buy Price": "Prix d’achat",
