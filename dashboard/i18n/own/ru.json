@@ -6,7 +6,6 @@
  "excluding burns": "без учёта сжиганий",
  "₸USD Burned": "₸USD сожжено",
  "USD Buybacks": "USD выкуплено",
- "Str. Token Buys": "Страт. покупки",
  "In Contracts": "В контрактах",
  "₸USD In Contracts": "₸USD в контрактах",
  "₸USD sold · ever": "₸USD продано · всего",
@@ -20,7 +19,7 @@
  "Combined value": "Общая стоимость",
  "USDC Balance": "Баланс USDC",
  "WETH Balance": "Баланс WETH",
- "The basket": "Корзина",
+ "The portfolio": "Портфель",
  "Strategic token‖balance": [
   "Стратегические",
   "токены"
@@ -30,7 +29,7 @@
  "Entry": "Вход",
  "View": "Открыть",
  "View ↗": "Открыть ↗",
- "Tap amount to see USD value and Entry for purchase price": "Нажмите на количество, чтобы увидеть сумму в USD, и на вход, чтобы увидеть цену покупки",
+ "Tap amount to see USD value and Entry for purchase price.": "Нажмите на количество, чтобы увидеть сумму в USD, и на вход, чтобы увидеть цену покупки.",
  "The next buyback": "Следующий выкуп",
  "Buyback if all strategic tokens reach ${#}M": "Выкуп, если все стратегические токены достигнут ${#} млн",
  "buyback": "выкупа",
@@ -52,14 +51,14 @@
   "из",
   null
  ],
- "Tap amount to see USD value": "Нажмите на количество, чтобы увидеть сумму в USD",
+ "Tap amount to see USD value.": "Нажмите на количество, чтобы увидеть сумму в USD.",
  "Price and moves": "Цена и действия",
  "Activity‖on the chart": [
   "Активность",
   "на графике"
  ],
- "Pinch to zoom · drag to pan · tap a marker": "Масштаб щипком · тяните · нажмите на метку",
- "Wheel or pinch to zoom · drag to pan · wheel over an axis to rescale it · double-click to reset · click a marker for its receipt": "Колесо или щипок для масштаба · тяните для сдвига · колесо над осью меняет её масштаб · двойной клик сбрасывает · клик по метке открывает чек",
+ "Pinch to zoom · drag to pan · tap a marker.": "Масштаб щипком · тяните · нажмите на метку.",
+ "Wheel or pinch to zoom · drag to pan · wheel over an axis to rescale it · double-click to reset · click a marker for its receipt.": "Колесо или щипок для масштаба · тяните для сдвига · колесо над осью меняет её масштаб · двойной клик сбрасывает · клик по метке открывает чек.",
  "Its history": "Её история",
  "Treasury composition‖over time": [
   "Состав казны",
@@ -73,13 +72,12 @@
   "Преимущество",
   "дефляции"
  ],
- "Supply model": "Модель предложения",
  "Projection": "Прогноз",
  "US Dollar (M{#})": "Доллар (M{#})",
  "US Dollar": "Доллар",
  "Gold": "Золото",
  "%/yr": "%/год",
- "Normalized supply index (base {#}). Shows how each asset's total supply changes over time relative to its starting point.": "Нормированный индекс предложения (база {#}). Показывает, как меняется общее предложение каждого актива относительно начала.",
+ "Normalized supply index (base {#}).": "Нормированный индекс предложения (база {#}).",
  "Fees into burns": "Комиссии в сжигания",
  "Total Burned": "Всего сожжено",
  "Pending Fees": "Ожидающие комиссии",
@@ -103,7 +101,6 @@
  "Claim & Burn": "Собрать и сжечь",
  "Everyone can claim the fees at any moment. No owner, no admin, no pause: a permissionless hyperstructure.": "Любой может собрать комиссии в любой момент. Без владельца, админа и паузы: гиперструктура без разрешений.",
  "How it works": "Как это работает",
- "Connect Wallet": "Подключить кошелёк",
  "Confirming…": "Подтверждение…",
  "No fees to claim": "Нет комиссий",
  "Check it yourself": "Проверьте сами",
@@ -126,7 +123,7 @@
  ],
  "Burned": "Сожжено",
  "Buybacks": "Выкуплено",
- "Ask it why it made a move.": "Спросите, почему она совершила операцию.",
+ "Ask it why it made a move": "Спросите, почему она совершила операцию",
  "Talk to AMI": "Поговорить с AMI",
  "Amount": "Сумма",
  "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys and burns. Verifiable onchain.": [
@@ -134,5 +131,13 @@
   "₸USD",
   ". Только блокирует, покупает и сжигает."
  ],
- "Last": "Последний"
+ "Last": "Последний",
+ "(Str. tokens)": "(Стратег.)",
+ "Str. Token Buys:": "Страт. покупки:",
+ "WETH Buyback:": "Выкуп за WETH:",
+ "USDC Buyback:": "Выкуп за USDC:",
+ "Treasury:": "Казначейство:",
+ "External:": "Внешние:",
+ "Liquid Staking:": "Ликвидный стейкинг:",
+ "Connect Wallet": "Подключить кошелёк"
 }

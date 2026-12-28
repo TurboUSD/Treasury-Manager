@@ -6,7 +6,6 @@
  "excluding burns": "소각 제외",
  "₸USD Burned": "소각된 ₸USD",
  "USD Buybacks": "USD 바이백",
- "Str. Token Buys": "전략 토큰 매수",
  "In Contracts": "컨트랙트 내",
  "₸USD In Contracts": "컨트랙트 내 ₸USD",
  "₸USD sold · ever": "₸USD 누적 매도",
@@ -20,7 +19,7 @@
  "Combined value": "합산 가치",
  "USDC Balance": "USDC 잔액",
  "WETH Balance": "WETH 잔액",
- "The basket": "바스켓",
+ "The portfolio": "포트폴리오",
  "Strategic token‖balance": [
   "전략 토큰",
   "잔액"
@@ -30,7 +29,7 @@
  "Entry": "진입일",
  "View": "보기",
  "View ↗": "보기 ↗",
- "Tap amount to see USD value and Entry for purchase price": "수량을 누르면 USD 가치, 진입일을 누르면 매수가 표시",
+ "Tap amount to see USD value and Entry for purchase price.": "수량을 누르면 USD 가치, 진입일을 누르면 매수가 표시.",
  "The next buyback": "다음 바이백",
  "Buyback if all strategic tokens reach ${#}M": "모든 전략 토큰이 ${#}M 도달 시 바이백",
  "buyback": "바이백",
@@ -52,14 +51,14 @@
   "/",
   null
  ],
- "Tap amount to see USD value": "수량을 누르면 USD 가치 표시",
+ "Tap amount to see USD value.": "수량을 누르면 USD 가치 표시.",
  "Price and moves": "가격과 움직임",
  "Activity‖on the chart": [
   "차트 위",
   "활동"
  ],
- "Pinch to zoom · drag to pan · tap a marker": "핀치 확대 · 드래그 · 마커 탭",
- "Wheel or pinch to zoom · drag to pan · wheel over an axis to rescale it · double-click to reset · click a marker for its receipt": "휠이나 핀치로 확대 · 드래그로 이동 · 축 위에서 휠로 배율 조정 · 더블 클릭으로 초기화 · 마커 클릭 시 영수증",
+ "Pinch to zoom · drag to pan · tap a marker.": "핀치 확대 · 드래그 · 마커 탭.",
+ "Wheel or pinch to zoom · drag to pan · wheel over an axis to rescale it · double-click to reset · click a marker for its receipt.": "휠이나 핀치로 확대 · 드래그로 이동 · 축 위에서 휠로 배율 조정 · 더블 클릭으로 초기화 · 마커 클릭 시 영수증.",
  "Its history": "변화 기록",
  "Treasury composition‖over time": [
   "금고 구성",
@@ -73,13 +72,12 @@
   "디플레이션의",
   "우위"
  ],
- "Supply model": "공급 모델",
  "Projection": "예측",
  "US Dollar (M{#})": "미국 달러 (M{#})",
  "US Dollar": "미국 달러",
  "Gold": "금",
  "%/yr": "%/년",
- "Normalized supply index (base {#}). Shows how each asset's total supply changes over time relative to its starting point.": "정규화 공급 지수(기준 {#}). 각 자산의 총공급이 시작점 대비 어떻게 변하는지 보여줍니다.",
+ "Normalized supply index (base {#}).": "정규화 공급 지수(기준 {#}).",
  "Fees into burns": "수수료를 소각으로",
  "Total Burned": "총 소각량",
  "Pending Fees": "대기 중 수수료",
@@ -103,7 +101,6 @@
  "Claim & Burn": "청구 및 소각",
  "Everyone can claim the fees at any moment. No owner, no admin, no pause: a permissionless hyperstructure.": "누구나 언제든 수수료를 청구할 수 있습니다. 소유자도, 관리자도, 중지도 없는 무허가 하이퍼스트럭처.",
  "How it works": "작동 방식",
- "Connect Wallet": "지갑 연결",
  "Confirming…": "확인 중…",
  "No fees to claim": "청구할 수수료 없음",
  "Check it yourself": "직접 확인하세요",
@@ -126,7 +123,7 @@
  ],
  "Burned": "소각됨",
  "Buybacks": "바이백",
- "Ask it why it made a move.": "어떤 거래를 왜 했는지 물어보세요.",
+ "Ask it why it made a move": "어떤 거래를 왜 했는지 물어보세요",
  "Talk to AMI": "AMI와 대화하기",
  "Amount": "수량",
  "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys and burns. Verifiable onchain.": [
@@ -134,5 +131,13 @@
   "₸USD",
   "를 매도하거나 출금하는 기능이 없습니다. 잠그고, 사고, 소각할 뿐입니다. 온체인에서 검증 가능."
  ],
- "Last": "최근"
+ "Last": "최근",
+ "(Str. tokens)": "(전략 토큰)",
+ "Str. Token Buys:": "전략 토큰 매수:",
+ "WETH Buyback:": "WETH 바이백:",
+ "USDC Buyback:": "USDC 바이백:",
+ "Treasury:": "트레저리:",
+ "External:": "외부:",
+ "Liquid Staking:": "리퀴드 스테이킹:",
+ "Connect Wallet": "지갑 연결"
 }

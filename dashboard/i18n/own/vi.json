@@ -6,7 +6,6 @@
  "excluding burns": "không tính phần đốt",
  "₸USD Burned": "₸USD đã đốt",
  "USD Buybacks": "USD mua lại",
- "Str. Token Buys": "Mua token CL",
  "In Contracts": "Trong hợp đồng",
  "₸USD In Contracts": "₸USD trong hợp đồng",
  "₸USD sold · ever": "₸USD đã bán · mọi lúc",
@@ -20,7 +19,7 @@
  "Combined value": "Tổng giá trị",
  "USDC Balance": "Số dư USDC",
  "WETH Balance": "Số dư WETH",
- "The basket": "Rổ token",
+ "The portfolio": "Danh mục",
  "Strategic token‖balance": [
   "Token",
   "chiến lược"
@@ -30,7 +29,7 @@
  "Entry": "Ngày mua",
  "View": "Xem",
  "View ↗": "Xem ↗",
- "Tap amount to see USD value and Entry for purchase price": "Chạm vào số lượng để xem giá trị USD, vào ngày mua để xem giá mua",
+ "Tap amount to see USD value and Entry for purchase price.": "Chạm vào số lượng để xem giá trị USD, vào ngày mua để xem giá mua.",
  "The next buyback": "Lần mua lại tiếp theo",
  "Buyback if all strategic tokens reach ${#}M": "Mua lại nếu mọi token chiến lược đạt ${#}M",
  "buyback": "mua lại",
@@ -52,14 +51,14 @@
   "/",
   null
  ],
- "Tap amount to see USD value": "Chạm vào số lượng để xem giá trị USD",
+ "Tap amount to see USD value.": "Chạm vào số lượng để xem giá trị USD.",
  "Price and moves": "Giá và giao dịch",
  "Activity‖on the chart": [
   "Hoạt động",
   "trên biểu đồ"
  ],
- "Pinch to zoom · drag to pan · tap a marker": "Chụm để phóng · kéo · chạm vào điểm",
- "Wheel or pinch to zoom · drag to pan · wheel over an axis to rescale it · double-click to reset · click a marker for its receipt": "Lăn hoặc chụm để phóng · kéo để di chuyển · lăn trên trục để đổi tỷ lệ · nhấp đúp để đặt lại · nhấp vào điểm để xem biên nhận",
+ "Pinch to zoom · drag to pan · tap a marker.": "Chụm để phóng · kéo · chạm vào điểm.",
+ "Wheel or pinch to zoom · drag to pan · wheel over an axis to rescale it · double-click to reset · click a marker for its receipt.": "Lăn hoặc chụm để phóng · kéo để di chuyển · lăn trên trục để đổi tỷ lệ · nhấp đúp để đặt lại · nhấp vào điểm để xem biên nhận.",
  "Its history": "Lịch sử",
  "Treasury composition‖over time": [
   "Cơ cấu ngân quỹ",
@@ -73,13 +72,12 @@
   "Lợi thế",
   "giảm phát"
  ],
- "Supply model": "Mô hình cung",
  "Projection": "Dự báo",
  "US Dollar (M{#})": "Đô la Mỹ (M{#})",
  "US Dollar": "Đô la Mỹ",
  "Gold": "Vàng",
  "%/yr": "%/năm",
- "Normalized supply index (base {#}). Shows how each asset's total supply changes over time relative to its starting point.": "Chỉ số cung chuẩn hóa (gốc {#}). Cho thấy tổng cung của từng tài sản thay đổi ra sao so với điểm bắt đầu.",
+ "Normalized supply index (base {#}).": "Chỉ số cung chuẩn hóa (gốc {#}).",
  "Fees into burns": "Từ phí thành đốt",
  "Total Burned": "Tổng đã đốt",
  "Pending Fees": "Phí chờ nhận",
@@ -103,7 +101,6 @@
  "Claim & Burn": "Nhận & đốt",
  "Everyone can claim the fees at any moment. No owner, no admin, no pause: a permissionless hyperstructure.": "Ai cũng có thể nhận phí bất cứ lúc nào. Không chủ, không admin, không tạm dừng: một siêu cấu trúc không cần cấp phép.",
  "How it works": "Cách hoạt động",
- "Connect Wallet": "Kết nối ví",
  "Confirming…": "Đang xác nhận…",
  "No fees to claim": "Không có phí để nhận",
  "Check it yourself": "Tự kiểm tra",
@@ -126,7 +123,7 @@
  ],
  "Burned": "Đã đốt",
  "Buybacks": "Mua lại",
- "Ask it why it made a move.": "Hỏi lý do một giao dịch.",
+ "Ask it why it made a move": "Hỏi lý do một giao dịch",
  "Talk to AMI": "Trò chuyện với AMI",
  "Amount": "Số lượng",
  "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys and burns. Verifiable onchain.": [
@@ -134,5 +131,13 @@
   "₸USD",
   ". Chỉ khóa, mua và đốt. Xác minh được onchain."
  ],
- "Last": "Gần nhất"
+ "Last": "Gần nhất",
+ "(Str. tokens)": "(Token CL)",
+ "Str. Token Buys:": "Mua token CL:",
+ "WETH Buyback:": "Mua lại WETH:",
+ "USDC Buyback:": "Mua lại USDC:",
+ "Treasury:": "Ngân quỹ:",
+ "External:": "Bên ngoài:",
+ "Liquid Staking:": "Staking thanh khoản:",
+ "Connect Wallet": "Kết nối ví"
 }

@@ -6,7 +6,6 @@
  "excluding burns": "不含銷毀",
  "₸USD Burned": "已銷毀 ₸USD",
  "USD Buybacks": "USD 回購",
- "Str. Token Buys": "戰略代幣買入",
  "In Contracts": "合約中",
  "₸USD In Contracts": "合約中的 ₸USD",
  "₸USD sold · ever": "累計賣出 ₸USD",
@@ -20,7 +19,7 @@
  "Combined value": "合計價值",
  "USDC Balance": "USDC 餘額",
  "WETH Balance": "WETH 餘額",
- "The basket": "一籃子代幣",
+ "The portfolio": "投資組合",
  "Strategic token‖balance": [
   "戰略代幣",
   "餘額"
@@ -30,7 +29,7 @@
  "Entry": "買入日",
  "View": "查看",
  "View ↗": "查看 ↗",
- "Tap amount to see USD value and Entry for purchase price": "點按數量查看美元價值，點按買入日查看買入價",
+ "Tap amount to see USD value and Entry for purchase price.": "點按數量查看美元價值，點按買入日查看買入價。",
  "The next buyback": "下一次回購",
  "Buyback if all strategic tokens reach ${#}M": "若所有戰略代幣市值達到 ${#}M 的回購",
  "buyback": "回購",
@@ -52,14 +51,14 @@
   "頁，共",
   null
  ],
- "Tap amount to see USD value": "點按數量查看美元價值",
+ "Tap amount to see USD value.": "點按數量查看美元價值。",
  "Price and moves": "價格與操作",
  "Activity‖on the chart": [
   "圖表上的",
   "活動"
  ],
- "Pinch to zoom · drag to pan · tap a marker": "雙指縮放 · 拖動 · 點按標記",
- "Wheel or pinch to zoom · drag to pan · wheel over an axis to rescale it · double-click to reset · click a marker for its receipt": "滾輪或雙指縮放 · 拖動平移 · 在座標軸上滾動可調整比例 · 雙擊重置 · 點擊標記查看憑證",
+ "Pinch to zoom · drag to pan · tap a marker.": "雙指縮放 · 拖動 · 點按標記。",
+ "Wheel or pinch to zoom · drag to pan · wheel over an axis to rescale it · double-click to reset · click a marker for its receipt.": "滾輪或雙指縮放 · 拖動平移 · 在座標軸上滾動可調整比例 · 雙擊重置 · 點擊標記查看憑證。",
  "Its history": "歷史變化",
  "Treasury composition‖over time": [
   "金庫構成",
@@ -73,13 +72,12 @@
   "通縮的",
   "優勢"
  ],
- "Supply model": "供應模型",
  "Projection": "預測",
  "US Dollar (M{#})": "美元 (M{#})",
  "US Dollar": "美元",
  "Gold": "黃金",
  "%/yr": "%/年",
- "Normalized supply index (base {#}). Shows how each asset's total supply changes over time relative to its starting point.": "標準化供應指數（基準 {#}）。顯示各資產總供應量相對起點的變化。",
+ "Normalized supply index (base {#}).": "標準化供應指數（基準 {#}）。",
  "Fees into burns": "手續費變銷毀",
  "Total Burned": "累計銷毀",
  "Pending Fees": "待領取手續費",
@@ -103,7 +101,6 @@
  "Claim & Burn": "領取並銷毀",
  "Everyone can claim the fees at any moment. No owner, no admin, no pause: a permissionless hyperstructure.": "任何人隨時都可領取手續費。沒有所有者、管理員或暫停功能：無需許可的超級結構。",
  "How it works": "運作方式",
- "Connect Wallet": "連接錢包",
  "Confirming…": "確認中…",
  "No fees to claim": "沒有可領取的手續費",
  "Check it yourself": "親自驗證",
@@ -126,7 +123,7 @@
  ],
  "Burned": "已銷毀",
  "Buybacks": "回購",
- "Ask it why it made a move.": "問問它為何執行某筆操作。",
+ "Ask it why it made a move": "問問它為何執行某筆操作",
  "Talk to AMI": "與 AMI 對話",
  "Amount": "數量",
  "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys and burns. Verifiable onchain.": [
@@ -134,5 +131,13 @@
   "₸USD",
   "的功能，只會鎖定、買入和銷毀。一切均可在鏈上驗證，任何人都能隨時查看。"
  ],
- "Last": "上次"
+ "Last": "上次",
+ "(Str. tokens)": "(戰略代幣)",
+ "Str. Token Buys:": "戰略代幣買入：",
+ "WETH Buyback:": "WETH 回購：",
+ "USDC Buyback:": "USDC 回購：",
+ "Treasury:": "金庫：",
+ "External:": "外部：",
+ "Liquid Staking:": "流動性質押：",
+ "Connect Wallet": "連接錢包"
 }

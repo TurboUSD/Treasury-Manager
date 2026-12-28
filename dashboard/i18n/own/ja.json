@@ -6,7 +6,6 @@
  "excluding burns": "バーンを除く",
  "₸USD Burned": "バーン済み ₸USD",
  "USD Buybacks": "USD買い戻し",
- "Str. Token Buys": "戦略トークン購入",
  "In Contracts": "コントラクト内",
  "₸USD In Contracts": "コントラクト内 ₸USD",
  "₸USD sold · ever": "₸USD 累計売却",
@@ -20,7 +19,7 @@
  "Combined value": "合計額",
  "USDC Balance": "USDC残高",
  "WETH Balance": "WETH残高",
- "The basket": "バスケット",
+ "The portfolio": "ポートフォリオ",
  "Strategic token‖balance": [
   "戦略トークン",
   "残高"
@@ -30,7 +29,7 @@
  "Entry": "購入日",
  "View": "見る",
  "View ↗": "見る ↗",
- "Tap amount to see USD value and Entry for purchase price": "数量をタップでUSD換算、購入日をタップで購入価格",
+ "Tap amount to see USD value and Entry for purchase price.": "数量をタップでUSD換算、購入日をタップで購入価格。",
  "The next buyback": "次の買い戻し",
  "Buyback if all strategic tokens reach ${#}M": "全戦略トークンが${#}M到達時の買い戻し",
  "buyback": "の買い戻し",
@@ -52,14 +51,14 @@
   "/",
   null
  ],
- "Tap amount to see USD value": "数量をタップでUSD換算",
+ "Tap amount to see USD value.": "数量をタップでUSD換算。",
  "Price and moves": "価格と動き",
  "Activity‖on the chart": [
   "チャート上の",
   "動き"
  ],
- "Pinch to zoom · drag to pan · tap a marker": "ピンチで拡大 · ドラッグ · マーカーをタップ",
- "Wheel or pinch to zoom · drag to pan · wheel over an axis to rescale it · double-click to reset · click a marker for its receipt": "ホイールかピンチで拡大 · ドラッグで移動 · 軸の上でホイールすると縮尺変更 · ダブルクリックでリセット · マーカーをクリックで記録を表示",
+ "Pinch to zoom · drag to pan · tap a marker.": "ピンチで拡大 · ドラッグ · マーカーをタップ。",
+ "Wheel or pinch to zoom · drag to pan · wheel over an axis to rescale it · double-click to reset · click a marker for its receipt.": "ホイールかピンチで拡大 · ドラッグで移動 · 軸の上でホイールすると縮尺変更 · ダブルクリックでリセット · マーカーをクリックで記録を表示。",
  "Its history": "これまでの推移",
  "Treasury composition‖over time": [
   "トレジャリー構成",
@@ -73,13 +72,12 @@
   "デフレの",
   "強み"
  ],
- "Supply model": "供給モデル",
  "Projection": "予測",
  "US Dollar (M{#})": "米ドル (M{#})",
  "US Dollar": "米ドル",
  "Gold": "金",
  "%/yr": "%/年",
- "Normalized supply index (base {#}). Shows how each asset's total supply changes over time relative to its starting point.": "正規化した供給指数（基準 {#}）。各資産の総供給量が起点からどう変わるかを示します。",
+ "Normalized supply index (base {#}).": "正規化した供給指数（基準 {#}）。",
  "Fees into burns": "手数料をバーンへ",
  "Total Burned": "総バーン量",
  "Pending Fees": "未請求の手数料",
@@ -103,7 +101,6 @@
  "Claim & Burn": "請求してバーン",
  "Everyone can claim the fees at any moment. No owner, no admin, no pause: a permissionless hyperstructure.": "誰でもいつでも手数料を請求できます。所有者も管理者も停止もない、許可不要のハイパーストラクチャー。",
  "How it works": "仕組み",
- "Connect Wallet": "ウォレットを接続",
  "Confirming…": "確認中…",
  "No fees to claim": "請求できる手数料なし",
  "Check it yourself": "自分で確かめる",
@@ -126,7 +123,7 @@
  ],
  "Burned": "バーン済み",
  "Buybacks": "買い戻し",
- "Ask it why it made a move.": "取引の理由を聞いてみましょう。",
+ "Ask it why it made a move": "取引の理由を聞いてみましょう",
  "Talk to AMI": "AMI と話す",
  "Amount": "数量",
  "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys and burns. Verifiable onchain.": [
@@ -134,5 +131,13 @@
   "₸USD",
   "を売却・引き出す機能はありません。できるのはロック、購入、バーンだけ。オンチェーンで検証できます。"
  ],
- "Last": "前回"
+ "Last": "前回",
+ "(Str. tokens)": "(戦略トークン)",
+ "Str. Token Buys:": "戦略トークン購入：",
+ "WETH Buyback:": "WETHで買戻し：",
+ "USDC Buyback:": "USDCで買戻し：",
+ "Treasury:": "トレジャリー：",
+ "External:": "外部：",
+ "Liquid Staking:": "リキッドステーキング：",
+ "Connect Wallet": "ウォレットを接続"
 }

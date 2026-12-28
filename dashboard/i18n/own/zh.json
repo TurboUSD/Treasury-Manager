@@ -6,7 +6,6 @@
  "excluding burns": "不含销毁",
  "₸USD Burned": "已销毁 ₸USD",
  "USD Buybacks": "USD 回购",
- "Str. Token Buys": "战略代币买入",
  "In Contracts": "合约中",
  "₸USD In Contracts": "合约中的 ₸USD",
  "₸USD sold · ever": "累计卖出 ₸USD",
@@ -20,7 +19,7 @@
  "Combined value": "合计价值",
  "USDC Balance": "USDC 余额",
  "WETH Balance": "WETH 余额",
- "The basket": "一篮子代币",
+ "The portfolio": "投资组合",
  "Strategic token‖balance": [
   "战略代币",
   "余额"
@@ -30,7 +29,7 @@
  "Entry": "买入日",
  "View": "查看",
  "View ↗": "查看 ↗",
- "Tap amount to see USD value and Entry for purchase price": "点按数量查看美元价值，点按买入日查看买入价",
+ "Tap amount to see USD value and Entry for purchase price.": "点按数量查看美元价值，点按买入日查看买入价。",
  "The next buyback": "下一次回购",
  "Buyback if all strategic tokens reach ${#}M": "若所有战略代币市值达到 ${#}M 的回购",
  "buyback": "回购",
@@ -52,14 +51,14 @@
   "页，共",
   null
  ],
- "Tap amount to see USD value": "点按数量查看美元价值",
+ "Tap amount to see USD value.": "点按数量查看美元价值。",
  "Price and moves": "价格与操作",
  "Activity‖on the chart": [
   "图表上的",
   "活动"
  ],
- "Pinch to zoom · drag to pan · tap a marker": "双指缩放 · 拖动 · 点按标记",
- "Wheel or pinch to zoom · drag to pan · wheel over an axis to rescale it · double-click to reset · click a marker for its receipt": "滚轮或双指缩放 · 拖动平移 · 在坐标轴上滚动可调整比例 · 双击重置 · 点击标记查看凭证",
+ "Pinch to zoom · drag to pan · tap a marker.": "双指缩放 · 拖动 · 点按标记。",
+ "Wheel or pinch to zoom · drag to pan · wheel over an axis to rescale it · double-click to reset · click a marker for its receipt.": "滚轮或双指缩放 · 拖动平移 · 在坐标轴上滚动可调整比例 · 双击重置 · 点击标记查看凭证。",
  "Its history": "历史变化",
  "Treasury composition‖over time": [
   "金库构成",
@@ -73,13 +72,12 @@
   "通缩的",
   "优势"
  ],
- "Supply model": "供应模型",
  "Projection": "预测",
  "US Dollar (M{#})": "美元 (M{#})",
  "US Dollar": "美元",
  "Gold": "黄金",
  "%/yr": "%/年",
- "Normalized supply index (base {#}). Shows how each asset's total supply changes over time relative to its starting point.": "标准化供应指数（基准 {#}）。显示各资产总供应量相对起点的变化。",
+ "Normalized supply index (base {#}).": "标准化供应指数（基准 {#}）。",
  "Fees into burns": "手续费变销毁",
  "Total Burned": "累计销毁",
  "Pending Fees": "待领取手续费",
@@ -103,7 +101,6 @@
  "Claim & Burn": "领取并销毁",
  "Everyone can claim the fees at any moment. No owner, no admin, no pause: a permissionless hyperstructure.": "任何人随时都可领取手续费。没有所有者、管理员或暂停功能：无需许可的超级结构。",
  "How it works": "运作方式",
- "Connect Wallet": "连接钱包",
  "Confirming…": "确认中…",
  "No fees to claim": "没有可领取的手续费",
  "Check it yourself": "亲自验证",
@@ -126,7 +123,7 @@
  ],
  "Burned": "已销毁",
  "Buybacks": "回购",
- "Ask it why it made a move.": "问问它为何执行某笔操作。",
+ "Ask it why it made a move": "问问它为何执行某笔操作",
  "Talk to AMI": "与 AMI 对话",
  "Amount": "数量",
  "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys and burns. Verifiable onchain.": [
@@ -134,5 +131,13 @@
   "₸USD",
   "的功能，只会锁定、买入和销毁。一切均可在链上验证，任何人都能随时查看。"
  ],
- "Last": "上次"
+ "Last": "上次",
+ "(Str. tokens)": "(战略代币)",
+ "Str. Token Buys:": "战略代币买入：",
+ "WETH Buyback:": "WETH 回购：",
+ "USDC Buyback:": "USDC 回购：",
+ "Treasury:": "金库：",
+ "External:": "外部：",
+ "Liquid Staking:": "流动性质押：",
+ "Connect Wallet": "连接钱包"
 }

@@ -6,7 +6,6 @@
  "excluding burns": "باستثناء الحرق",
  "₸USD Burned": "₸USD محروقة",
  "USD Buybacks": "USD مُعاد شراؤها",
- "Str. Token Buys": "شراء استراتيجي",
  "In Contracts": "في العقود",
  "₸USD In Contracts": "₸USD في العقود",
  "₸USD sold · ever": "₸USD مُباعة · إطلاقًا",
@@ -20,7 +19,7 @@
  "Combined value": "القيمة الإجمالية",
  "USDC Balance": "رصيد USDC",
  "WETH Balance": "رصيد WETH",
- "The basket": "السلة",
+ "The portfolio": "المحفظة",
  "Strategic token‖balance": [
   "الرموز",
   "الاستراتيجية"
@@ -30,7 +29,7 @@
  "Entry": "الدخول",
  "View": "عرض",
  "View ↗": "عرض ↗",
- "Tap amount to see USD value and Entry for purchase price": "اضغط على الكمية لرؤية القيمة بالدولار وعلى الدخول لرؤية سعر الشراء",
+ "Tap amount to see USD value and Entry for purchase price.": "اضغط على الكمية لرؤية القيمة بالدولار وعلى الدخول لرؤية سعر الشراء.",
  "The next buyback": "إعادة الشراء القادمة",
  "Buyback if all strategic tokens reach ${#}M": "إعادة الشراء إذا بلغت كل الرموز الاستراتيجية {#} مليون دولار",
  "buyback": "إعادة شراء",
@@ -52,14 +51,14 @@
   "من",
   null
  ],
- "Tap amount to see USD value": "اضغط على الكمية لرؤية القيمة بالدولار",
+ "Tap amount to see USD value.": "اضغط على الكمية لرؤية القيمة بالدولار.",
  "Price and moves": "السعر والحركات",
  "Activity‖on the chart": [
   "النشاط",
   "على الرسم البياني"
  ],
- "Pinch to zoom · drag to pan · tap a marker": "قرّب بإصبعين · اسحب · اضغط على علامة",
- "Wheel or pinch to zoom · drag to pan · wheel over an axis to rescale it · double-click to reset · click a marker for its receipt": "العجلة أو القرص للتقريب · اسحب للتحريك · العجلة على محور لتغيير مقياسه · نقرتان لإعادة الضبط · انقر على علامة لرؤية إيصالها",
+ "Pinch to zoom · drag to pan · tap a marker.": "قرّب بإصبعين · اسحب · اضغط على علامة.",
+ "Wheel or pinch to zoom · drag to pan · wheel over an axis to rescale it · double-click to reset · click a marker for its receipt.": "العجلة أو القرص للتقريب · اسحب للتحريك · العجلة على محور لتغيير مقياسه · نقرتان لإعادة الضبط · انقر على علامة لرؤية إيصالها.",
  "Its history": "تاريخها",
  "Treasury composition‖over time": [
   "تكوين الخزينة",
@@ -73,13 +72,12 @@
   "ميزة",
   "الانكماش"
  ],
- "Supply model": "نموذج المعروض",
  "Projection": "توقع",
  "US Dollar (M{#})": "الدولار (M{#})",
  "US Dollar": "الدولار",
  "Gold": "الذهب",
  "%/yr": "%/سنة",
- "Normalized supply index (base {#}). Shows how each asset's total supply changes over time relative to its starting point.": "مؤشر معروض موحّد (الأساس {#}). يوضح كيف يتغير إجمالي المعروض لكل أصل مقارنة بنقطة بدايته.",
+ "Normalized supply index (base {#}).": "مؤشر معروض موحّد (الأساس {#}).",
  "Fees into burns": "من الرسوم إلى الحرق",
  "Total Burned": "إجمالي المحروق",
  "Pending Fees": "رسوم معلّقة",
@@ -103,7 +101,6 @@
  "Claim & Burn": "طالب واحرق",
  "Everyone can claim the fees at any moment. No owner, no admin, no pause: a permissionless hyperstructure.": "يمكن للجميع المطالبة بالرسوم في أي وقت. بلا مالك ولا مدير ولا إيقاف: بنية فائقة دون إذن.",
  "How it works": "كيف يعمل",
- "Connect Wallet": "اربط المحفظة",
  "Confirming…": "جارٍ التأكيد…",
  "No fees to claim": "لا توجد رسوم",
  "Check it yourself": "تحقق بنفسك",
@@ -126,7 +123,7 @@
  ],
  "Burned": "محروقة",
  "Buybacks": "إعادة شراء",
- "Ask it why it made a move.": "اسألها لماذا نفّذت عملية ما.",
+ "Ask it why it made a move": "اسألها لماذا نفّذت عملية ما",
  "Talk to AMI": "تحدّث إلى AMI",
  "Amount": "الكمية",
  "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys and burns. Verifiable onchain.": [
@@ -134,5 +131,13 @@
   "₸USD",
   "أو سحبه. إنه يقفل ويشتري ويحرق فقط. يمكن التحقق على السلسلة."
  ],
- "Last": "الأخير"
+ "Last": "الأخير",
+ "(Str. tokens)": "(استراتيجية)",
+ "Str. Token Buys:": "شراء استراتيجي:",
+ "WETH Buyback:": "إعادة شراء WETH:",
+ "USDC Buyback:": "إعادة شراء USDC:",
+ "Treasury:": "الخزينة:",
+ "External:": "خارجي:",
+ "Liquid Staking:": "تخزين سائل:",
+ "Connect Wallet": "اربط المحفظة"
 }

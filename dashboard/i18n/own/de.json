@@ -6,7 +6,6 @@
  "excluding burns": "ohne Burns",
  "₸USD Burned": "₸USD verbrannt",
  "USD Buybacks": "USD-Rückkäufe",
- "Str. Token Buys": "Strat. Käufe",
  "In Contracts": "In Verträgen",
  "₸USD In Contracts": "₸USD in Verträgen",
  "₸USD sold · ever": "₸USD verkauft · je",
@@ -20,7 +19,7 @@
  "Combined value": "Gesamtwert",
  "USDC Balance": "USDC-Bestand",
  "WETH Balance": "WETH-Bestand",
- "The basket": "Der Korb",
+ "The portfolio": "Das Portfolio",
  "Strategic token‖balance": [
   "Strategische",
   "Token"
@@ -30,7 +29,7 @@
  "Entry": "Einstieg",
  "View": "Öffnen",
  "View ↗": "Öffnen ↗",
- "Tap amount to see USD value and Entry for purchase price": "Betrag antippen für den USD-Wert, Einstieg für den Kaufpreis",
+ "Tap amount to see USD value and Entry for purchase price.": "Betrag antippen für den USD-Wert, Einstieg für den Kaufpreis.",
  "The next buyback": "Der nächste Rückkauf",
  "Buyback if all strategic tokens reach ${#}M": "Rückkauf, wenn alle strategischen Token {#} Mio. $ erreichen",
  "buyback": "Rückkauf",
@@ -52,14 +51,14 @@
   "von",
   null
  ],
- "Tap amount to see USD value": "Betrag antippen für den USD-Wert",
+ "Tap amount to see USD value.": "Betrag antippen für den USD-Wert.",
  "Price and moves": "Preis und Bewegungen",
  "Activity‖on the chart": [
   "Aktivität",
   "im Chart"
  ],
- "Pinch to zoom · drag to pan · tap a marker": "Zoomen · ziehen · Markierung antippen",
- "Wheel or pinch to zoom · drag to pan · wheel over an axis to rescale it · double-click to reset · click a marker for its receipt": "Mausrad oder Pinch zum Zoomen · ziehen zum Bewegen · Mausrad auf einer Achse skaliert sie · Doppelklick setzt zurück · Klick auf eine Markierung zeigt den Beleg",
+ "Pinch to zoom · drag to pan · tap a marker.": "Zoomen · ziehen · Markierung antippen.",
+ "Wheel or pinch to zoom · drag to pan · wheel over an axis to rescale it · double-click to reset · click a marker for its receipt.": "Mausrad oder Pinch zum Zoomen · ziehen zum Bewegen · Mausrad auf einer Achse skaliert sie · Doppelklick setzt zurück · Klick auf eine Markierung zeigt den Beleg.",
  "Its history": "Ihre Geschichte",
  "Treasury composition‖over time": [
   "Zusammensetzung",
@@ -73,13 +72,12 @@
   "Der Vorteil der",
   "Deflation"
  ],
- "Supply model": "Mengenmodell",
  "Projection": "Prognose",
  "US Dollar (M{#})": "US-Dollar (M{#})",
  "US Dollar": "US-Dollar",
  "Gold": "Gold",
  "%/yr": "%/Jahr",
- "Normalized supply index (base {#}). Shows how each asset's total supply changes over time relative to its starting point.": "Normalisierter Mengenindex (Basis {#}). Zeigt, wie sich die Gesamtmenge jedes Assets gegenüber dem Start verändert.",
+ "Normalized supply index (base {#}).": "Normalisierter Mengenindex (Basis {#}).",
  "Fees into burns": "Aus Gebühren werden Burns",
  "Total Burned": "Gesamt verbrannt",
  "Pending Fees": "Offene Gebühren",
@@ -103,7 +101,6 @@
  "Claim & Burn": "Einziehen & verbrennen",
  "Everyone can claim the fees at any moment. No owner, no admin, no pause: a permissionless hyperstructure.": "Jeder kann die Gebühren jederzeit einziehen. Kein Besitzer, kein Admin, keine Pause: eine erlaubnisfreie Hyperstruktur.",
  "How it works": "So funktioniert es",
- "Connect Wallet": "Wallet verbinden",
  "Confirming…": "Bestätigung…",
  "No fees to claim": "Keine offenen Gebühren",
  "Check it yourself": "Prüf es selbst",
@@ -126,7 +123,7 @@
  ],
  "Burned": "Verbrannt",
  "Buybacks": "Rückkäufe",
- "Ask it why it made a move.": "Frag sie nach dem Warum.",
+ "Ask it why it made a move": "Frag sie nach dem Warum",
  "Talk to AMI": "Sprich mit AMI",
  "Amount": "Menge",
  "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys and burns. Verifiable onchain.": [
@@ -134,5 +131,13 @@
   "₸USD",
   "weder verkaufen noch abziehen. Er sperrt, kauft und verbrennt nur."
  ],
- "Last": "Zuletzt"
+ "Last": "Zuletzt",
+ "(Str. tokens)": "(Strat. Token)",
+ "Str. Token Buys:": "Strat. Käufe:",
+ "WETH Buyback:": "WETH-Rückkauf:",
+ "USDC Buyback:": "USDC-Rückkauf:",
+ "Treasury:": "Treasury:",
+ "External:": "Extern:",
+ "Liquid Staking:": "Liquid Staking:",
+ "Connect Wallet": "Wallet verbinden"
 }

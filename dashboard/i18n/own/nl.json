@@ -6,7 +6,6 @@
  "excluding burns": "zonder burns",
  "₸USD Burned": "₸USD verbrand",
  "USD Buybacks": "USD teruggekocht",
- "Str. Token Buys": "Strat. aankopen",
  "In Contracts": "In contracten",
  "₸USD In Contracts": "₸USD in contracten",
  "₸USD sold · ever": "₸USD verkocht · ooit",
@@ -20,7 +19,7 @@
  "Combined value": "Totale waarde",
  "USDC Balance": "USDC-saldo",
  "WETH Balance": "WETH-saldo",
- "The basket": "Het mandje",
+ "The portfolio": "De portefeuille",
  "Strategic token‖balance": [
   "Strategische",
   "tokens"
@@ -30,7 +29,7 @@
  "Entry": "Instap",
  "View": "Bekijk",
  "View ↗": "Bekijk ↗",
- "Tap amount to see USD value and Entry for purchase price": "Tik op het aantal voor de USD-waarde en op instap voor de aankoopprijs",
+ "Tap amount to see USD value and Entry for purchase price.": "Tik op het aantal voor de USD-waarde en op instap voor de aankoopprijs.",
  "The next buyback": "De volgende terugkoop",
  "Buyback if all strategic tokens reach ${#}M": "Terugkoop als alle strategische tokens ${#} mln halen",
  "buyback": "terugkoop",
@@ -52,14 +51,14 @@
   "van",
   null
  ],
- "Tap amount to see USD value": "Tik op het aantal voor de USD-waarde",
+ "Tap amount to see USD value.": "Tik op het aantal voor de USD-waarde.",
  "Price and moves": "Prijs en bewegingen",
  "Activity‖on the chart": [
   "Activiteit",
   "op de grafiek"
  ],
- "Pinch to zoom · drag to pan · tap a marker": "Knijp om te zoomen · sleep · tik op een punt",
- "Wheel or pinch to zoom · drag to pan · wheel over an axis to rescale it · double-click to reset · click a marker for its receipt": "Scroll of knijp om te zoomen · sleep om te schuiven · scroll op een as om te schalen · dubbelklik om te resetten · klik op een punt voor het bewijs",
+ "Pinch to zoom · drag to pan · tap a marker.": "Knijp om te zoomen · sleep · tik op een punt.",
+ "Wheel or pinch to zoom · drag to pan · wheel over an axis to rescale it · double-click to reset · click a marker for its receipt.": "Scroll of knijp om te zoomen · sleep om te schuiven · scroll op een as om te schalen · dubbelklik om te resetten · klik op een punt voor het bewijs.",
  "Its history": "De geschiedenis",
  "Treasury composition‖over time": [
   "Samenstelling",
@@ -73,13 +72,12 @@
   "Het voordeel van",
   "deflatie"
  ],
- "Supply model": "Aanbodmodel",
  "Projection": "Prognose",
  "US Dollar (M{#})": "Dollar (M{#})",
  "US Dollar": "Dollar",
  "Gold": "Goud",
  "%/yr": "%/jaar",
- "Normalized supply index (base {#}). Shows how each asset's total supply changes over time relative to its starting point.": "Genormaliseerde aanbodindex (basis {#}). Toont hoe het totale aanbod van elk activum verandert ten opzichte van het begin.",
+ "Normalized supply index (base {#}).": "Genormaliseerde aanbodindex (basis {#}).",
  "Fees into burns": "Van fees naar burns",
  "Total Burned": "Totaal verbrand",
  "Pending Fees": "Openstaande fees",
@@ -103,7 +101,6 @@
  "Claim & Burn": "Claimen & verbranden",
  "Everyone can claim the fees at any moment. No owner, no admin, no pause: a permissionless hyperstructure.": "Iedereen kan de fees op elk moment claimen. Geen eigenaar, geen admin, geen pauze: een hyperstructuur zonder toestemming.",
  "How it works": "Zo werkt het",
- "Connect Wallet": "Wallet verbinden",
  "Confirming…": "Bevestigen…",
  "No fees to claim": "Geen fees te claimen",
  "Check it yourself": "Controleer het zelf",
@@ -126,7 +123,7 @@
  ],
  "Burned": "Verbrand",
  "Buybacks": "Teruggekocht",
- "Ask it why it made a move.": "Vraag waarom het iets deed.",
+ "Ask it why it made a move": "Vraag waarom het iets deed",
  "Talk to AMI": "Praat met AMI",
  "Amount": "Aantal",
  "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys and burns. Verifiable onchain.": [
@@ -134,5 +131,13 @@
   "₸USD",
   "verkopen of opnemen. Alleen kopen en verbranden."
  ],
- "Last": "Laatste"
+ "Last": "Laatste",
+ "(Str. tokens)": "(Strat. tokens)",
+ "Str. Token Buys:": "Strat. aankopen:",
+ "WETH Buyback:": "WETH-terugkoop:",
+ "USDC Buyback:": "USDC-terugkoop:",
+ "Treasury:": "Treasury:",
+ "External:": "Extern:",
+ "Liquid Staking:": "Liquid staking:",
+ "Connect Wallet": "Wallet verbinden"
 }

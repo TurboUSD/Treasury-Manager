@@ -6,7 +6,6 @@
  "excluding burns": "hors burns",
  "₸USD Burned": "₸USD brûlés",
  "USD Buybacks": "USD rachetés",
- "Str. Token Buys": "Achats stratég.",
  "In Contracts": "En contrats",
  "₸USD In Contracts": "₸USD en contrats",
  "₸USD sold · ever": "₸USD vendus · jamais",
@@ -20,7 +19,7 @@
  "Combined value": "Valeur totale",
  "USDC Balance": "Solde USDC",
  "WETH Balance": "Solde WETH",
- "The basket": "Le panier",
+ "The portfolio": "Le portefeuille",
  "Strategic token‖balance": [
   "Tokens",
   "stratégiques"
@@ -30,7 +29,7 @@
  "Entry": "Entrée",
  "View": "Voir",
  "View ↗": "Voir ↗",
- "Tap amount to see USD value and Entry for purchase price": "Touchez le montant pour la valeur en USD et l’entrée pour le prix d’achat",
+ "Tap amount to see USD value and Entry for purchase price.": "Touchez le montant pour la valeur en USD et l’entrée pour le prix d’achat.",
  "The next buyback": "Le prochain rachat",
  "Buyback if all strategic tokens reach ${#}M": "Rachat si tous les tokens stratégiques atteignent {#} M$",
  "buyback": "de rachat",
@@ -52,14 +51,14 @@
   "sur",
   null
  ],
- "Tap amount to see USD value": "Touchez le montant pour la valeur en USD",
+ "Tap amount to see USD value.": "Touchez le montant pour la valeur en USD.",
  "Price and moves": "Prix et mouvements",
  "Activity‖on the chart": [
   "Activité",
   "sur le graphique"
  ],
- "Pinch to zoom · drag to pan · tap a marker": "Pincez pour zoomer · glissez · touchez un repère",
- "Wheel or pinch to zoom · drag to pan · wheel over an axis to rescale it · double-click to reset · click a marker for its receipt": "Molette ou pincement pour zoomer · glissez pour déplacer · molette sur un axe pour l’ajuster · double-clic pour réinitialiser · clic sur un repère pour son reçu",
+ "Pinch to zoom · drag to pan · tap a marker.": "Pincez pour zoomer · glissez · touchez un repère.",
+ "Wheel or pinch to zoom · drag to pan · wheel over an axis to rescale it · double-click to reset · click a marker for its receipt.": "Molette ou pincement pour zoomer · glissez pour déplacer · molette sur un axe pour l’ajuster · double-clic pour réinitialiser · clic sur un repère pour son reçu.",
  "Its history": "Son histoire",
  "Treasury composition‖over time": [
   "Composition de la trésorerie",
@@ -73,13 +72,12 @@
   "L’avantage de la",
   "déflation"
  ],
- "Supply model": "Modèle d’offre",
  "Projection": "Projection",
  "US Dollar (M{#})": "Dollar (M{#})",
  "US Dollar": "Dollar",
  "Gold": "Or",
  "%/yr": "%/an",
- "Normalized supply index (base {#}). Shows how each asset's total supply changes over time relative to its starting point.": "Indice d’offre normalisé (base {#}). Montre l’évolution de l’offre totale de chaque actif par rapport à son point de départ.",
+ "Normalized supply index (base {#}).": "Indice d’offre normalisé (base {#}).",
  "Fees into burns": "Des frais aux burns",
  "Total Burned": "Total brûlé",
  "Pending Fees": "Frais en attente",
@@ -103,7 +101,6 @@
  "Claim & Burn": "Réclamer et brûler",
  "Everyone can claim the fees at any moment. No owner, no admin, no pause: a permissionless hyperstructure.": "Chacun peut réclamer les frais à tout moment. Sans propriétaire, sans admin, sans pause : une hyperstructure sans permission.",
  "How it works": "Comment ça marche",
- "Connect Wallet": "Connecter le wallet",
  "Confirming…": "Confirmation…",
  "No fees to claim": "Aucun frais à réclamer",
  "Check it yourself": "Vérifiez vous-même",
@@ -126,7 +123,7 @@
  ],
  "Burned": "Brûlés",
  "Buybacks": "Rachats",
- "Ask it why it made a move.": "Demandez-lui la raison d'un mouvement.",
+ "Ask it why it made a move": "Demandez-lui la raison d'un mouvement",
  "Talk to AMI": "Parler à AMI",
  "Amount": "Montant",
  "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys and burns. Verifiable onchain.": [
@@ -134,5 +131,13 @@
   "₸USD",
   ". Il bloque, achète et brûle."
  ],
- "Last": "Dernier"
+ "Last": "Dernier",
+ "(Str. tokens)": "(Tokens strat.)",
+ "Str. Token Buys:": "Achats stratég. :",
+ "WETH Buyback:": "Rachat WETH :",
+ "USDC Buyback:": "Rachat USDC :",
+ "Treasury:": "Trésorerie :",
+ "External:": "Externes :",
+ "Liquid Staking:": "Staking liquide :",
+ "Connect Wallet": "Connecter le wallet"
 }

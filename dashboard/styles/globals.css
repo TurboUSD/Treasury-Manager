@@ -322,3 +322,21 @@ body {
 
 /* its name is lit by the same wave, from green to white and back, in step with the figure */
 .tre-total--label { background-image: linear-gradient(100deg, transparent 34%, #fff 48%, #fff 54%, transparent 68%), linear-gradient(#43e397, #43e397); }
+
+/* the breakdown over a figure card: centred on it, but on a phone the outer cards open theirs from their own edge,
+   so none sticks out of the row or of the screen */
+.tre-tip { left: 50%; transform: translateX(-50%); }
+.tre-tip-rows { display: grid; grid-template-columns: auto auto; gap: 0.2rem 0.9rem; line-height: 1.5; }
+.tre-tip-rows > :nth-child(odd) { color: #fff; font-weight: 600; text-align: start; }
+.tre-tip-rows > :nth-child(even) { text-align: start; direction: ltr; font-variant-numeric: tabular-nums; }
+.tre-stat-note { font-size: 0.72em; font-weight: 500; color: #9aa39f; white-space: nowrap; }
+@media (max-width: 639px) {
+  .tre-tip--start { left: auto; inset-inline-start: 0; transform: none; }
+  .tre-tip--end { left: auto; inset-inline-end: 0; transform: none; }
+}
+
+/* the line that explains a table or a chart: the same type, the same start and the same room under it on every card */
+.tre-note { margin: 0.6rem 0 0; padding: 0 1rem 0.8rem; font-size: 11px; line-height: 1.4; color: #8a8a8a; text-align: start; }
+/* inside a card that already has its own padding */
+.tre-note--in { padding: 0; margin: 0.9rem 0 -0.2rem; }
+@media (min-width: 640px) { .tre-note--in { margin: 1.1rem 0 -0.5rem -0.5rem; } [dir="rtl"] .tre-note--in { margin: 1.1rem -0.5rem -0.5rem 0; } }

@@ -306,8 +306,8 @@
 .tc-chrome .mx-auto {
     margin-inline: auto;
   }
-.tc-chrome .-ms-1 {
-    margin-inline-start: calc(var(--spacing) * -1);
+.tc-chrome .ms-2 {
+    margin-inline-start: calc(var(--spacing) * 2);
   }
 .tc-chrome .mt-0\.5 {
     margin-top: calc(var(--spacing) * 0.5);
@@ -1095,6 +1095,12 @@
 .tc-chrome .py-px {
     padding-block: 1px;
   }
+.tc-chrome .ps-\[11px\] {
+    padding-inline-start: 11px;
+  }
+.tc-chrome .pe-4 {
+    padding-inline-end: calc(var(--spacing) * 4);
+  }
 .tc-chrome .pe-6 {
     padding-inline-end: calc(var(--spacing) * 6);
   }
@@ -1276,10 +1282,6 @@
 .tc-chrome .\!tracking-\[0\.02em\] {
     --tw-tracking: 0.02em !important;
     letter-spacing: 0.02em !important;
-  }
-.tc-chrome .\!tracking-\[0\.04em\] {
-    --tw-tracking: 0.04em !important;
-    letter-spacing: 0.04em !important;
   }
 .tc-chrome .tracking-\[0\.1em\] {
     --tw-tracking: 0.1em;

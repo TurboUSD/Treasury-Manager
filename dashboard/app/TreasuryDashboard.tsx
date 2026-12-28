@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { Area, AreaChart, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { parseEther, parseUnits } from "viem";
 import { base } from "viem/chains";
@@ -786,7 +786,22 @@ function CopyIconButton({ address }: { address: string }) {
   );
 }
 
-function StatCard({ title, value, subtitle, emoji, tooltip }: { title: React.ReactNode; value: string; subtitle?: React.ReactNode; emoji?: string; tooltip?: React.ReactNode }) {
+/** A card's breakdown: the names on the left, every amount lined up in a column of its own. */
+function TipRows({ rows }: { rows: [string, string][] }) {
+  return (
+    <div className="tre-tip-rows">
+      {rows.map(([k, v]) => (
+        <Fragment key={k}>
+          <span>{k}</span>
+          <span translate="no">{v}</span>
+        </Fragment>
+      ))}
+    </div>
+  );
+}
+
+/** `tip`: on a phone the breakdown is wider than its card, so the first and last ones of a row open from their own edge */
+function StatCard({ title, value, subtitle, emoji, tooltip, tip }: { title: React.ReactNode; value: string; subtitle?: React.ReactNode; emoji?: string; tooltip?: React.ReactNode; tip?: "start" | "end" }) {
   const [tipOpen, setTipOpen] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
   const isTouch = useRef(false);
@@ -825,11 +840,9 @@ function StatCard({ title, value, subtitle, emoji, tooltip }: { title: React.Rea
       )}
       {tooltip && tipOpen && (
         <div
-          className="absolute rounded-lg z-50"
+          className={`tre-tip ${tip ? `tre-tip--${tip}` : ""} absolute rounded-lg z-50`}
           style={{
             bottom: "calc(100% + 6px)",
-            left: "50%",
-            transform: "translateX(-50%)",
             background: "#111",
             border: "1px solid rgba(255,255,255,0.2)",
             borderRadius: 10,
@@ -1079,16 +1092,14 @@ function LegacyFeeBurnerPanel() {
 
         {/* Right: Claim & Burn card */}
         <div
-          className="rounded-lg px-5 py-3 sm:py-5 space-y-3 min-w-[220px] sm:max-w-[300px] mt-[10px] sm:mt-0"
+          className="rounded-lg px-5 py-4 sm:py-5 space-y-3 min-w-[220px] sm:max-w-[300px] mt-[10px] sm:mt-0"
           style={{
             background: "linear-gradient(135deg, #002a10 0%, #00150a 100%)",
             border: "1px solid #0f5a2a",
-            paddingTop: 3,
           }}
         >
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-white/60 mb-1">Claim & Burn</p>
-            <p className="text-xs" style={{ color: TEXT_DIM }}>
+            <p className="text-xs !m-0" style={{ color: TEXT_DIM }}>
               Everyone can claim the fees at any moment. No owner, no admin, no pause: a permissionless hyperstructure.
             </p>
           </div>
@@ -1096,10 +1107,11 @@ function LegacyFeeBurnerPanel() {
             <ClaimBurnButton />
           ) : (
             <button
+              // the first tap connects the wallet; once it is there the same button claims
               onClick={connect}
-              className="tc-btn tc-btn--ghost w-full"
+              className="tc-btn tc-btn--primary w-full"
             >
-              Connect Wallet
+              Claim & Burn
             </button>
           )}
         </div>
@@ -2478,20 +2490,14 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
 
   // ── Deflation Edge chart ──────────────────────────────────────────────────
   const [deflHidden, setDeflHidden] = useState<Set<string>>(new Set());
-  const [deflCats, setDeflCats] = useState<Set<string>>(new Set(["inflationary", "fixed", "deflationary"]));
-  const [deflFilterOpen, setDeflFilterOpen] = useState(false);
-  const deflFilterRef = useRef<HTMLDivElement>(null);
-
-  // Close deflation filter dropdown on outside click
-  useEffect(() => {
-    const handler = (e: MouseEvent) => {
-      if (deflFilterRef.current && !deflFilterRef.current.contains(e.target as Node)) {
-        setDeflFilterOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
-  }, []);
+  /** one line on or off; the last one left stays */
+  const toggleDefl = (key: string) =>
+    setDeflHidden(prev => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else if (next.size < 3) next.add(key);
+      return next;
+    });
 
   const deflAssets = useMemo(() => [
     { key: "usd", label: "US Dollar (M2)", color: "#888888", category: "inflationary" as const },
@@ -2552,13 +2558,6 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
     });
   }, []);
 
-  const deflFilterLabels: Record<string, string> = {
-    all: "All types",
-    inflationary: "Inflationary",
-    fixed: "Capped",
-    deflationary: "Deflationary",
-  };
-
   const visibleDeflAssets = useMemo(() => {
     return deflAssets.filter(a => !deflHidden.has(a.key));
   }, [deflAssets, deflHidden]);
@@ -2599,6 +2598,28 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
     const cutoffStr = cutoff.toISOString().slice(0, 10); // "YYYY-MM-DD"
     return chartData.filter(d => !d.dateRaw || d.dateRaw >= cutoffStr || d.date === "Today");
   }, [chartData, chartRange]);
+
+  // The dates written under the chart: a few, evenly placed. Over months, every other one by name, and the year
+  // itself where it begins; over weeks, a handful of days.
+  const chartTicks = useMemo(() => {
+    const days = filteredChartData.filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d.date)).map(d => d.date);
+    if (days.length < 2) return { ticks: undefined, months: false };
+    const span = (Date.parse(days[days.length - 1]) - Date.parse(days[0])) / 86_400_000;
+    if (span < 75) {
+      const n = Math.min(4, days.length);
+      return { ticks: Array.from({ length: n }, (_, i) => days[Math.round(((i + 0.5) * (days.length - 1)) / n)]), months: false };
+    }
+    const step = span < 150 ? 1 : span < 400 ? 2 : span < 800 ? 4 : 6;
+    const seen = new Set<string>();
+    const ticks = days.filter((d, i) => {
+      const month = d.slice(0, 7);
+      if (seen.has(month)) return false;
+      seen.add(month);
+      // the month the data starts in only counts when it starts with it
+      return (Number(d.slice(5, 7)) - 1) % step === 0 && (i > 0 || Number(d.slice(8)) <= 5);
+    });
+    return { ticks, months: true };
+  }, [filteredChartData]);
 
   // Legend items based on view mode
   const chartLegendItems = useMemo(() => {
@@ -2878,54 +2899,53 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
         <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
           <StatCard
             title={<><span className="sm:hidden">Burned</span><span className="hidden sm:inline">₸USD Burned</span></>}
-            value={fmtBig(tusdBurnedNum)}
+            value={`₸${fmtBig(tusdBurnedNum)}`}
             subtitle={<>{fmtUsdShort(burnUsd)}<br />{fmtPct(burnPct)}</>}
             emoji="🔥"
+            tip="start"
             tooltip={
-              <div style={{ lineHeight: 1.7 }}>
-                <div><span style={{ color: "#fff", fontWeight: 600 }}>BurnEngine:</span> {fmtBigRound(engineBurned)} ₸USD</div>
-                <div><span style={{ color: "#fff", fontWeight: 600 }}>Treasury:</span> {fmtBigRound(treasuryBurnedTotal)} ₸USD</div>
-                <div><span style={{ color: "#fff", fontWeight: 600 }}>External:</span> {fmtBigRound(externalBurned)} ₸USD</div>
-              </div>
+              <TipRows rows={[
+                ["BurnEngine:", `${fmtBigRound(engineBurned)} ₸USD`],
+                ["Treasury:", `${fmtBigRound(treasuryBurnedTotal)} ₸USD`],
+                ["External:", `${fmtBigRound(externalBurned)} ₸USD`],
+              ]} />
             }
           />
           <StatCard
             title={<><span className="sm:hidden">Buybacks</span><span className="hidden sm:inline">{"\u20B8"}USD Buybacks</span></>}
-            value={fmtBig(totalBuybackTusd)}
+            value={`₸${fmtBig(totalBuybackTusd)}`}
             subtitle={
               <>
-                <h3
-                  className="text-[10px] sm:text-xs font-medium uppercase whitespace-nowrap tracking-tight sm:tracking-wider"
-                  style={{ color: TEXT_MUTED, fontWeight: 600 }}
-                >
-                  Str. Token Buys
-                </h3>
-                <p className="text-base sm:text-xl font-bold mt-1 text-white">{fmtUsdShort(strategicInvestedUsd)}</p>
+                {fmtUsdShort(strategicInvestedUsd)}
+                <br />
+                <span className="tre-stat-note">(Str. tokens)</span>
               </>
             }
             emoji="💸"
             tooltip={
-              <div style={{ lineHeight: 1.7 }}>
-                <div><span style={{ color: "#fff", fontWeight: 600 }}>WETH Buyback:</span> {fmtBigRound(buybackWethTusd)} ₸USD</div>
-                <div><span style={{ color: "#fff", fontWeight: 600 }}>USDC Buyback:</span> {fmtBigRound(buybackUsdcTusd)} ₸USD</div>
-              </div>
+              <TipRows rows={[
+                ["WETH Buyback:", `${fmtBigRound(buybackWethTusd)} ₸USD`],
+                ["USDC Buyback:", `${fmtBigRound(buybackUsdcTusd)} ₸USD`],
+                ["Str. Token Buys:", fmtUsdShort(strategicInvestedUsd)],
+              ]} />
             }
           />
           <StatCard
             title={<><span className="sm:hidden">In Contracts</span><span className="hidden sm:inline">₸USD In Contracts</span></>}
-            value={totalLockedTusd > 0 ? fmtBig(totalLockedTusd) : "\u2014"}
+            value={totalLockedTusd > 0 ? `₸${fmtBig(totalLockedTusd)}` : "\u2014"}
             subtitle={
               totalLockedTusd > 0
                 ? <>{fmtUsdShort(totalLockedTusd * tusdPriceUsd)}<br />{fmtPct((totalLockedTusd / tusdSupplyNum) * 100)}</>
                 : "No locked tokens"
             }
             emoji="🔓"
+            tip="end"
             tooltip={
-              <div style={{ lineHeight: 1.7 }}>
-                <div><span style={{ color: "#fff", fontWeight: 600 }}>Staking:</span> {fmtBigRound(tusdStakedNum)} ₸USD</div>
-                <div><span style={{ color: "#fff", fontWeight: 600 }}>Liquid Staking:</span> {fmtBigRound(tusdLiquidStakedNum)} ₸USD</div>
-                <div><span style={{ color: "#fff", fontWeight: 600 }}>Treasury:</span> {fmtBigRound(tusdBalNum)} ₸USD</div>
-              </div>
+              <TipRows rows={[
+                ["Staking:", `${fmtBigRound(tusdStakedNum)} ₸USD`],
+                ["Liquid Staking:", `${fmtBigRound(tusdLiquidStakedNum)} ₸USD`],
+                ["Treasury:", `${fmtBigRound(tusdBalNum)} ₸USD`],
+              ]} />
             }
           />
         </div>
@@ -2958,7 +2978,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <StatCard
             title={`\u20B8USD Balance`}
-            value={tusdBalNum > 0 ? `${fmtBig(tusdBalNum)} \u20B8USD` : `0 \u20B8USD`}
+            value={`₸${tusdBalNum > 0 ? fmtBig(tusdBalNum) : "0"}`}
             subtitle={tusdBalUsd > 0 ? fmtUsd(tusdBalUsd) : "\u2014"}
           />
           <StatCard title="Strategic Portfolio" value={fmtUsd(strategicTotalUsd)} subtitle="Combined value" />
@@ -2978,7 +2998,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
       {/* Strategic Token Balance Table — hidden if no tokens held */}
       {hasStrategicTokens && (
         <div className="tre-sec">
-          <SectionTitle eyebrow="The basket" end="balance">Strategic token</SectionTitle>
+          <SectionTitle eyebrow="The portfolio" end="balance">Strategic token</SectionTitle>
           <div
             className="rounded-xl overflow-hidden text-xs sm:text-sm"
             style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}` }}
@@ -3161,12 +3181,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                   </div>
                 ) : null;
               })()}
-            <p
-              className="sm:hidden px-4 text-[10px]"
-              style={{ color: TEXT_DIM, margin: "0.55rem 0", paddingBottom: 0 }}
-            >
-              Tap amount to see USD value and Entry for purchase price
-            </p>
+            <p className="tre-note sm:hidden">Tap amount to see USD value and Entry for purchase price.</p>
           </div>
         </div>
       )}
@@ -3452,7 +3467,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
             </span>
             <div className="min-w-0 flex-1">
               <div className="tre-ami-t">AMI 9000</div>
-              <div className="tre-ami-m">Ask it why it made a move.</div>
+              <div className="tre-ami-m">Ask it why it made a move</div>
             </div>
             <a href="https://t.me/ami9000_bot" target="_blank" rel="noreferrer" className="tc-btn tc-btn--primary tc-btn--sm shrink-0">
               Talk to AMI
@@ -3734,9 +3749,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                 </div>
               );
             })()}
-          <p className="sm:hidden px-4 text-[10px]" style={{ color: TEXT_DIM, marginTop: 0, marginBottom: "0.55rem" }}>
-            Tap amount to see USD value
-          </p>
+          <p className="tre-note sm:hidden">Tap amount to see USD value.</p>
         </div>
       </div>
 
@@ -3751,7 +3764,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
         <SectionTitle eyebrow="Its history" end="over time">Treasury composition</SectionTitle>
         <div className="rounded-xl p-4 sm:p-6" style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}` }}>
           {/* Top controls: view toggle left, time range right */}
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div className="flex items-center justify-between gap-1 mb-4">
             {/* View toggle */}
             <div className="flex gap-1">
               {(["all", "strategic"] as const).map(v => (
@@ -3761,7 +3774,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                     setChartView(v);
                     setHiddenSeries(new Set());
                   }}
-                  className="px-3 py-1 text-xs font-medium rounded-full transition-colors"
+                  className="whitespace-nowrap px-2.5 py-1 text-[11px] font-medium rounded-full transition-colors sm:px-3 sm:text-xs"
                   style={{
                     background: chartView === v ? "#43e39720" : "transparent",
                     color: chartView === v ? "#43e397" : TEXT_MUTED,
@@ -3777,7 +3790,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
               <div className="relative">
                 <button
                   onClick={() => setChartRangeOpen(prev => !prev)}
-                  className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded transition-colors"
+                  className="flex items-center gap-1.5 px-1.5 py-1 text-xs font-medium rounded transition-colors sm:px-2.5"
                   style={{
                     background: "transparent",
                     color: "#fff",
@@ -3868,11 +3881,13 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                   dataKey="date"
                   tick={{ fontSize: 11, fill: "#a6a6a6" }}
                   stroke="#333"
+                  ticks={chartTicks.ticks}
+                  interval={0}
                   tickFormatter={(v: string) => {
-                    if (v === "Today") return "Today";
-                    const parts = v.split("-");
-                    if (parts.length === 3) return `${parts[1]}/${parts[2]}/${parts[0].slice(2)}`;
-                    return v;
+                    const [y, m, d] = v.split("-").map(Number);
+                    if (!d) return v;
+                    if (chartTicks.months && m === 1) return String(y);
+                    return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(document.documentElement.lang || "en", { month: "short", ...(chartTicks.months ? {} : { day: "numeric" }), timeZone: "UTC" });
                   }}
                 />
                 <YAxis
@@ -3954,126 +3969,6 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
       <div className="tre-sec">
         <SectionTitle eyebrow="Supply against supply" end="edge">The deflation</SectionTitle>
         <div className="rounded-xl p-4 sm:p-6" style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}` }}>
-          {/* Row 1: Individual asset legend */}
-          <div className="flex flex-wrap gap-3 text-xs mb-3">
-            {deflAssets.map(({ key, label, color }) => {
-              const hidden = deflHidden.has(key);
-              return (
-                <button
-                  key={key}
-                  onClick={() => {
-                    setDeflHidden(prev => {
-                      const next = new Set(prev);
-                      next.has(key) ? next.delete(key) : next.add(key);
-                      return next;
-                    });
-                  }}
-                  className="flex items-center gap-1.5 transition-opacity"
-                  style={{ opacity: hidden ? 0.35 : 1 }}
-                >
-                  <span className="inline-block w-2.5 h-2.5 rounded-sm" style={{ background: hidden ? "#555" : color }} />
-                  <span style={{ color: hidden ? TEXT_DIM : TEXT_MUTED, textDecoration: hidden ? "line-through" : "none" }}>
-                    {label}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-          {/* Row 2: Supply model filter left, Projection right */}
-          <div className="flex items-center justify-between mb-4 mt-1 sm:mt-3">
-            {/* Asset filter — matches ops filter style */}
-            <div ref={deflFilterRef} className="inline-flex items-center gap-1">
-              <span className="text-[10px] sm:text-xs uppercase tracking-wider" style={{ color: TEXT_MUTED }}>Supply model</span>
-              {(() => { const allOn = deflCats.size === 3; return (
-              <button
-                onClick={() => setDeflFilterOpen(prev => !prev)}
-                className="inline-flex items-center justify-center"
-                style={{ color: allOn ? TEXT_MUTED : GOLD }}
-              >
-                <FilterMark on={!allOn} />
-              </button>
-              ); })()}
-              {deflFilterOpen && (() => {
-                const rect = deflFilterRef.current?.getBoundingClientRect();
-                const allOn = deflCats.size === 3;
-                return (
-                  <div
-                    className="fixed rounded-lg shadow-xl py-2 px-3"
-                    style={{
-                      background: "#1a1a1a",
-                      border: `1px solid ${CARD_BORDER}`,
-                      minWidth: 150,
-                      zIndex: 9999,
-                      top: rect ? rect.bottom + 4 : 0,
-                      left: rect ? rect.left : 0,
-                    }}
-                    onClick={e => e.stopPropagation()}
-                  >
-                    {/* All supply types */}
-                    <button
-                      onClick={() => {
-                        setDeflCats(new Set(["inflationary", "fixed", "deflationary"]));
-                        setDeflHidden(new Set());
-                      }}
-                      className="w-full text-left py-1 text-xs hover:bg-[#333] flex items-center gap-2 rounded px-1"
-                      style={{ color: allOn ? GOLD : "#888" }}
-                    >
-                      <span className="inline-block w-3 h-3 rounded-sm border shrink-0" style={{ borderColor: "#555", background: allOn ? GOLD : "transparent" }} />
-                      {deflFilterLabels["all"]}
-                    </button>
-                    {/* Category toggles */}
-                    {(["inflationary", "fixed", "deflationary"] as const).map(cat => {
-                      // When allOn, nothing is individually highlighted — clicking means "select only this"
-                      // When not allOn, active categories are highlighted — clicking toggles them
-                      const checked = !allOn && deflCats.has(cat);
-                      return (
-                        <button
-                          key={cat}
-                          onClick={() => {
-                            if (allOn) {
-                              // From "All": select only this category
-                              const next = new Set([cat]);
-                              setDeflCats(next);
-                              const toHide = new Set(deflAssets.filter(a => a.category !== cat).map(a => a.key));
-                              setDeflHidden(toHide);
-                            } else {
-                              setDeflCats(prev => {
-                                const next = new Set(prev);
-                                if (next.has(cat)) {
-                                  // Don't allow deselecting the last one
-                                  if (next.size <= 1) return prev;
-                                  next.delete(cat);
-                                } else {
-                                  next.add(cat);
-                                }
-                                // Sync deflHidden from the new cat set
-                                const toHide = new Set(deflAssets.filter(a => !next.has(a.category)).map(a => a.key));
-                                setDeflHidden(toHide);
-                                return next;
-                              });
-                            }
-                          }}
-                          className="w-full text-left py-1 text-xs hover:bg-[#333] flex items-center gap-2 rounded px-1"
-                          style={{ color: checked ? "#fff" : "#888" }}
-                        >
-                          <span className="inline-block w-3 h-3 rounded-sm border shrink-0" style={{ borderColor: "#555", background: checked ? GOLD : "transparent" }} />
-                          {deflFilterLabels[cat]}
-                        </button>
-                      );
-                    })}
-                  </div>
-                );
-              })()}
-            </div>
-            {/* Projection legend */}
-            <div className="flex items-center gap-1.5 flex-shrink-0">
-              <svg width="24" height="2" viewBox="0 0 24 2">
-                <line x1="0" y1="1" x2="24" y2="1" stroke="#fff" strokeWidth="2" strokeDasharray="5 3" />
-              </svg>
-              <span className="text-[10px]" style={{ color: TEXT_DIM }}>Projection</span>
-            </div>
-          </div>
-
           {/* Line chart */}
           <ResponsiveContainer width="100%" height={320}>
             <LineChart data={deflData} margin={{ top: 5, right: 16, bottom: 0, left: 0 }}>
@@ -4140,25 +4035,31 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
             </LineChart>
           </ResponsiveContainer>
 
-          {/* Annual rate badges */}
+          {/* Each asset with its yearly rate, and its switch: a tap takes its line off the chart and leaves the chip grey */}
           <div className="mx-auto mt-3 grid max-w-[330px] grid-cols-2 gap-2 sm:max-w-none sm:grid-cols-4 sm:gap-3">
-            {deflAssets.filter(a => !deflHidden.has(a.key)).map(({ key, label, color }) => {
+            {deflAssets.map(({ key, color }) => {
               const rate = key === "usd" ? 4.5 : key === "gold" ? 1.0 : key === "btc" ? 0.83 : -1.28;
+              const off = deflHidden.has(key);
               return (
-                <div key={key} className="flex min-w-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] sm:px-3 sm:text-xs" style={{ border: `1px solid ${color}30`, background: `${color}10` }}>
-                  <span className="w-2 h-2 shrink-0 rounded-full" style={{ background: color }} />
-                  <span className="min-w-0 flex-1 truncate" style={{ color: TEXT_MUTED }}>{key === "usd" ? "USD" : key === "gold" ? "Gold" : key === "btc" ? "BTC" : "\u20B8USD"}</span>
-                  <span className="font-semibold" style={{ color }}>
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={!off}
+                  onClick={() => toggleDefl(key)}
+                  className="flex min-w-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] transition-colors sm:px-3 sm:text-xs"
+                  style={{ border: `1px solid ${off ? "rgba(255,255,255,0.12)" : `${color}30`}`, background: off ? "transparent" : `${color}10` }}
+                >
+                  <span className="w-2 h-2 shrink-0 rounded-full" style={{ background: off ? "#4a4a4a" : color }} />
+                  <span className="min-w-0 flex-1 truncate text-start" style={{ color: off ? "#666" : TEXT_MUTED }}>{key === "usd" ? "USD" : key === "gold" ? "Gold" : key === "btc" ? "BTC" : "\u20B8USD"}</span>
+                  <span className="font-semibold" style={{ color: off ? "#666" : color }}>
                     {rate >= 0 ? "+" : ""}{rate}%/yr
                   </span>
-                </div>
+                </button>
               );
             })}
           </div>
 
-          <p className="text-center text-[10px] mt-3" style={{ color: TEXT_DIM }}>
-            Normalized supply index (base 100). Shows how each asset&apos;s total supply changes over time relative to its starting point.
-          </p>
+          <p className="tre-note tre-note--in">Normalized supply index (base 100).</p>
         </div>
       </div>
 
