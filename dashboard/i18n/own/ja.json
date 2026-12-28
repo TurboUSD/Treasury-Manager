@@ -128,7 +128,6 @@
  "Amount": "数量",
  "No function in the contract to sell or withdraw ₸USD. It only locks, buys and burns. Verifiable onchain.": "契約に₸USDを売却・引き出す機能はありません。できるのはロック、購入、バーンだけ。オンチェーンで検証できます。",
  "Last": "前回",
- "(Str. tokens)": "(戦略トークン)",
  "Str. Token Buys:": "戦略トークン購入：",
  "WETH Buyback:": "WETHで買戻し：",
  "USDC Buyback:": "USDCで買戻し：",
@@ -136,5 +135,9 @@
  "External:": "外部：",
  "Liquid Staking:": "リキッドステーキング：",
  "Connect Wallet": "ウォレットを接続",
- "Buys": "購入"
+ "Buys": "購入",
+ "+${#}K Str. tokens": "+${#}K 戦略トークン",
+ "+${#} Str. tokens": "+${#} 戦略トークン",
+ "Gone for good": "永久に消滅",
+ "Out of circulation": "流通外"
 }

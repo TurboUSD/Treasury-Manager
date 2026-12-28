@@ -128,7 +128,6 @@
  "Amount": "數量",
  "No function in the contract to sell or withdraw ₸USD. It only locks, buys and burns. Verifiable onchain.": "合約沒有出售或提取₸USD的功能，只會鎖定、買入和銷毀。一切均可在鏈上驗證，任何人都能隨時查看。",
  "Last": "上次",
- "(Str. tokens)": "(戰略代幣)",
  "Str. Token Buys:": "戰略代幣買入：",
  "WETH Buyback:": "WETH 回購：",
  "USDC Buyback:": "USDC 回購：",
@@ -136,5 +135,9 @@
  "External:": "外部：",
  "Liquid Staking:": "流動性質押：",
  "Connect Wallet": "連接錢包",
- "Buys": "買入"
+ "Buys": "買入",
+ "+${#}K Str. tokens": "+${#}K 戰略代幣",
+ "+${#} Str. tokens": "+${#} 戰略代幣",
+ "Gone for good": "永久消失",
+ "Out of circulation": "退出流通"
 }

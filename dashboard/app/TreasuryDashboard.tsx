@@ -801,7 +801,7 @@ function TipRows({ rows }: { rows: [string, string][] }) {
 }
 
 /** `tip`: on a phone the breakdown is wider than its card, so the first and last ones of a row open from their own edge */
-function StatCard({ title, value, subtitle, emoji, tooltip, tip }: { title: React.ReactNode; value: string; subtitle?: React.ReactNode; emoji?: string; tooltip?: React.ReactNode; tip?: "start" | "end" }) {
+function StatCard({ title, value, subtitle, note, emoji, tooltip, tip }: { title: React.ReactNode; value: string; subtitle?: React.ReactNode; note?: React.ReactNode; emoji?: string; tooltip?: React.ReactNode; tip?: "start" | "end" }) {
   const [tipOpen, setTipOpen] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
   const isTouch = useRef(false);
@@ -818,7 +818,7 @@ function StatCard({ title, value, subtitle, emoji, tooltip, tip }: { title: Reac
   return (
     <div
       ref={cardRef}
-      className="tre-card rounded-xl p-3 sm:p-5 relative"
+      className={`tre-card rounded-xl p-3 sm:p-5 relative ${note ? "tre-card--note" : ""}`}
       style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}`, cursor: tooltip ? "pointer" : undefined }}
       onTouchStart={() => { isTouch.current = true; }}
       onClick={() => tooltip && setTipOpen(prev => !prev)}
@@ -838,6 +838,7 @@ function StatCard({ title, value, subtitle, emoji, tooltip, tip }: { title: Reac
           {subtitle}
         </div>
       )}
+      {note && <div className="tre-stat-foot">{note}</div>}
       {tooltip && tipOpen && (
         <div
           className={`tre-tip ${tip ? `tre-tip--${tip}` : ""} absolute rounded-lg z-50`}
@@ -2179,6 +2180,8 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
     treasuryBurnedTotal: number;
     buybackWethTusd: number;
     buybackUsdcTusd: number;
+    buybackPaidUsd?: number;
+    strategicPaidUsd?: number;
     totalBuybackTusd: number;
     flywheelData: {
       ticker: string;
@@ -2315,16 +2318,19 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
   const buybackWethTusd = apiData?.buybackWethTusd ?? 0;
   const buybackUsdcTusd = (apiData?.buybackUsdcTusd ?? 0) + LEGACY_BUYBACK_USDC_TUSD;
   const totalBuybackTusd = buybackWethTusd + buybackUsdcTusd;
-  // Total USD invertido en Strategic Token Buys (precio del momento de cada compra)
-  const strategicInvestedUsd = useMemo(() => {
-    let sum = 0;
-    for (const op of apiData?.operations ?? []) {
-      if (op.op_type === "StrategicBuy" && op.type === "Trade") {
-        sum += (op.sell_amount || 0) * (op.weth_price_usd || 0);
-      }
-    }
-    return sum;
-  }, [apiData?.operations]);
+  // Dollars paid, at the price of each purchase. The API adds them up over every operation; the last 200, which are
+  // what the page has, only stand in for an answer cached before it did.
+  const [buybackPaidUsd, strategicInvestedUsd] = useMemo(() => {
+    const paid = (kind: string) =>
+      (apiData?.operations ?? []).reduce(
+        (sum, op) =>
+          op.op_type === kind && op.type === "Trade"
+            ? sum + (op.sell_amount || 0) * ((op.sell_currency || "").toUpperCase() === "USDC" ? 1 : op.weth_price_usd || 0)
+            : sum,
+        0,
+      );
+    return [apiData?.buybackPaidUsd ?? paid("Buyback"), apiData?.strategicPaidUsd ?? paid("StrategicBuy")];
+  }, [apiData?.operations, apiData?.buybackPaidUsd, apiData?.strategicPaidUsd]);
   const buybackPct = tusdSupplyNum > 0 ? (totalBuybackTusd / tusdSupplyNum) * 100 : 0;
   const buybackUsd = totalBuybackTusd * tusdPriceUsd;
 
@@ -2914,7 +2920,8 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
           <StatCard
             title={<><span className="sm:hidden">Burned</span><span className="hidden sm:inline">₸USD Burned</span></>}
             value={`₸${fmtBig(tusdBurnedNum)}`}
-            subtitle={<>{fmtUsdShort(burnUsd)}<br />{fmtPct(burnPct)}</>}
+            subtitle={fmtUsdShort(burnUsd)}
+            note="Gone for good"
             emoji="🔥"
             tip="start"
             tooltip={
@@ -2928,12 +2935,11 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
           <StatCard
             title="Buys"
             value={`₸${fmtBig(totalBuybackTusd)}`}
-            subtitle={
+            subtitle={fmtUsdShort(buybackPaidUsd)}
+            note={
               <>
-                {/* an amount like the one above it, not a detail of it: the same white and weight */}
-                <span className="font-bold text-white">{fmtUsdShort(strategicInvestedUsd)}</span>
-                <br />
-                <span className="tre-stat-note">(Str. tokens)</span>
+                <span className="sm:hidden">{`+${strategicInvestedUsd < 1000 ? fmtUsdShort(strategicInvestedUsd) : `$${Math.round(strategicInvestedUsd / 1000)}K`} Str. tokens`}</span>
+                <span className="hidden sm:inline">{`+${fmtUsdShort(strategicInvestedUsd)} Str. tokens`}</span>
               </>
             }
             emoji="💸"
@@ -2948,11 +2954,8 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
           <StatCard
             title={<><span className="sm:hidden">In Contracts</span><span className="hidden sm:inline">₸USD In Contracts</span></>}
             value={totalLockedTusd > 0 ? `₸${fmtBig(totalLockedTusd)}` : "\u2014"}
-            subtitle={
-              totalLockedTusd > 0
-                ? <>{fmtUsdShort(totalLockedTusd * tusdPriceUsd)}<br />{fmtPct((totalLockedTusd / tusdSupplyNum) * 100)}</>
-                : "No locked tokens"
-            }
+            subtitle={totalLockedTusd > 0 ? fmtUsdShort(totalLockedTusd * tusdPriceUsd) : "\u2014"}
+            note="Out of circulation"
             emoji="🔓"
             tip="end"
             tooltip={

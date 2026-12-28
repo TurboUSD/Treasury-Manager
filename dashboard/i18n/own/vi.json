@@ -128,7 +128,6 @@
  "Amount": "Số lượng",
  "No function in the contract to sell or withdraw ₸USD. It only locks, buys and burns. Verifiable onchain.": "Hợp đồng không thể bán hay rút ₸USD. Chỉ khóa, mua và đốt. Xác minh được onchain.",
  "Last": "Gần nhất",
- "(Str. tokens)": "(Token CL)",
  "Str. Token Buys:": "Mua token CL:",
  "WETH Buyback:": "Mua lại WETH:",
  "USDC Buyback:": "Mua lại USDC:",
@@ -136,5 +135,9 @@
  "External:": "Bên ngoài:",
  "Liquid Staking:": "Staking thanh khoản:",
  "Connect Wallet": "Kết nối ví",
- "Buys": "Mua"
+ "Buys": "Mua",
+ "+${#}K Str. tokens": "+${#}K Token CL",
+ "+${#} Str. tokens": "+${#} Token CL",
+ "Gone for good": "Mất vĩnh viễn",
+ "Out of circulation": "Ngoài lưu thông"
 }

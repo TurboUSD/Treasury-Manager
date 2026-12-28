@@ -128,7 +128,6 @@
  "Amount": "Сумма",
  "No function in the contract to sell or withdraw ₸USD. It only locks, buys and burns. Verifiable onchain.": "Контракт не может продать или вывести ₸USD. Только блокирует, покупает и сжигает.",
  "Last": "Последний",
- "(Str. tokens)": "(Стратег.)",
  "Str. Token Buys:": "Страт. покупки:",
  "WETH Buyback:": "Выкуп за WETH:",
  "USDC Buyback:": "Выкуп за USDC:",
@@ -136,5 +135,9 @@
  "External:": "Внешние:",
  "Liquid Staking:": "Ликвидный стейкинг:",
  "Connect Wallet": "Подключить кошелёк",
- "Buys": "Покупки"
+ "Buys": "Покупки",
+ "+${#}K Str. tokens": "+${#}K Страт. ток.",
+ "+${#} Str. tokens": "+${#} Страт. ток.",
+ "Gone for good": "Навсегда",
+ "Out of circulation": "Вне обращения"
 }

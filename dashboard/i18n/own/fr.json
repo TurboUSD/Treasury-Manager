@@ -128,7 +128,6 @@
  "Amount": "Montant",
  "No function in the contract to sell or withdraw ₸USD. It only locks, buys and burns. Verifiable onchain.": "Le contrat ne peut ni vendre ni retirer de ₸USD. Il bloque, achète et brûle.",
  "Last": "Dernier",
- "(Str. tokens)": "(Tokens strat.)",
  "Str. Token Buys:": "Achats stratég. :",
  "WETH Buyback:": "Rachat WETH :",
  "USDC Buyback:": "Rachat USDC :",
@@ -136,5 +135,9 @@
  "External:": "Externes :",
  "Liquid Staking:": "Staking liquide :",
  "Connect Wallet": "Connecter le wallet",
- "Buys": "Achats"
+ "Buys": "Achats",
+ "+${#}K Str. tokens": "+${#}K en tokens",
+ "+${#} Str. tokens": "+${#} Tokens strat.",
+ "Gone for good": "Disparus",
+ "Out of circulation": "Hors circulation"
 }

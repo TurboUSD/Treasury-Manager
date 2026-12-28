@@ -227,7 +227,7 @@ export async function OPTIONS() {
 }
 
 // ── Operation totals ───────────────────────────────────────────────────────
-// Three numbers for the tooltips, each summed from the WHOLE operations
+// The numbers for the top cards and their tooltips, each summed from the WHOLE operations
 // table. They used to be recomputed on every request, cache hit or miss:
 // two full-table reads through PostgREST, each one its own line in Supabase's
 // log ingestion, for figures that only move when a rebuild inserts a row.
@@ -237,13 +237,24 @@ type OperationTotals = {
   treasuryBurnedTotal: number;
   buybackWethTusd: number;
   buybackUsdcTusd: number;
+  /** what was paid, at the price of each purchase */
+  buybackPaidUsd: number;
+  strategicPaidUsd: number;
 };
 
 const TOTAL_KEYS: (keyof OperationTotals)[] = [
   "treasuryBurnedTotal",
   "buybackWethTusd",
   "buybackUsdcTusd",
+  "buybackPaidUsd",
+  "strategicPaidUsd",
 ];
+
+/** Dollars that left the treasury in a purchase, at that moment's price. Its gas is a row of its own, not a "Trade". */
+function paidUsd(op: any): number {
+  if (op.type !== "Trade") return 0;
+  return (op.sell_amount || 0) * ((op.sell_currency || "").toUpperCase() === "USDC" ? 1 : op.weth_price_usd || 0);
+}
 
 /** True when a cache row already carries the totals (rows written before
  *  this change do not, and those callers fall back to reading them). */
@@ -254,20 +265,27 @@ function hasStoredTotals(data: any): data is OperationTotals {
 /** The totals, straight from the operations table. Two full reads: only ever
  *  called on a rebuild, or once on the first request after this deploy. */
 async function readOperationTotals(sb: any): Promise<OperationTotals> {
-  const [{ data: burnOps }, { data: buybackOps }] = await Promise.all([
+  const [{ data: burnOps }, { data: buyOps }] = await Promise.all([
     sb.from("operations").select("sell_amount").eq("op_type", "Burn"),
-    sb.from("operations").select("buy_amount, sell_currency").eq("op_type", "Buyback"),
+    sb.from("operations").select("op_type, type, buy_amount, sell_amount, sell_currency, weth_price_usd").in("op_type", ["Buyback", "StrategicBuy"]),
   ]);
   const treasuryBurnedTotal = (burnOps || []).reduce(
     (sum: number, op: any) => sum + (op.sell_amount || 0), 0);
   let buybackWethTusd = 0;
   let buybackUsdcTusd = 0;
-  for (const op of buybackOps || []) {
+  let buybackPaidUsd = 0;
+  let strategicPaidUsd = 0;
+  for (const op of buyOps || []) {
+    if (op.op_type === "StrategicBuy") {
+      strategicPaidUsd += paidUsd(op);
+      continue;
+    }
+    buybackPaidUsd += paidUsd(op);
     const amt = op.buy_amount || 0;
     if ((op.sell_currency || "").toUpperCase() === "USDC") buybackUsdcTusd += amt;
     else buybackWethTusd += amt;
   }
-  return { treasuryBurnedTotal, buybackWethTusd, buybackUsdcTusd };
+  return { treasuryBurnedTotal, buybackWethTusd, buybackUsdcTusd, buybackPaidUsd, strategicPaidUsd };
 }
 
 
@@ -299,7 +317,7 @@ export async function GET() {
         sb.from("operations").select("*").order("date_utc", { ascending: false }).limit(200),
         stored ? Promise.resolve(null) : readOperationTotals(sb),
       ]);
-      const { treasuryBurnedTotal, buybackWethTusd, buybackUsdcTusd } =
+      const { treasuryBurnedTotal, buybackWethTusd, buybackUsdcTusd, buybackPaidUsd, strategicPaidUsd } =
         stored ?? fallback!;
 
       return NextResponse.json({
@@ -308,6 +326,8 @@ export async function GET() {
         treasuryBurnedTotal,
         buybackWethTusd,
         buybackUsdcTusd,
+        buybackPaidUsd,
+        strategicPaidUsd,
         totalBuybackTusd: buybackWethTusd + buybackUsdcTusd,
         cached: true,
         cacheAge: Math.round(cacheAge / 1000),
@@ -1090,7 +1110,7 @@ export async function GET() {
       .order("date_utc", { ascending: false })
       .limit(200);
 
-    const { treasuryBurnedTotal, buybackWethTusd, buybackUsdcTusd } = totals;
+    const { treasuryBurnedTotal, buybackWethTusd, buybackUsdcTusd, buybackPaidUsd, strategicPaidUsd } = totals;
     const totalBuybackTusd = buybackWethTusd + buybackUsdcTusd;
 
     return NextResponse.json({
@@ -1099,6 +1119,8 @@ export async function GET() {
       treasuryBurnedTotal,
       buybackWethTusd,
       buybackUsdcTusd,
+      buybackPaidUsd,
+      strategicPaidUsd,
       totalBuybackTusd,
       cached: false,
       newOpsInserted: 0, // Operations written exclusively by AMI 9000

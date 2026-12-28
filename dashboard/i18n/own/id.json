@@ -128,7 +128,6 @@
  "Amount": "Jumlah",
  "No function in the contract to sell or withdraw ₸USD. It only locks, buys and burns. Verifiable onchain.": "Kontrak tidak bisa menjual atau menarik ₸USD. Hanya kunci, beli, dan bakar.",
  "Last": "Terakhir",
- "(Str. tokens)": "(Token strat.)",
  "Str. Token Buys:": "Beli token str.:",
  "WETH Buyback:": "Buyback WETH:",
  "USDC Buyback:": "Buyback USDC:",
@@ -136,5 +135,9 @@
  "External:": "Eksternal:",
  "Liquid Staking:": "Liquid staking:",
  "Connect Wallet": "Hubungkan wallet",
- "Buys": "Pembelian"
+ "Buys": "Pembelian",
+ "+${#}K Str. tokens": "+${#}K Token strat.",
+ "+${#} Str. tokens": "+${#} Token strat.",
+ "Gone for good": "Hilang abadi",
+ "Out of circulation": "Di luar pasar"
 }
