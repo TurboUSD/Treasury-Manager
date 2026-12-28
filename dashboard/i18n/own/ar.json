@@ -1,0 +1,132 @@
+{
+ "₸USD - Treasury Manager": "₸USD - Treasury Manager",
+ "₸USD Treasury": "خزينة ₸USD",
+ "Operated by AMI {#} · Artificial Monetary Intelligence": "تديرها AMI {#} · الذكاء النقدي الاصطناعي",
+ "Managed Funds": "الأموال المُدارة",
+ "excluding burns": "باستثناء الحرق",
+ "₸USD Burned": "₸USD محروقة",
+ "USD Buybacks": "USD مُعاد شراؤها",
+ "Str. Token Buys": "شراء استراتيجي",
+ "In Contracts": "في العقود",
+ "₸USD In Contracts": "₸USD في العقود",
+ "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys, and burns it. Fully verifiable onchain.": [
+  "لا توجد في العقد دالة لبيع أو سحب",
+  "₸USD",
+  ". إنه يقفلها ويشتريها ويحرقها فقط. كل شيء قابل للتحقق على السلسلة."
+ ],
+ "₸USD sold · ever": "₸USD مُباعة · إطلاقًا",
+ "The reserves": "الاحتياطيات",
+ "Treasury‖balances": [
+  "أرصدة",
+  "الخزينة"
+ ],
+ "₸USD Balance": "رصيد ₸USD",
+ "Strategic Portfolio": "المحفظة الاستراتيجية",
+ "Combined value": "القيمة الإجمالية",
+ "USDC Balance": "رصيد USDC",
+ "WETH Balance": "رصيد WETH",
+ "The basket": "السلة",
+ "Strategic token‖balance": [
+  "الرموز",
+  "الاستراتيجية"
+ ],
+ "USD Value": "القيمة بالدولار",
+ "Buy Price": "سعر الشراء",
+ "Entry": "الدخول",
+ "View": "عرض",
+ "View ↗": "عرض ↗",
+ "Tap amount to see USD value and Entry for purchase price": "اضغط على الكمية لرؤية القيمة بالدولار وعلى الدخول لرؤية سعر الشراء",
+ "The next buyback": "إعادة الشراء القادمة",
+ "Buyback if all strategic tokens reach ${#}M": "إعادة الشراء إذا بلغت كل الرموز الاستراتيجية {#} مليون دولار",
+ "buyback": "إعادة شراء",
+ "% on price": "% على السعر",
+ "of circulating supply": "من المعروض المتداول",
+ "of Uniswap liquidity": "من سيولة Uniswap",
+ "% to ${#}M": "% / ${#}M",
+ "Every move": "كل حركة",
+ "Onchain‖activity": [
+  "النشاط",
+  "على السلسلة"
+ ],
+ "Only Treasury": "الخزينة فقط",
+ "Type": "النوع",
+ "Show": "عرض",
+ "Page‖∅‖of‖∅": [
+  "صفحة",
+  null,
+  "من",
+  null
+ ],
+ "Tap amount to see USD value": "اضغط على الكمية لرؤية القيمة بالدولار",
+ "Price and moves": "السعر والحركات",
+ "Activity‖on the chart": [
+  "النشاط",
+  "على الرسم البياني"
+ ],
+ "Pinch to zoom · drag to pan · tap a marker": "قرّب بإصبعين · اسحب · اضغط على علامة",
+ "Wheel or pinch to zoom · drag to pan · wheel over an axis to rescale it · double-click to reset · click a marker for its receipt": "العجلة أو القرص للتقريب · اسحب للتحريك · العجلة على محور لتغيير مقياسه · نقرتان لإعادة الضبط · انقر على علامة لرؤية إيصالها",
+ "Its history": "تاريخها",
+ "Treasury composition‖over time": [
+  "تكوين الخزينة",
+  "عبر الزمن"
+ ],
+ "All Assets": "كل الأصول",
+ "Strategic Tokens": "الرموز الاستراتيجية",
+ "Strategic": "استراتيجية",
+ "Supply against supply": "المعروض مقابل المعروض",
+ "The deflation‖edge": [
+  "ميزة",
+  "الانكماش"
+ ],
+ "Supply model": "نموذج المعروض",
+ "Projection": "توقع",
+ "US Dollar (M{#})": "الدولار (M{#})",
+ "US Dollar": "الدولار",
+ "Gold": "الذهب",
+ "%/yr": "%/سنة",
+ "Normalized supply index (base {#}). Shows how each asset's total supply changes over time relative to its starting point.": "مؤشر معروض موحّد (الأساس {#}). يوضح كيف يتغير إجمالي المعروض لكل أصل مقارنة بنقطة بدايته.",
+ "Fees into burns": "من الرسوم إلى الحرق",
+ "Total Burned": "إجمالي المحروق",
+ "Pending Fees": "رسوم معلّقة",
+ "Total Claimed": "إجمالي المُطالَب به",
+ "Cycles": "الدورات",
+ "{#} executions": "{#} تنفيذات",
+ "Last: {#}-{#}-{#}": "الأخير: {#}-{#}-{#}",
+ "Open to anyone": "مفتوح للجميع",
+ "Permissionless‖fee burner": [
+  "حارق الرسوم",
+  "دون إذن"
+ ],
+ "↳ Claims Clanker LP fees‖(WETH + ₸USD)‖and Legacy fees‖(₸USD)": [
+  "↳ يطالب برسوم LP من Clanker",
+  "(WETH + ₸USD)",
+  "ورسوم Legacy",
+  "(₸USD)"
+ ],
+ "↳ Swaps WETH → ₸USD": "↳ يبدّل WETH → ₸USD",
+ "↳ Burns ALL ₸USD to": "↳ يحرق كل ₸USD إلى",
+ "Claim & Burn": "طالب واحرق",
+ "Everyone can claim the fees at any moment. No owner, no admin, no pause: a permissionless hyperstructure.": "يمكن للجميع المطالبة بالرسوم في أي وقت. بلا مالك ولا مدير ولا إيقاف: بنية فائقة دون إذن.",
+ "How it works": "كيف يعمل",
+ "Connect Wallet": "اربط المحفظة",
+ "Confirming…": "جارٍ التأكيد…",
+ "No fees to claim": "لا توجد رسوم",
+ "Check it yourself": "تحقق بنفسك",
+ "Contracts‖and wallets": [
+  "العقود",
+  "والمحافظ"
+ ],
+ "₸USD Token": "رمز ₸USD",
+ "₸USD/WETH Pool": "مجمّع ₸USD/WETH",
+ "Owner": "المالك",
+ "Operator": "المُشغّل",
+ "@More info": "مزيد من المعلومات",
+ "Burn‖Engine": [
+  "Burn",
+  "Engine"
+ ],
+ "Turbo‖Flywheel": [
+  "Turbo",
+  "Flywheel"
+ ]
+}

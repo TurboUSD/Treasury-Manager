@@ -1,0 +1,132 @@
+{
+ "₸USD - Treasury Manager": "₸USD - Treasury Manager",
+ "₸USD Treasury": "₸USD 금고",
+ "Operated by AMI {#} · Artificial Monetary Intelligence": "AMI {#} 운영 · 인공 통화 지능",
+ "Managed Funds": "운용 자금",
+ "excluding burns": "소각 제외",
+ "₸USD Burned": "소각된 ₸USD",
+ "USD Buybacks": "USD 바이백",
+ "Str. Token Buys": "전략 토큰 매수",
+ "In Contracts": "컨트랙트 내",
+ "₸USD In Contracts": "컨트랙트 내 ₸USD",
+ "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys, and burns it. Fully verifiable onchain.": [
+  "컨트랙트에는 매도나 출금 기능이 없습니다.",
+  "₸USD",
+  "는 잠그고, 사고, 소각할 뿐입니다. 모두 온체인에서 검증 가능합니다."
+ ],
+ "₸USD sold · ever": "₸USD 누적 매도",
+ "The reserves": "준비금",
+ "Treasury‖balances": [
+  "금고",
+  "잔액"
+ ],
+ "₸USD Balance": "₸USD 잔액",
+ "Strategic Portfolio": "전략 포트폴리오",
+ "Combined value": "합산 가치",
+ "USDC Balance": "USDC 잔액",
+ "WETH Balance": "WETH 잔액",
+ "The basket": "바스켓",
+ "Strategic token‖balance": [
+  "전략 토큰",
+  "잔액"
+ ],
+ "USD Value": "USD 가치",
+ "Buy Price": "매수가",
+ "Entry": "진입일",
+ "View": "보기",
+ "View ↗": "보기 ↗",
+ "Tap amount to see USD value and Entry for purchase price": "수량을 누르면 USD 가치, 진입일을 누르면 매수가 표시",
+ "The next buyback": "다음 바이백",
+ "Buyback if all strategic tokens reach ${#}M": "모든 전략 토큰이 ${#}M 도달 시 바이백",
+ "buyback": "바이백",
+ "% on price": "% 가격 영향",
+ "of circulating supply": "유통 공급량 대비",
+ "of Uniswap liquidity": "Uniswap 유동성 대비",
+ "% to ${#}M": "% / ${#}M",
+ "Every move": "모든 움직임",
+ "Onchain‖activity": [
+  "온체인",
+  "활동"
+ ],
+ "Only Treasury": "금고만",
+ "Type": "유형",
+ "Show": "표시",
+ "Page‖∅‖of‖∅": [
+  "페이지",
+  null,
+  "/",
+  null
+ ],
+ "Tap amount to see USD value": "수량을 누르면 USD 가치 표시",
+ "Price and moves": "가격과 움직임",
+ "Activity‖on the chart": [
+  "차트 위",
+  "활동"
+ ],
+ "Pinch to zoom · drag to pan · tap a marker": "핀치 확대 · 드래그 · 마커 탭",
+ "Wheel or pinch to zoom · drag to pan · wheel over an axis to rescale it · double-click to reset · click a marker for its receipt": "휠이나 핀치로 확대 · 드래그로 이동 · 축 위에서 휠로 배율 조정 · 더블 클릭으로 초기화 · 마커 클릭 시 영수증",
+ "Its history": "변화 기록",
+ "Treasury composition‖over time": [
+  "금고 구성",
+  "추이"
+ ],
+ "All Assets": "전체 자산",
+ "Strategic Tokens": "전략 토큰",
+ "Strategic": "전략",
+ "Supply against supply": "공급량 비교",
+ "The deflation‖edge": [
+  "디플레이션의",
+  "우위"
+ ],
+ "Supply model": "공급 모델",
+ "Projection": "예측",
+ "US Dollar (M{#})": "미국 달러 (M{#})",
+ "US Dollar": "미국 달러",
+ "Gold": "금",
+ "%/yr": "%/년",
+ "Normalized supply index (base {#}). Shows how each asset's total supply changes over time relative to its starting point.": "정규화 공급 지수(기준 {#}). 각 자산의 총공급이 시작점 대비 어떻게 변하는지 보여줍니다.",
+ "Fees into burns": "수수료를 소각으로",
+ "Total Burned": "총 소각량",
+ "Pending Fees": "대기 중 수수료",
+ "Total Claimed": "총 청구액",
+ "Cycles": "사이클",
+ "{#} executions": "{#}회 실행",
+ "Last: {#}-{#}-{#}": "최근: {#}-{#}-{#}",
+ "Open to anyone": "누구나 가능",
+ "Permissionless‖fee burner": [
+  "무허가",
+  "수수료 소각기"
+ ],
+ "↳ Claims Clanker LP fees‖(WETH + ₸USD)‖and Legacy fees‖(₸USD)": [
+  "↳ Clanker LP 수수료",
+  "(WETH + ₸USD)",
+  "와 Legacy 수수료 청구",
+  "(₸USD)"
+ ],
+ "↳ Swaps WETH → ₸USD": "↳ WETH → ₸USD 교환",
+ "↳ Burns ALL ₸USD to": "↳ 모든 ₸USD 소각 주소",
+ "Claim & Burn": "청구 및 소각",
+ "Everyone can claim the fees at any moment. No owner, no admin, no pause: a permissionless hyperstructure.": "누구나 언제든 수수료를 청구할 수 있습니다. 소유자도, 관리자도, 중지도 없는 무허가 하이퍼스트럭처.",
+ "How it works": "작동 방식",
+ "Connect Wallet": "지갑 연결",
+ "Confirming…": "확인 중…",
+ "No fees to claim": "청구할 수수료 없음",
+ "Check it yourself": "직접 확인하세요",
+ "Contracts‖and wallets": [
+  "컨트랙트",
+  "와 지갑"
+ ],
+ "₸USD Token": "₸USD 토큰",
+ "₸USD/WETH Pool": "₸USD/WETH 풀",
+ "Owner": "소유자",
+ "Operator": "운영자",
+ "@More info": "자세히",
+ "Burn‖Engine": [
+  "Burn",
+  "Engine"
+ ],
+ "Turbo‖Flywheel": [
+  "Turbo",
+  "Flywheel"
+ ]
+}

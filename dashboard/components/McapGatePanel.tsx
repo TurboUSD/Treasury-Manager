@@ -18,8 +18,8 @@ import { useWallet } from "~~/components/wallet/WalletProvider";
 export const TREASURY_V31 = "0x0000000000000000000000000000000000000000" as `0x${string}`;
 
 const GOLD = "#43e397";
-const CARD_BG = "#141414";
-const CARD_BORDER = "#0f5a2a";
+const CARD_BG = "#111413";
+const CARD_BORDER = "rgba(255,255,255,0.14)";
 const TEXT_MUTED = "#a8a8a8";
 const TEXT_DIM = "#888888";
 const RED = "#ff6b6b";
@@ -285,8 +285,8 @@ export default function McapGatePanel() {
 
   if (!gates || (!live && !preview)) return null;
   return (
-    <div className="max-w-4xl w-full px-4 mb-8">
-      <h2 className="text-xl font-bold mb-3 text-white">Permissionless Sale: the $100M Gate</h2>
+    <div className="tre-sec">
+      <h2 className="tc-display mb-4 text-[1.5rem] text-white sm:text-[2rem]">Permissionless Sale: the $100M Gate</h2>
       <div className="rounded-xl p-6 space-y-5" style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}` }}>
         {preview && (
           <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: "#f5c542" }}>

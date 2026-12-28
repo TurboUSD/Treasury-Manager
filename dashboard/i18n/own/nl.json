@@ -1,0 +1,132 @@
+{
+ "₸USD - Treasury Manager": "₸USD - Treasury Manager",
+ "₸USD Treasury": "₸USD-schatkist",
+ "Operated by AMI {#} · Artificial Monetary Intelligence": "Beheerd door AMI {#} · Kunstmatige monetaire intelligentie",
+ "Managed Funds": "Beheerd vermogen",
+ "excluding burns": "zonder burns",
+ "₸USD Burned": "₸USD verbrand",
+ "USD Buybacks": "USD teruggekocht",
+ "Str. Token Buys": "Strat. aankopen",
+ "In Contracts": "In contracten",
+ "₸USD In Contracts": "₸USD in contracten",
+ "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys, and burns it. Fully verifiable onchain.": [
+  "Het contract heeft geen functie om te verkopen of op te nemen:",
+  "₸USD",
+  ". Het vergrendelt, koopt en verbrandt alleen. Alles onchain te controleren."
+ ],
+ "₸USD sold · ever": "₸USD verkocht · ooit",
+ "The reserves": "De reserves",
+ "Treasury‖balances": [
+  "Saldi van de",
+  "schatkist"
+ ],
+ "₸USD Balance": "₸USD-saldo",
+ "Strategic Portfolio": "Strategische portefeuille",
+ "Combined value": "Totale waarde",
+ "USDC Balance": "USDC-saldo",
+ "WETH Balance": "WETH-saldo",
+ "The basket": "Het mandje",
+ "Strategic token‖balance": [
+  "Strategische",
+  "tokens"
+ ],
+ "USD Value": "Waarde in USD",
+ "Buy Price": "Aankoopprijs",
+ "Entry": "Instap",
+ "View": "Bekijk",
+ "View ↗": "Bekijk ↗",
+ "Tap amount to see USD value and Entry for purchase price": "Tik op het aantal voor de USD-waarde en op instap voor de aankoopprijs",
+ "The next buyback": "De volgende terugkoop",
+ "Buyback if all strategic tokens reach ${#}M": "Terugkoop als alle strategische tokens ${#} mln halen",
+ "buyback": "terugkoop",
+ "% on price": "% op de prijs",
+ "of circulating supply": "van het circulerende aanbod",
+ "of Uniswap liquidity": "van de Uniswap-liquiditeit",
+ "% to ${#}M": "% / ${#}M",
+ "Every move": "Elke beweging",
+ "Onchain‖activity": [
+  "Activiteit",
+  "onchain"
+ ],
+ "Only Treasury": "Alleen schatkist",
+ "Type": "Type",
+ "Show": "Toon",
+ "Page‖∅‖of‖∅": [
+  "Pagina",
+  null,
+  "van",
+  null
+ ],
+ "Tap amount to see USD value": "Tik op het aantal voor de USD-waarde",
+ "Price and moves": "Prijs en bewegingen",
+ "Activity‖on the chart": [
+  "Activiteit",
+  "op de grafiek"
+ ],
+ "Pinch to zoom · drag to pan · tap a marker": "Knijp om te zoomen · sleep · tik op een punt",
+ "Wheel or pinch to zoom · drag to pan · wheel over an axis to rescale it · double-click to reset · click a marker for its receipt": "Scroll of knijp om te zoomen · sleep om te schuiven · scroll op een as om te schalen · dubbelklik om te resetten · klik op een punt voor het bewijs",
+ "Its history": "De geschiedenis",
+ "Treasury composition‖over time": [
+  "Samenstelling",
+  "door de tijd"
+ ],
+ "All Assets": "Alle activa",
+ "Strategic Tokens": "Strategische tokens",
+ "Strategic": "Strategisch",
+ "Supply against supply": "Aanbod tegen aanbod",
+ "The deflation‖edge": [
+  "Het voordeel van",
+  "deflatie"
+ ],
+ "Supply model": "Aanbodmodel",
+ "Projection": "Prognose",
+ "US Dollar (M{#})": "Dollar (M{#})",
+ "US Dollar": "Dollar",
+ "Gold": "Goud",
+ "%/yr": "%/jaar",
+ "Normalized supply index (base {#}). Shows how each asset's total supply changes over time relative to its starting point.": "Genormaliseerde aanbodindex (basis {#}). Toont hoe het totale aanbod van elk activum verandert ten opzichte van het begin.",
+ "Fees into burns": "Van fees naar burns",
+ "Total Burned": "Totaal verbrand",
+ "Pending Fees": "Openstaande fees",
+ "Total Claimed": "Totaal geclaimd",
+ "Cycles": "Cycli",
+ "{#} executions": "{#} uitvoeringen",
+ "Last: {#}-{#}-{#}": "Laatste: {#}-{#}-{#}",
+ "Open to anyone": "Open voor iedereen",
+ "Permissionless‖fee burner": [
+  "Fee-burner",
+  "zonder toestemming"
+ ],
+ "↳ Claims Clanker LP fees‖(WETH + ₸USD)‖and Legacy fees‖(₸USD)": [
+  "↳ Claimt de LP-fees van Clanker",
+  "(WETH + ₸USD)",
+  "en de Legacy-fees",
+  "(₸USD)"
+ ],
+ "↳ Swaps WETH → ₸USD": "↳ Wisselt WETH → ₸USD",
+ "↳ Burns ALL ₸USD to": "↳ Verbrandt ALLE ₸USD naar",
+ "Claim & Burn": "Claimen & verbranden",
+ "Everyone can claim the fees at any moment. No owner, no admin, no pause: a permissionless hyperstructure.": "Iedereen kan de fees op elk moment claimen. Geen eigenaar, geen admin, geen pauze: een hyperstructuur zonder toestemming.",
+ "How it works": "Zo werkt het",
+ "Connect Wallet": "Wallet verbinden",
+ "Confirming…": "Bevestigen…",
+ "No fees to claim": "Geen fees te claimen",
+ "Check it yourself": "Controleer het zelf",
+ "Contracts‖and wallets": [
+  "Contracten",
+  "en wallets"
+ ],
+ "₸USD Token": "₸USD-token",
+ "₸USD/WETH Pool": "₸USD/WETH-pool",
+ "Owner": "Eigenaar",
+ "Operator": "Operator",
+ "@More info": "Meer info",
+ "Burn‖Engine": [
+  "Burn",
+  "Engine"
+ ],
+ "Turbo‖Flywheel": [
+  "Turbo",
+  "Flywheel"
+ ]
+}

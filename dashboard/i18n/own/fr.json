@@ -1,0 +1,132 @@
+{
+ "₸USD - Treasury Manager": "₸USD - Treasury Manager",
+ "₸USD Treasury": "Trésorerie ₸USD",
+ "Operated by AMI {#} · Artificial Monetary Intelligence": "Gérée par AMI {#} · Intelligence monétaire artificielle",
+ "Managed Funds": "Fonds gérés",
+ "excluding burns": "hors burns",
+ "₸USD Burned": "₸USD brûlés",
+ "USD Buybacks": "USD rachetés",
+ "Str. Token Buys": "Achats stratég.",
+ "In Contracts": "En contrats",
+ "₸USD In Contracts": "₸USD en contrats",
+ "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys, and burns it. Fully verifiable onchain.": [
+  "Aucune fonction du contrat ne permet de vendre ou retirer du",
+  "₸USD",
+  ". Il ne fait que le bloquer, l’acheter et le brûler. Tout est vérifiable onchain."
+ ],
+ "₸USD sold · ever": "₸USD vendus · jamais",
+ "The reserves": "Les réserves",
+ "Treasury‖balances": [
+  "Soldes de la",
+  "trésorerie"
+ ],
+ "₸USD Balance": "Solde ₸USD",
+ "Strategic Portfolio": "Portefeuille stratégique",
+ "Combined value": "Valeur totale",
+ "USDC Balance": "Solde USDC",
+ "WETH Balance": "Solde WETH",
+ "The basket": "Le panier",
+ "Strategic token‖balance": [
+  "Tokens",
+  "stratégiques"
+ ],
+ "USD Value": "Valeur USD",
+ "Buy Price": "Prix d’achat",
+ "Entry": "Entrée",
+ "View": "Voir",
+ "View ↗": "Voir ↗",
+ "Tap amount to see USD value and Entry for purchase price": "Touchez le montant pour la valeur en USD et l’entrée pour le prix d’achat",
+ "The next buyback": "Le prochain rachat",
+ "Buyback if all strategic tokens reach ${#}M": "Rachat si tous les tokens stratégiques atteignent {#} M$",
+ "buyback": "de rachat",
+ "% on price": "% sur le prix",
+ "of circulating supply": "de l’offre en circulation",
+ "of Uniswap liquidity": "de la liquidité Uniswap",
+ "% to ${#}M": "% / ${#}M",
+ "Every move": "Chaque mouvement",
+ "Onchain‖activity": [
+  "Activité",
+  "onchain"
+ ],
+ "Only Treasury": "Trésorerie",
+ "Type": "Type",
+ "Show": "Afficher",
+ "Page‖∅‖of‖∅": [
+  "Page",
+  null,
+  "sur",
+  null
+ ],
+ "Tap amount to see USD value": "Touchez le montant pour la valeur en USD",
+ "Price and moves": "Prix et mouvements",
+ "Activity‖on the chart": [
+  "Activité",
+  "sur le graphique"
+ ],
+ "Pinch to zoom · drag to pan · tap a marker": "Pincez pour zoomer · glissez · touchez un repère",
+ "Wheel or pinch to zoom · drag to pan · wheel over an axis to rescale it · double-click to reset · click a marker for its receipt": "Molette ou pincement pour zoomer · glissez pour déplacer · molette sur un axe pour l’ajuster · double-clic pour réinitialiser · clic sur un repère pour son reçu",
+ "Its history": "Son histoire",
+ "Treasury composition‖over time": [
+  "Composition de la trésorerie",
+  "dans le temps"
+ ],
+ "All Assets": "Tous les actifs",
+ "Strategic Tokens": "Tokens stratégiques",
+ "Strategic": "Stratégiques",
+ "Supply against supply": "Offre contre offre",
+ "The deflation‖edge": [
+  "L’avantage de la",
+  "déflation"
+ ],
+ "Supply model": "Modèle d’offre",
+ "Projection": "Projection",
+ "US Dollar (M{#})": "Dollar (M{#})",
+ "US Dollar": "Dollar",
+ "Gold": "Or",
+ "%/yr": "%/an",
+ "Normalized supply index (base {#}). Shows how each asset's total supply changes over time relative to its starting point.": "Indice d’offre normalisé (base {#}). Montre l’évolution de l’offre totale de chaque actif par rapport à son point de départ.",
+ "Fees into burns": "Des frais aux burns",
+ "Total Burned": "Total brûlé",
+ "Pending Fees": "Frais en attente",
+ "Total Claimed": "Total réclamé",
+ "Cycles": "Cycles",
+ "{#} executions": "{#} exécutions",
+ "Last: {#}-{#}-{#}": "Dernier : {#}-{#}-{#}",
+ "Open to anyone": "Ouvert à tous",
+ "Permissionless‖fee burner": [
+  "Brûleur de frais",
+  "sans permission"
+ ],
+ "↳ Claims Clanker LP fees‖(WETH + ₸USD)‖and Legacy fees‖(₸USD)": [
+  "↳ Réclame les frais LP de Clanker",
+  "(WETH + ₸USD)",
+  "et les frais Legacy",
+  "(₸USD)"
+ ],
+ "↳ Swaps WETH → ₸USD": "↳ Échange WETH → ₸USD",
+ "↳ Burns ALL ₸USD to": "↳ Brûle TOUT le ₸USD vers",
+ "Claim & Burn": "Réclamer et brûler",
+ "Everyone can claim the fees at any moment. No owner, no admin, no pause: a permissionless hyperstructure.": "Chacun peut réclamer les frais à tout moment. Sans propriétaire, sans admin, sans pause : une hyperstructure sans permission.",
+ "How it works": "Comment ça marche",
+ "Connect Wallet": "Connecter le wallet",
+ "Confirming…": "Confirmation…",
+ "No fees to claim": "Aucun frais à réclamer",
+ "Check it yourself": "Vérifiez vous-même",
+ "Contracts‖and wallets": [
+  "Contrats",
+  "et wallets"
+ ],
+ "₸USD Token": "Token ₸USD",
+ "₸USD/WETH Pool": "Pool ₸USD/WETH",
+ "Owner": "Propriétaire",
+ "Operator": "Opérateur",
+ "@More info": "Plus d’infos",
+ "Burn‖Engine": [
+  "Burn",
+  "Engine"
+ ],
+ "Turbo‖Flywheel": [
+  "Turbo",
+  "Flywheel"
+ ]
+}

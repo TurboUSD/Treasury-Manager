@@ -759,8 +759,9 @@ const STALE_MED = 30 * 60 * 1000; // 30min — balances (change only on transact
 
 // ── Design tokens ─────────────────────────────────────────────────────────
 const GOLD = "#43e397";
-const CARD_BG = "#141414";
-const CARD_BORDER = "#0f5a2a";
+// turbousd.com's own panel: a shade lighter than the page and its grid, with a thin grey edge
+const CARD_BG = "#111413";
+const CARD_BORDER = "rgba(255,255,255,0.14)";
 const TEXT_MUTED = "#a8a8a8";
 const TEXT_DIM = "#888888";
 
@@ -802,23 +803,21 @@ function StatCard({ title, value, subtitle, emoji, tooltip }: { title: React.Rea
   return (
     <div
       ref={cardRef}
-      className="rounded-xl p-3 sm:p-5 stat-card-mobile relative"
+      className="tre-card rounded-xl p-3 sm:p-5 relative"
       style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}`, cursor: tooltip ? "pointer" : undefined }}
       onTouchStart={() => { isTouch.current = true; }}
       onClick={() => tooltip && setTipOpen(prev => !prev)}
       onMouseEnter={() => { if (tooltip && !isTouch.current) setTipOpen(true); }}
       onMouseLeave={() => { if (tooltip && !isTouch.current) setTipOpen(false); isTouch.current = false; }}
     >
-      {emoji && (
-        <span className="absolute bottom-2 right-2 sm:bottom-auto sm:top-1/2 sm:right-4 sm:-translate-y-1/2 text-2xl sm:text-4xl opacity-80 select-none">
-          {emoji}
-        </span>
-      )}
+      {/* a phone's three cards are too narrow for it beside the title */}
+      {emoji && <span className="absolute bottom-2.5 right-2.5 select-none text-base leading-none sm:hidden" aria-hidden>{emoji}</span>}
       <h3
-        className="text-[10px] sm:text-xs font-medium uppercase tracking-wider"
+        className="flex items-center justify-between gap-1 text-[10px] sm:text-xs font-medium uppercase tracking-wider"
         style={{ color: TEXT_MUTED, fontWeight: 600 }}
       >
-        {title}
+        <span className="min-w-0">{title}</span>
+        {emoji && <span className="hidden shrink-0 select-none text-lg leading-none sm:inline" aria-hidden>{emoji}</span>}
       </h3>
       <p className="text-base sm:text-xl font-bold mt-1 text-white">{value}</p>
       {subtitle && (
@@ -834,7 +833,7 @@ function StatCard({ title, value, subtitle, emoji, tooltip }: { title: React.Rea
             left: "50%",
             transform: "translateX(-50%)",
             background: "#111",
-            border: "1px solid #0f5a2a",
+            border: "1px solid rgba(255,255,255,0.2)",
             borderRadius: 10,
             padding: "10px 14px",
             fontSize: 12,
@@ -904,7 +903,7 @@ function InfoTip({ children, align = "right" }: { children: React.ReactNode; ali
             ...(align === "right" ? { right: 0 } : { left: 0 }),
             width: 240,
             background: "#111",
-            border: "1px solid #0f5a2a",
+            border: "1px solid rgba(255,255,255,0.2)",
             borderRadius: 10,
             padding: "10px 14px",
             fontSize: 12,
@@ -922,22 +921,49 @@ function InfoTip({ children, align = "right" }: { children: React.ReactNode; ali
   );
 }
 
-function SectionTitle({ children }: { children: React.ReactNode }) {
+/** A section's heading, as on turbousd.com: a small green line, then the title in white with its end in green. */
+function SectionTitle({ children, eyebrow, end }: { children: React.ReactNode; eyebrow?: string; end?: string }) {
   return (
-    <h2 className="text-sm font-semibold mb-4 uppercase tracking-widest" style={{ color: GOLD }}>
-      {children}
-    </h2>
+    <div className="mb-5 sm:mb-6">
+      {eyebrow ? <p className="tc-eyebrow tc-eyebrow--turbo tre-eyebrow !mb-2 !mt-0">{eyebrow}</p> : null}
+      <h2 className="tc-display text-[1.5rem] sm:text-[2rem] text-white" style={{ lineHeight: 1.1 }}>
+        {children}
+        {end ? <> <span className="tc-turbo-text">{end}</span></> : null}
+      </h2>
+    </div>
+  );
+}
+
+/** Which way a column is sorted: both arrows dim while it is not, the one in use in green. */
+function SortMark({ dir }: { dir: "asc" | "desc" | null }) {
+  return (
+    <svg width="9" height="13" viewBox="0 0 9 13" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="mx-1 inline-block align-[-2px]" aria-hidden>
+      <path d="M1.2 4.8 4.5 1.5l3.3 3.3" stroke={dir === "asc" ? GOLD : dir ? "#5c5c5c" : "#c5c5c5"} />
+      <path d="M1.2 8.2 4.5 11.5l3.3-3.3" stroke={dir === "desc" ? GOLD : dir ? "#5c5c5c" : "#c5c5c5"} />
+    </svg>
+  );
+}
+
+/** Opens a filter: three lines, each shorter, in a small button that turns green while something is filtered. */
+function FilterMark({ on }: { on: boolean }) {
+  return (
+    <span
+      className="inline-flex h-[18px] w-[18px] items-center justify-center rounded-[5px] border transition-colors hover:border-[#43e397]"
+      style={{ borderColor: on ? GOLD : "rgba(255,255,255,0.3)", background: on ? "rgba(67,227,151,0.16)" : "rgba(255,255,255,0.05)", color: on ? GOLD : "#e8e8e8" }}
+    >
+      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
+        <path d="M1 2.2h8M2.6 5h4.8M4.1 7.8h1.8" />
+      </svg>
+    </span>
   );
 }
 
 function CollapsibleSection({ title, children }: { title: string; children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="max-w-4xl w-full px-4 mb-8">
+    <div className="tre-sec">
       <button onClick={() => setOpen(o => !o)} className="flex items-center justify-between w-full mb-4">
-        <h2 className="text-sm font-semibold uppercase tracking-widest" style={{ color: GOLD }}>
-          {title}
-        </h2>
+        <h2 className="tc-display text-[1.2rem] sm:text-[1.5rem] text-white">{title}</h2>
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="20"
@@ -1009,8 +1035,8 @@ function LegacyFeeBurnerPanel() {
   const { ready, address: connectedAddress, connect } = useWallet();
 
   return (
-    <div className="max-w-4xl w-full px-4 mb-8">
-      <SectionTitle>Permissionless Fee Burner</SectionTitle>
+    <div className="tre-sec">
+      <SectionTitle eyebrow="Open to anyone" end="fee burner">Permissionless</SectionTitle>
       <div
         className="rounded-xl p-6 grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2 sm:gap-6 items-center"
         style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}` }}
@@ -1190,8 +1216,8 @@ function OwnerOperationsPanel() {
   };
 
   return (
-    <div className="max-w-4xl w-full px-4 mb-8">
-      <SectionTitle>Quick Operations (Owner Only)</SectionTitle>
+    <div className="tre-sec">
+      <SectionTitle>Quick operations (owner only)</SectionTitle>
       <div className="rounded-xl p-6" style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}` }}>
         {/* Op type filter */}
         <div className="flex flex-wrap gap-2 mb-6">
@@ -2752,8 +2778,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
   };
 
   const sortIcon = (col: "date" | "amount" | "usd") => {
-    if (!opsSort || opsSort.col !== col) return "↕";
-    return opsSort.dir === "desc" ? "↓" : "↑";
+    return opsSort && opsSort.col === col ? opsSort.dir : null;
   };
 
   // ── Strategic table sort helpers ──
@@ -2766,8 +2791,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
     });
   };
   const stratSortIcon = (col: StratSortCol) => {
-    if (!stratSort || stratSort.col !== col) return "↕";
-    return stratSort.dir === "desc" ? "↓" : "↑";
+    return stratSort && stratSort.col === col ? stratSort.dir : null;
   };
 
   const sortedStrategicRows = useMemo(() => {
@@ -2800,9 +2824,11 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
   };
 
   return (
-    <div className="flex flex-col items-center grow pb-12" style={{ background: "#000", paddingTop: 10 }}>
+    <div className="tre-page relative flex flex-col items-center grow pb-12">
+      {/* the main site's grid, behind the whole page: the panels stand out on it */}
+      <div className="tre-grid" aria-hidden />
       {/* Page title, on every screen: the shared header no longer names the site */}
-      <div className="text-center px-4 mb-1 pt-3 sm:pt-0">
+      <div className="text-center px-4 mb-5 sm:mb-7 pt-6 sm:pt-12">
         <h1 className="tc-display text-[2rem] sm:text-5xl mb-3">
           <span className="tc-turbo-text">₸USD Treasury</span>
         </h1>
@@ -2813,24 +2839,24 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
       </div>
 
       {/* Hero: Managed Funds */}
-      <div className="max-w-4xl w-full px-4 mb-8">
+      <div className="tre-top">
         <div
-          className="rounded-2xl p-8 max-w-2xl w-full text-center mx-auto"
-          style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}` }}
+          className="tc-panel--neon rounded-2xl px-5 py-5 sm:py-6 w-full text-center"
+          style={{ background: CARD_BG, borderWidth: 1, borderStyle: "solid" }}
         >
-          <p className="text-xs uppercase tracking-widest mb-2" style={{ color: GOLD }}>
+          <p className="text-xs uppercase tracking-widest !mb-1 !mt-0" style={{ color: GOLD }}>
             Managed Funds
           </p>
-          <p className="text-5xl font-bold text-white mt-2">{fmtUsd(totalManagedUsd + (engineBurned + treasuryBurnedTotal) * tusdPriceUsd)}</p>
-          <p className="text-xs mt-3" style={{ color: TEXT_DIM }}>
+          <p className="text-[2.6rem] sm:text-5xl font-bold leading-tight text-white tabular-nums !my-0">{fmtUsd(totalManagedUsd + (engineBurned + treasuryBurnedTotal) * tusdPriceUsd)}</p>
+          <p className="text-xs !mb-0 !mt-1" style={{ color: TEXT_MUTED }}>
             {fmtUsdShort(totalManagedUsd)} excluding burns
           </p>
         </div>
       </div>
 
       {/* Main Stats Row */}
-      <div className="max-w-4xl w-full px-4 mb-8">
-        <div className="grid grid-cols-3 gap-3 sm:gap-4 max-w-2xl mx-auto">
+      <div className="tre-top">
+        <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
           <StatCard
             title={`\u20B8USD Burned`}
             value={fmtBig(tusdBurnedNum)}
@@ -2887,9 +2913,9 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
       </div>
 
       {/* Zero ₸USD Sold Banner */}
-      <div className="max-w-4xl w-full px-4 mb-8 sm:flex sm:justify-center">
+      <div className="tre-top">
         <div
-          className="relative rounded-xl overflow-hidden px-5 py-4 flex items-center gap-4 sm:gap-10 w-full sm:max-w-[50%]"
+          className="relative rounded-xl overflow-hidden px-5 py-4 flex items-center gap-4 sm:gap-10 w-full"
           style={{
             background: "linear-gradient(135deg, #002a10 0%, #00150a 100%)",
             border: "1px solid #0f5a2a",
@@ -2914,8 +2940,8 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
       </div>
 
       {/* Treasury Balances */}
-      <div id="balances" className="max-w-4xl w-full px-4 mb-8">
-        <SectionTitle>Treasury Balances</SectionTitle>
+      <div id="balances" className="tre-sec">
+        <SectionTitle eyebrow="The reserves" end="balances">Treasury</SectionTitle>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <StatCard
             title={`\u20B8USD Balance`}
@@ -2938,8 +2964,8 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
 
       {/* Strategic Token Balance Table — hidden if no tokens held */}
       {hasStrategicTokens && (
-        <div className="max-w-4xl w-full px-4 mb-8">
-          <SectionTitle>Strategic Token Balance</SectionTitle>
+        <div className="tre-sec">
+          <SectionTitle eyebrow="The basket" end="balance">Strategic token</SectionTitle>
           <div
             className="rounded-xl overflow-hidden text-xs sm:text-sm"
             style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}` }}
@@ -2959,39 +2985,40 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                       style={{ color: stratSort?.col === "amount" ? "#fff" : TEXT_MUTED, background: "transparent" }}
                       onClick={() => toggleStratSort("amount")}
                     >
-                      Amount{" "}
-                      <span className="text-[8px] sm:text-[10px] ml-0.5 opacity-60">{stratSortIcon("amount")}</span>
+                      Amount
+                      <SortMark dir={stratSortIcon("amount")} />
                     </th>
                     <th
                       className="text-[10px] sm:text-xs uppercase tracking-wider hidden sm:table-cell cursor-pointer select-none"
                       style={{ color: stratSort?.col === "usd" ? "#fff" : TEXT_MUTED, background: "transparent" }}
                       onClick={() => toggleStratSort("usd")}
                     >
-                      USD Value{" "}
-                      <span className="text-[8px] sm:text-[10px] ml-0.5 opacity-60">{stratSortIcon("usd")}</span>
+                      USD Value
+                      <SortMark dir={stratSortIcon("usd")} />
                     </th>
                     <th
                       className="text-[10px] sm:text-xs uppercase tracking-wider hidden sm:table-cell cursor-pointer select-none"
                       style={{ color: stratSort?.col === "buyprice" ? "#fff" : TEXT_MUTED, background: "transparent" }}
                       onClick={() => toggleStratSort("buyprice")}
                     >
-                      Buy Price{" "}
-                      <span className="text-[8px] sm:text-[10px] ml-0.5 opacity-60">{stratSortIcon("buyprice")}</span>
+                      Buy Price
+                      <SortMark dir={stratSortIcon("buyprice")} />
                     </th>
                     <th
                       className="text-[10px] sm:text-xs uppercase tracking-wider cursor-pointer select-none"
                       style={{ color: stratSort?.col === "entry" ? "#fff" : TEXT_MUTED, background: "transparent" }}
                       onClick={() => toggleStratSort("entry")}
                     >
-                      Entry{" "}
-                      <span className="text-[8px] sm:text-[10px] ml-0.5 opacity-60">{stratSortIcon("entry")}</span>
+                      Entry
+                      <SortMark dir={stratSortIcon("entry")} />
                     </th>
                     <th
                       className="text-[10px] sm:text-xs uppercase tracking-wider cursor-pointer select-none"
                       style={{ color: stratSort?.col === "roi" ? "#fff" : TEXT_MUTED, background: "transparent" }}
                       onClick={() => toggleStratSort("roi")}
                     >
-                      ROI <span className="text-[8px] sm:text-[10px] ml-0.5 opacity-60">{stratSortIcon("roi")}</span>
+                      ROI
+                      <SortMark dir={stratSortIcon("roi")} />
                     </th>
                     <th
                       className="text-[10px] sm:text-xs uppercase tracking-wider"
@@ -3173,8 +3200,8 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
         const filledPool = circ * pctOfPool / 100;
 
         return (
-          <div className="max-w-4xl w-full px-4 mb-8">
-            <SectionTitle>Turbo Flywheel</SectionTitle>
+          <div className="tre-sec">
+            <SectionTitle eyebrow="The next buyback" end="Flywheel">Turbo</SectionTitle>
 
             {/* Summary hero card */}
             <div
@@ -3182,7 +3209,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
               style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}` }}
             >
               {/* Subtitle — single line, full width on mobile */}
-              <p className="text-[10px] sm:text-xs uppercase tracking-wider mb-1.5 whitespace-nowrap overflow-hidden text-ellipsis" style={{ color: TEXT_MUTED, marginTop: 0 }}>
+              <p className="text-[10px] sm:text-xs uppercase tracking-wider mb-1.5 fit-line" data-fit-min="7.5" style={{ color: TEXT_MUTED, marginTop: 0 }}>
                 Buyback if all strategic tokens reach $100M
               </p>
 
@@ -3209,7 +3236,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                   <div className="flex flex-col items-center">
                     <div className="relative w-[140px] h-[140px]">
                       <svg viewBox="0 0 96 96" className="w-full h-full" style={{ transform: "rotate(-90deg)" }}>
-                        <circle cx="48" cy="48" r={donutR} fill="none" stroke="rgb(63,63,63)" strokeWidth={donutStroke} />
+                        <circle cx="48" cy="48" r={donutR} fill="none" stroke="#2c312f" strokeWidth={donutStroke} />
                         <circle cx="48" cy="48" r={donutR} fill="none" stroke={GOLD} strokeWidth={donutStroke} strokeDasharray={`${filledSupply} ${circ - filledSupply}`} strokeLinecap="round" />
                       </svg>
                       <div className="absolute inset-0 flex items-center justify-center">
@@ -3229,7 +3256,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                   <div className="flex flex-col items-center">
                     <div className="relative w-[140px] h-[140px]">
                       <svg viewBox="0 0 96 96" className="w-full h-full" style={{ transform: "rotate(-90deg)" }}>
-                        <circle cx="48" cy="48" r={donutR} fill="none" stroke="rgb(63,63,63)" strokeWidth={donutStroke} />
+                        <circle cx="48" cy="48" r={donutR} fill="none" stroke="#2c312f" strokeWidth={donutStroke} />
                         <circle cx="48" cy="48" r={donutR} fill="none" stroke={GOLD} strokeWidth={donutStroke} strokeDasharray={`${filledPool} ${circ - filledPool}`} strokeLinecap="round" />
                       </svg>
                       <div className="absolute inset-0 flex items-center justify-center">
@@ -3271,7 +3298,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                   <div className="flex flex-col items-center">
                     <div className="relative w-[100px] h-[100px]">
                       <svg viewBox="0 0 96 96" className="w-full h-full" style={{ transform: "rotate(-90deg)" }}>
-                        <circle cx="48" cy="48" r={donutR} fill="none" stroke="rgb(63,63,63)" strokeWidth={donutStroke} />
+                        <circle cx="48" cy="48" r={donutR} fill="none" stroke="#2c312f" strokeWidth={donutStroke} />
                         <circle cx="48" cy="48" r={donutR} fill="none" stroke={GOLD} strokeWidth={donutStroke} strokeDasharray={`${filledSupply} ${circ - filledSupply}`} strokeLinecap="round" />
                       </svg>
                       <div className="absolute inset-0 flex items-center justify-center">
@@ -3290,7 +3317,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                   <div className="flex flex-col items-center">
                     <div className="relative w-[100px] h-[100px]">
                       <svg viewBox="0 0 96 96" className="w-full h-full" style={{ transform: "rotate(-90deg)" }}>
-                        <circle cx="48" cy="48" r={donutR} fill="none" stroke="rgb(63,63,63)" strokeWidth={donutStroke} />
+                        <circle cx="48" cy="48" r={donutR} fill="none" stroke="#2c312f" strokeWidth={donutStroke} />
                         <circle cx="48" cy="48" r={donutR} fill="none" stroke={GOLD} strokeWidth={donutStroke} strokeDasharray={`${filledPool} ${circ - filledPool}`} strokeLinecap="round" />
                       </svg>
                       <div className="absolute inset-0 flex items-center justify-center">
@@ -3319,9 +3346,9 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                   style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}` }}
                 >
                   {/* Row 1: ticker + % to target */}
-                  <div className="flex items-center justify-between mb-2">
+                  <div className="flex items-center justify-between gap-2 mb-2">
                     <span className="text-sm font-semibold text-white">{row.ticker}</span>
-                    <span className="text-xs" style={{ color: TEXT_MUTED }}>
+                    <span className="whitespace-nowrap text-xs" style={{ color: TEXT_MUTED }}>
                       {row.progress.toFixed(1)}% to $100M
                     </span>
                   </div>
@@ -3357,10 +3384,10 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
       })()}
 
       {/* Operations Table */}
-      <div id="activity" ref={opsSectionRef} className="max-w-4xl w-full px-4 mb-8">
-        <div className="flex items-center justify-between" style={{ marginBottom: "-0.5rem" }}>
-          <SectionTitle>Onchain Activity</SectionTitle>
-          <div className="flex items-center gap-2" style={{ marginTop: "-1rem" }}>
+      <div id="activity" ref={opsSectionRef} className="tre-sec">
+        <div className="flex items-end justify-between gap-3">
+          <SectionTitle eyebrow="Every move" end="activity">Onchain</SectionTitle>
+          <div className="mb-5 sm:mb-6 flex shrink-0 flex-wrap items-center justify-end gap-2">
             <div className="flex rounded-md overflow-hidden" style={{ border: "1px solid #333" }}>
               {(["all", "treasury"] as const).map(a => (
                 <button
@@ -3428,7 +3455,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                         className="inline-flex items-center justify-center"
                         style={{ color: (opsTypeFilter.size > 0 || opsTokenFilter.size > 0) ? GOLD : TEXT_MUTED }}
                       >
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill={(opsTypeFilter.size > 0 || opsTokenFilter.size > 0) ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" /></svg>
+                        <FilterMark on={opsTypeFilter.size > 0 || opsTokenFilter.size > 0} />
                       </button>
                       {opsFilterOpen && (() => {
                         const rect = opsFilterRef.current?.getBoundingClientRect();
@@ -3544,21 +3571,24 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                     style={{ color: opsSort?.col === "amount" ? "#fff" : TEXT_MUTED, background: "transparent" }}
                     onClick={() => toggleSort("amount")}
                   >
-                    Amount <span className="text-[8px] sm:text-[10px] ml-0.5 opacity-60">{sortIcon("amount")}</span>
+                    Amount
+                      <SortMark dir={sortIcon("amount")} />
                   </th>
                   <th
                     className="text-[10px] sm:text-xs uppercase tracking-wider hidden sm:table-cell cursor-pointer select-none"
                     style={{ color: opsSort?.col === "usd" ? "#fff" : TEXT_MUTED, background: "transparent" }}
                     onClick={() => toggleSort("usd")}
                   >
-                    USD Value <span className="text-[8px] sm:text-[10px] ml-0.5 opacity-60">{sortIcon("usd")}</span>
+                    USD Value
+                      <SortMark dir={sortIcon("usd")} />
                   </th>
                   <th
                     className="text-[10px] sm:text-xs uppercase tracking-wider cursor-pointer select-none"
                     style={{ color: opsSort?.col === "date" ? "#fff" : TEXT_MUTED, background: "transparent" }}
                     onClick={() => toggleSort("date")}
                   >
-                    Date <span className="text-[8px] sm:text-[10px] ml-0.5 opacity-60">{sortIcon("date")}</span>
+                    Date
+                      <SortMark dir={sortIcon("date")} />
                   </th>
                   <th
                     className="text-[10px] sm:text-xs uppercase tracking-wider"
@@ -3709,14 +3739,14 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
       </div>
 
       {/* AMI Operations Chart — price line with every AMI op plotted on it */}
-      <div id="charts" className="max-w-4xl w-full px-4 mb-8">
-        <SectionTitle>Activity on the Chart</SectionTitle>
+      <div id="charts" className="tre-sec">
+        <SectionTitle eyebrow="Price and moves" end="on the chart">Activity</SectionTitle>
         <OpsChart />
       </div>
 
       {/* Treasury Composition Chart — stacked area by asset category */}
-      <div className="max-w-4xl w-full px-4 mb-8">
-        <SectionTitle>Treasury Composition Over Time</SectionTitle>
+      <div className="tre-sec">
+        <SectionTitle eyebrow="Its history" end="over time">Treasury composition</SectionTitle>
         <div className="rounded-xl p-6" style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}` }}>
           {/* Top controls: view toggle left, time range right */}
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
@@ -3919,8 +3949,8 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
       </div>
 
       {/* The Deflation Edge — supply growth comparison chart */}
-      <div className="max-w-4xl w-full px-4 mb-8">
-        <SectionTitle>The Deflation Edge</SectionTitle>
+      <div className="tre-sec">
+        <SectionTitle eyebrow="Supply against supply" end="edge">The deflation</SectionTitle>
         <div className="rounded-xl p-4 sm:p-6" style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}` }}>
           {/* Row 1: Individual asset legend */}
           <div className="flex flex-wrap gap-3 text-xs mb-3">
@@ -3958,7 +3988,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                 className="inline-flex items-center justify-center"
                 style={{ color: allOn ? TEXT_MUTED : GOLD }}
               >
-                <svg width="11" height="11" viewBox="0 0 24 24" fill={allOn ? "none" : "currentColor"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" /></svg>
+                <FilterMark on={!allOn} />
               </button>
               ); })()}
               {deflFilterOpen && (() => {
@@ -4044,7 +4074,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
 
           {/* Line chart */}
           <ResponsiveContainer width="100%" height={320}>
-            <LineChart data={deflData}>
+            <LineChart data={deflData} margin={{ top: 5, right: 16, bottom: 0, left: 0 }}>
               <XAxis
                 dataKey="year"
                 tick={{ fontSize: 11, fill: "#a6a6a6" }}
@@ -4131,8 +4161,8 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
       </div>
 
       {/* BurnEngine */}
-      <div id="burn-engine" className="max-w-4xl w-full px-4 mb-8">
-        <SectionTitle>Burn Engine</SectionTitle>
+      <div id="burn-engine" className="tre-sec">
+        <SectionTitle eyebrow="Fees into burns" end="Engine">Burn</SectionTitle>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {/* Card 1: Total Burned */}
           <StatCard
@@ -4185,8 +4215,8 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
       )}
 
       {/* Contracts */}
-      <div id="contracts" className="max-w-4xl w-full px-4 mb-8">
-        <SectionTitle>Contracts and Wallets</SectionTitle>
+      <div id="contracts" className="tre-sec">
+        <SectionTitle eyebrow="Check it yourself" end="and wallets">Contracts</SectionTitle>
         <div className="rounded-xl p-6 space-y-3" style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}` }}>
           {(
             [

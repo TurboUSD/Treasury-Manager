@@ -1,0 +1,132 @@
+{
+ "₸USD - Treasury Manager": "₸USD - Treasury Manager",
+ "₸USD Treasury": "Казна ₸USD",
+ "Operated by AMI {#} · Artificial Monetary Intelligence": "Управляет AMI {#} · Искусственный денежный интеллект",
+ "Managed Funds": "Средства в управлении",
+ "excluding burns": "без учёта сжиганий",
+ "₸USD Burned": "₸USD сожжено",
+ "USD Buybacks": "USD выкуплено",
+ "Str. Token Buys": "Страт. покупки",
+ "In Contracts": "В контрактах",
+ "₸USD In Contracts": "₸USD в контрактах",
+ "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys, and burns it. Fully verifiable onchain.": [
+  "В контракте нет функции продажи или вывода",
+  "₸USD",
+  ". Он только блокирует, покупает и сжигает. Всё проверяется ончейн."
+ ],
+ "₸USD sold · ever": "₸USD продано · всего",
+ "The reserves": "Резервы",
+ "Treasury‖balances": [
+  "Балансы",
+  "казны"
+ ],
+ "₸USD Balance": "Баланс ₸USD",
+ "Strategic Portfolio": "Стратегический портфель",
+ "Combined value": "Общая стоимость",
+ "USDC Balance": "Баланс USDC",
+ "WETH Balance": "Баланс WETH",
+ "The basket": "Корзина",
+ "Strategic token‖balance": [
+  "Стратегические",
+  "токены"
+ ],
+ "USD Value": "В USD",
+ "Buy Price": "Цена покупки",
+ "Entry": "Вход",
+ "View": "Открыть",
+ "View ↗": "Открыть ↗",
+ "Tap amount to see USD value and Entry for purchase price": "Нажмите на количество, чтобы увидеть сумму в USD, и на вход, чтобы увидеть цену покупки",
+ "The next buyback": "Следующий выкуп",
+ "Buyback if all strategic tokens reach ${#}M": "Выкуп, если все стратегические токены достигнут ${#} млн",
+ "buyback": "выкупа",
+ "% on price": "% к цене",
+ "of circulating supply": "предложения в обращении",
+ "of Uniswap liquidity": "ликвидности Uniswap",
+ "% to ${#}M": "% / ${#}M",
+ "Every move": "Каждое действие",
+ "Onchain‖activity": [
+  "Активность",
+  "ончейн"
+ ],
+ "Only Treasury": "Только казна",
+ "Type": "Тип",
+ "Show": "Показать",
+ "Page‖∅‖of‖∅": [
+  "Стр.",
+  null,
+  "из",
+  null
+ ],
+ "Tap amount to see USD value": "Нажмите на количество, чтобы увидеть сумму в USD",
+ "Price and moves": "Цена и действия",
+ "Activity‖on the chart": [
+  "Активность",
+  "на графике"
+ ],
+ "Pinch to zoom · drag to pan · tap a marker": "Масштаб щипком · тяните · нажмите на метку",
+ "Wheel or pinch to zoom · drag to pan · wheel over an axis to rescale it · double-click to reset · click a marker for its receipt": "Колесо или щипок для масштаба · тяните для сдвига · колесо над осью меняет её масштаб · двойной клик сбрасывает · клик по метке открывает чек",
+ "Its history": "Её история",
+ "Treasury composition‖over time": [
+  "Состав казны",
+  "во времени"
+ ],
+ "All Assets": "Все активы",
+ "Strategic Tokens": "Стратег. токены",
+ "Strategic": "Стратегические",
+ "Supply against supply": "Предложение против предложения",
+ "The deflation‖edge": [
+  "Преимущество",
+  "дефляции"
+ ],
+ "Supply model": "Модель предложения",
+ "Projection": "Прогноз",
+ "US Dollar (M{#})": "Доллар (M{#})",
+ "US Dollar": "Доллар",
+ "Gold": "Золото",
+ "%/yr": "%/год",
+ "Normalized supply index (base {#}). Shows how each asset's total supply changes over time relative to its starting point.": "Нормированный индекс предложения (база {#}). Показывает, как меняется общее предложение каждого актива относительно начала.",
+ "Fees into burns": "Комиссии в сжигания",
+ "Total Burned": "Всего сожжено",
+ "Pending Fees": "Ожидающие комиссии",
+ "Total Claimed": "Всего собрано",
+ "Cycles": "Циклы",
+ "{#} executions": "Запусков: {#}",
+ "Last: {#}-{#}-{#}": "Последний: {#}-{#}-{#}",
+ "Open to anyone": "Открыто для всех",
+ "Permissionless‖fee burner": [
+  "Сжигатель комиссий",
+  "без разрешений"
+ ],
+ "↳ Claims Clanker LP fees‖(WETH + ₸USD)‖and Legacy fees‖(₸USD)": [
+  "↳ Собирает LP-комиссии Clanker",
+  "(WETH + ₸USD)",
+  "и комиссии Legacy",
+  "(₸USD)"
+ ],
+ "↳ Swaps WETH → ₸USD": "↳ Меняет WETH → ₸USD",
+ "↳ Burns ALL ₸USD to": "↳ Сжигает ВСЕ ₸USD на",
+ "Claim & Burn": "Собрать и сжечь",
+ "Everyone can claim the fees at any moment. No owner, no admin, no pause: a permissionless hyperstructure.": "Любой может собрать комиссии в любой момент. Без владельца, админа и паузы: гиперструктура без разрешений.",
+ "How it works": "Как это работает",
+ "Connect Wallet": "Подключить кошелёк",
+ "Confirming…": "Подтверждение…",
+ "No fees to claim": "Нет комиссий",
+ "Check it yourself": "Проверьте сами",
+ "Contracts‖and wallets": [
+  "Контракты",
+  "и кошельки"
+ ],
+ "₸USD Token": "Токен ₸USD",
+ "₸USD/WETH Pool": "Пул ₸USD/WETH",
+ "Owner": "Владелец",
+ "Operator": "Оператор",
+ "@More info": "Подробнее",
+ "Burn‖Engine": [
+  "Burn",
+  "Engine"
+ ],
+ "Turbo‖Flywheel": [
+  "Turbo",
+  "Flywheel"
+ ]
+}

@@ -152,10 +152,6 @@
 
 /* Mobile: stat cards match managed funds card style */
 @media (max-width: 639px) {
-  .stat-card-mobile {
-    background: #0c0c0c !important;
-    border: 1px solid #0f5a2a !important;
-  }
 }
 
 /* Kill all stray Tailwind-reset borders inside the entire header */
@@ -226,4 +222,29 @@ body {
 .font-mono {
   font-family: var(--tc-mono);
   font-variant-numeric: tabular-nums;
+}
+
+/* The page as part of turbousd.com: its grid behind everything, one width, and the same room and hairline between sections */
+.tre-page { background: #000; }
+.tre-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(245, 245, 245, 0.075) 1px, transparent 1px), linear-gradient(90deg, rgba(245, 245, 245, 0.075) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(#000 calc(100% - 220px), transparent);
+  mask-composite: intersect;
+}
+.tre-page > :not(.tre-grid) { position: relative; }
+.tre-top, .tre-sec { width: 100%; max-width: 1024px; margin-inline: auto; padding-inline: 1rem; }
+.tre-top { margin-bottom: 1rem; }
+.tre-top + .tre-sec { margin-top: 1.5rem; }
+.tre-sec { padding-block: 2.5rem; scroll-margin-top: 6rem; }
+.tre-sec::before { content: ""; position: absolute; top: 0; left: 1rem; right: 1rem; height: 1px; background: rgba(255, 255, 255, 0.1); }
+.tre-eyebrow { font-size: 0.72rem !important; }
+.tre-card { transition: border-color 0.2s, box-shadow 0.2s; }
+@media (hover: hover) { .tre-card:hover { border-color: rgba(67, 227, 151, 0.55) !important; box-shadow: 0 0 22px rgba(0, 202, 106, 0.16); } }
+@media (min-width: 640px) {
+  .tre-top, .tre-sec { padding-inline: 1.5rem; }
+  .tre-sec { padding-block: 3.5rem; }
+  .tre-sec::before { left: 1.5rem; right: 1.5rem; }
+  .tre-eyebrow { font-size: 0.8rem !important; }
 }

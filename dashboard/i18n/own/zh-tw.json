@@ -1,0 +1,132 @@
+{
+ "₸USD - Treasury Manager": "₸USD - 金庫管理合約",
+ "₸USD Treasury": "₸USD 金庫",
+ "Operated by AMI {#} · Artificial Monetary Intelligence": "由 AMI {#} 營運 · 人工貨幣智慧",
+ "Managed Funds": "管理資金",
+ "excluding burns": "不含銷毀",
+ "₸USD Burned": "已銷毀 ₸USD",
+ "USD Buybacks": "USD 回購",
+ "Str. Token Buys": "戰略代幣買入",
+ "In Contracts": "合約中",
+ "₸USD In Contracts": "合約中的 ₸USD",
+ "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys, and burns it. Fully verifiable onchain.": [
+  "合約中沒有賣出或提取的函式：",
+  "₸USD",
+  " 只會被鎖定、買入和銷毀。全部可在鏈上驗證。"
+ ],
+ "₸USD sold · ever": "累計賣出 ₸USD",
+ "The reserves": "儲備",
+ "Treasury‖balances": [
+  "金庫",
+  "餘額"
+ ],
+ "₸USD Balance": "₸USD 餘額",
+ "Strategic Portfolio": "戰略組合",
+ "Combined value": "合計價值",
+ "USDC Balance": "USDC 餘額",
+ "WETH Balance": "WETH 餘額",
+ "The basket": "一籃子代幣",
+ "Strategic token‖balance": [
+  "戰略代幣",
+  "餘額"
+ ],
+ "USD Value": "美元價值",
+ "Buy Price": "買入價",
+ "Entry": "買入日",
+ "View": "查看",
+ "View ↗": "查看 ↗",
+ "Tap amount to see USD value and Entry for purchase price": "點按數量查看美元價值，點按買入日查看買入價",
+ "The next buyback": "下一次回購",
+ "Buyback if all strategic tokens reach ${#}M": "若所有戰略代幣市值達到 ${#}M 的回購",
+ "buyback": "回購",
+ "% on price": "% 價格影響",
+ "of circulating supply": "佔流通供應量",
+ "of Uniswap liquidity": "佔 Uniswap 流動性",
+ "% to ${#}M": "% / ${#}M",
+ "Every move": "每一筆操作",
+ "Onchain‖activity": [
+  "鏈上",
+  "活動"
+ ],
+ "Only Treasury": "僅金庫",
+ "Type": "類型",
+ "Show": "顯示",
+ "Page‖∅‖of‖∅": [
+  "第",
+  null,
+  "頁，共",
+  null
+ ],
+ "Tap amount to see USD value": "點按數量查看美元價值",
+ "Price and moves": "價格與操作",
+ "Activity‖on the chart": [
+  "圖表上的",
+  "活動"
+ ],
+ "Pinch to zoom · drag to pan · tap a marker": "雙指縮放 · 拖動 · 點按標記",
+ "Wheel or pinch to zoom · drag to pan · wheel over an axis to rescale it · double-click to reset · click a marker for its receipt": "滾輪或雙指縮放 · 拖動平移 · 在座標軸上滾動可調整比例 · 雙擊重置 · 點擊標記查看憑證",
+ "Its history": "歷史變化",
+ "Treasury composition‖over time": [
+  "金庫構成",
+  "變化"
+ ],
+ "All Assets": "全部資產",
+ "Strategic Tokens": "戰略代幣",
+ "Strategic": "戰略",
+ "Supply against supply": "供應量對比",
+ "The deflation‖edge": [
+  "通縮的",
+  "優勢"
+ ],
+ "Supply model": "供應模型",
+ "Projection": "預測",
+ "US Dollar (M{#})": "美元 (M{#})",
+ "US Dollar": "美元",
+ "Gold": "黃金",
+ "%/yr": "%/年",
+ "Normalized supply index (base {#}). Shows how each asset's total supply changes over time relative to its starting point.": "標準化供應指數（基準 {#}）。顯示各資產總供應量相對起點的變化。",
+ "Fees into burns": "手續費變銷毀",
+ "Total Burned": "累計銷毀",
+ "Pending Fees": "待領取手續費",
+ "Total Claimed": "累計領取",
+ "Cycles": "週期",
+ "{#} executions": "{#} 次執行",
+ "Last: {#}-{#}-{#}": "上次：{#}-{#}-{#}",
+ "Open to anyone": "人人可用",
+ "Permissionless‖fee burner": [
+  "無需許可的",
+  "手續費銷毀器"
+ ],
+ "↳ Claims Clanker LP fees‖(WETH + ₸USD)‖and Legacy fees‖(₸USD)": [
+  "↳ 領取 Clanker LP 手續費",
+  "(WETH + ₸USD)",
+  "和 Legacy 手續費",
+  "(₸USD)"
+ ],
+ "↳ Swaps WETH → ₸USD": "↳ 兌換 WETH → ₸USD",
+ "↳ Burns ALL ₸USD to": "↳ 將全部 ₸USD 銷毀至",
+ "Claim & Burn": "領取並銷毀",
+ "Everyone can claim the fees at any moment. No owner, no admin, no pause: a permissionless hyperstructure.": "任何人隨時都可領取手續費。沒有所有者、管理員或暫停功能：無需許可的超級結構。",
+ "How it works": "運作方式",
+ "Connect Wallet": "連接錢包",
+ "Confirming…": "確認中…",
+ "No fees to claim": "沒有可領取的手續費",
+ "Check it yourself": "親自驗證",
+ "Contracts‖and wallets": [
+  "合約",
+  "與錢包"
+ ],
+ "₸USD Token": "₸USD 代幣",
+ "₸USD/WETH Pool": "₸USD/WETH 池",
+ "Owner": "所有者",
+ "Operator": "營運者",
+ "@More info": "更多資訊",
+ "Burn‖Engine": [
+  "Burn",
+  "Engine"
+ ],
+ "Turbo‖Flywheel": [
+  "Turbo",
+  "Flywheel"
+ ]
+}

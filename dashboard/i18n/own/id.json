@@ -1,0 +1,132 @@
+{
+ "₸USD - Treasury Manager": "₸USD - Treasury Manager",
+ "₸USD Treasury": "Perbendaharaan ₸USD",
+ "Operated by AMI {#} · Artificial Monetary Intelligence": "Dioperasikan AMI {#} · Kecerdasan Moneter Buatan",
+ "Managed Funds": "Dana kelolaan",
+ "excluding burns": "di luar burn",
+ "₸USD Burned": "₸USD dibakar",
+ "USD Buybacks": "USD buyback",
+ "Str. Token Buys": "Beli token str.",
+ "In Contracts": "Dalam kontrak",
+ "₸USD In Contracts": "₸USD dalam kontrak",
+ "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys, and burns it. Fully verifiable onchain.": [
+  "Kontrak tidak punya fungsi untuk menjual atau menarik",
+  "₸USD",
+  ". Hanya mengunci, membeli, dan membakar. Semua bisa diverifikasi onchain."
+ ],
+ "₸USD sold · ever": "₸USD terjual · selamanya",
+ "The reserves": "Cadangan",
+ "Treasury‖balances": [
+  "Saldo",
+  "perbendaharaan"
+ ],
+ "₸USD Balance": "Saldo ₸USD",
+ "Strategic Portfolio": "Portofolio strategis",
+ "Combined value": "Nilai gabungan",
+ "USDC Balance": "Saldo USDC",
+ "WETH Balance": "Saldo WETH",
+ "The basket": "Keranjang",
+ "Strategic token‖balance": [
+  "Token",
+  "strategis"
+ ],
+ "USD Value": "Nilai USD",
+ "Buy Price": "Harga beli",
+ "Entry": "Masuk",
+ "View": "Lihat",
+ "View ↗": "Lihat ↗",
+ "Tap amount to see USD value and Entry for purchase price": "Ketuk jumlah untuk nilai USD dan Masuk untuk harga beli",
+ "The next buyback": "Buyback berikutnya",
+ "Buyback if all strategic tokens reach ${#}M": "Buyback jika semua token strategis mencapai ${#}M",
+ "buyback": "buyback",
+ "% on price": "% pada harga",
+ "of circulating supply": "dari suplai beredar",
+ "of Uniswap liquidity": "dari likuiditas Uniswap",
+ "% to ${#}M": "% / ${#}M",
+ "Every move": "Setiap gerakan",
+ "Onchain‖activity": [
+  "Aktivitas",
+  "onchain"
+ ],
+ "Only Treasury": "Hanya treasury",
+ "Type": "Jenis",
+ "Show": "Tampilkan",
+ "Page‖∅‖of‖∅": [
+  "Halaman",
+  null,
+  "dari",
+  null
+ ],
+ "Tap amount to see USD value": "Ketuk jumlah untuk nilai USD",
+ "Price and moves": "Harga dan gerakan",
+ "Activity‖on the chart": [
+  "Aktivitas",
+  "di grafik"
+ ],
+ "Pinch to zoom · drag to pan · tap a marker": "Cubit untuk zoom · geser · ketuk penanda",
+ "Wheel or pinch to zoom · drag to pan · wheel over an axis to rescale it · double-click to reset · click a marker for its receipt": "Roda atau cubit untuk zoom · seret untuk geser · roda di sumbu untuk skala · klik ganda untuk reset · klik penanda untuk buktinya",
+ "Its history": "Riwayatnya",
+ "Treasury composition‖over time": [
+  "Komposisi",
+  "dari waktu ke waktu"
+ ],
+ "All Assets": "Semua aset",
+ "Strategic Tokens": "Token strategis",
+ "Strategic": "Strategis",
+ "Supply against supply": "Suplai lawan suplai",
+ "The deflation‖edge": [
+  "Keunggulan",
+  "deflasi"
+ ],
+ "Supply model": "Model suplai",
+ "Projection": "Proyeksi",
+ "US Dollar (M{#})": "Dolar AS (M{#})",
+ "US Dollar": "Dolar AS",
+ "Gold": "Emas",
+ "%/yr": "%/thn",
+ "Normalized supply index (base {#}). Shows how each asset's total supply changes over time relative to its starting point.": "Indeks suplai ternormalisasi (basis {#}). Menunjukkan perubahan total suplai tiap aset terhadap titik awalnya.",
+ "Fees into burns": "Biaya jadi burn",
+ "Total Burned": "Total dibakar",
+ "Pending Fees": "Biaya tertunda",
+ "Total Claimed": "Total diklaim",
+ "Cycles": "Siklus",
+ "{#} executions": "{#} eksekusi",
+ "Last: {#}-{#}-{#}": "Terakhir: {#}-{#}-{#}",
+ "Open to anyone": "Terbuka untuk siapa saja",
+ "Permissionless‖fee burner": [
+  "Pembakar biaya",
+  "tanpa izin"
+ ],
+ "↳ Claims Clanker LP fees‖(WETH + ₸USD)‖and Legacy fees‖(₸USD)": [
+  "↳ Klaim biaya LP Clanker",
+  "(WETH + ₸USD)",
+  "dan biaya Legacy",
+  "(₸USD)"
+ ],
+ "↳ Swaps WETH → ₸USD": "↳ Tukar WETH → ₸USD",
+ "↳ Burns ALL ₸USD to": "↳ Bakar SEMUA ₸USD ke",
+ "Claim & Burn": "Klaim & Bakar",
+ "Everyone can claim the fees at any moment. No owner, no admin, no pause: a permissionless hyperstructure.": "Siapa pun bisa mengklaim biaya kapan saja. Tanpa pemilik, tanpa admin, tanpa jeda: hiperstruktur tanpa izin.",
+ "How it works": "Cara kerjanya",
+ "Connect Wallet": "Hubungkan wallet",
+ "Confirming…": "Mengonfirmasi…",
+ "No fees to claim": "Tidak ada biaya",
+ "Check it yourself": "Cek sendiri",
+ "Contracts‖and wallets": [
+  "Kontrak",
+  "dan wallet"
+ ],
+ "₸USD Token": "Token ₸USD",
+ "₸USD/WETH Pool": "Pool ₸USD/WETH",
+ "Owner": "Pemilik",
+ "Operator": "Operator",
+ "@More info": "Info lebih lanjut",
+ "Burn‖Engine": [
+  "Burn",
+  "Engine"
+ ],
+ "Turbo‖Flywheel": [
+  "Turbo",
+  "Flywheel"
+ ]
+}

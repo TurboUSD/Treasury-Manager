@@ -135,10 +135,10 @@ async function reconcileCandles(sb: any) {
 
     const { data: ourRows } = await sb
       .from("price_history")
-      .select("day, open, high, low, close, volume_usd")
+      .select("day, open, high, low, close, volume_usd, source")
       .order("day", { ascending: false })
       .limit(14);
-    const ours = new Map<string, { open: number; high: number; low: number; close: number; volume_usd: number | null }>();
+    const ours = new Map<string, { open: number; high: number; low: number; close: number; volume_usd: number | null; source: string | null }>();
     for (const r of ourRows || []) ours.set(String(r.day), r);
 
     const today = new Date().toISOString().slice(0, 10);
@@ -156,7 +156,9 @@ async function reconcileCandles(sb: any) {
         updates.source = "geckoterminal";
       }
       if ((!mine.volume_usd || Number(mine.volume_usd) === 0) && g.v > 0) updates.volume_usd = g.v;
-      if (Object.keys(updates).length) upserts.push({ day, ...updates });
+      // a whole row each time: an upsert is an insert first, and one without its prices is refused with the rest of the batch
+      if (Object.keys(updates).length)
+        upserts.push({ day, open: mine.open, high: mine.high, low: mine.low, close: mine.close, volume_usd: mine.volume_usd, source: mine.source ?? "onchain", ...updates });
     }
 
     // Current day: DexScreener live price as a last resort when we have no
