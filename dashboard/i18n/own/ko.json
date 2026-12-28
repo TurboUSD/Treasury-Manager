@@ -126,11 +126,7 @@
  "Ask it why it made a move": "어떤 거래를 왜 했는지 물어보세요",
  "Talk to AMI": "AMI와 대화하기",
  "Amount": "수량",
- "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys and burns. Verifiable onchain.": [
-  "계약에는",
-  "₸USD",
-  "를 매도하거나 출금하는 기능이 없습니다. 잠그고, 사고, 소각할 뿐입니다. 온체인에서 검증 가능."
- ],
+ "No function in the contract to sell or withdraw ₸USD. It only locks, buys and burns. Verifiable onchain.": "계약에는 ₸USD를 매도하거나 출금하는 기능이 없습니다. 잠그고, 사고, 소각할 뿐입니다. 온체인에서 검증 가능.",
  "Last": "최근",
  "(Str. tokens)": "(전략 토큰)",
  "Str. Token Buys:": "전략 토큰 매수:",

@@ -1,20 +1,20 @@
 {
- "₸USD - Treasury Manager": "₸USD - Treasury Manager",
- "₸USD Treasury": "خزينة ₸USD",
+ "₸USD - Treasury Manager": "⁦₸USD⁩ - Treasury Manager",
+ "₸USD Treasury": "خزينة ⁦₸USD⁩",
  "Operated by AMI {#} · Artificial Monetary Intelligence": "تديرها AMI {#} · الذكاء النقدي الاصطناعي",
  "Managed Funds": "الأموال المُدارة",
  "excluding burns": "باستثناء الحرق",
- "₸USD Burned": "₸USD محروقة",
+ "₸USD Burned": "⁦₸USD⁩ محروقة",
  "USD Buybacks": "USD مُعاد شراؤها",
  "In Contracts": "في العقود",
- "₸USD In Contracts": "₸USD في العقود",
- "₸USD sold · ever": "₸USD مُباعة · إطلاقًا",
+ "₸USD In Contracts": "⁦₸USD⁩ في العقود",
+ "₸USD sold · ever": "⁦₸USD⁩ مُباعة · إطلاقًا",
  "The reserves": "الاحتياطيات",
  "Treasury‖balances": [
   "أرصدة",
   "الخزينة"
  ],
- "₸USD Balance": "رصيد ₸USD",
+ "₸USD Balance": "رصيد ⁦₸USD⁩",
  "Strategic Portfolio": "المحفظة الاستراتيجية",
  "Combined value": "القيمة الإجمالية",
  "USDC Balance": "رصيد USDC",
@@ -92,12 +92,12 @@
  ],
  "↳ Claims Clanker LP fees‖(WETH + ₸USD)‖and Legacy fees‖(₸USD)": [
   "↳ يطالب برسوم LP من Clanker",
-  "(WETH + ₸USD)",
+  "(WETH + ⁦₸USD⁩)",
   "ورسوم Legacy",
-  "(₸USD)"
+  "(⁦₸USD⁩)"
  ],
- "↳ Swaps WETH → ₸USD": "↳ يبدّل WETH → ₸USD",
- "↳ Burns ALL ₸USD to": "↳ يحرق كل ₸USD إلى",
+ "↳ Swaps WETH → ₸USD": "↳ يبدّل WETH → ⁦₸USD⁩",
+ "↳ Burns ALL ₸USD to": "↳ يحرق كل ⁦₸USD⁩ إلى",
  "Claim & Burn": "طالب واحرق",
  "Everyone can claim the fees at any moment. No owner, no admin, no pause: a permissionless hyperstructure.": "يمكن للجميع المطالبة بالرسوم في أي وقت. بلا مالك ولا مدير ولا إيقاف: بنية فائقة دون إذن.",
  "How it works": "كيف يعمل",
@@ -108,8 +108,8 @@
   "العقود",
   "والمحافظ"
  ],
- "₸USD Token": "رمز ₸USD",
- "₸USD/WETH Pool": "مجمّع ₸USD/WETH",
+ "₸USD Token": "رمز ⁦₸USD⁩",
+ "₸USD/WETH Pool": "مجمّع ⁦₸USD⁩/WETH",
  "Owner": "المالك",
  "Operator": "المُشغّل",
  "@More info": "مزيد من المعلومات",
@@ -126,11 +126,7 @@
  "Ask it why it made a move": "اسألها لماذا نفّذت عملية ما",
  "Talk to AMI": "تحدّث إلى AMI",
  "Amount": "الكمية",
- "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys and burns. Verifiable onchain.": [
-  "لا يملك العقد أي وظيفة لبيع",
-  "₸USD",
-  "أو سحبه. إنه يقفل ويشتري ويحرق فقط. يمكن التحقق على السلسلة."
- ],
+ "No function in the contract to sell or withdraw ₸USD. It only locks, buys and burns. Verifiable onchain.": "لا يملك العقد أي وظيفة لبيع ⁦₸USD⁩ أو سحبه. إنه يقفل ويشتري ويحرق فقط. يمكن التحقق على السلسلة.",
  "Last": "الأخير",
  "(Str. tokens)": "(استراتيجية)",
  "Str. Token Buys:": "شراء استراتيجي:",

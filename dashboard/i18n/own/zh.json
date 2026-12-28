@@ -126,11 +126,7 @@
  "Ask it why it made a move": "问问它为何执行某笔操作",
  "Talk to AMI": "与 AMI 对话",
  "Amount": "数量",
- "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys and burns. Verifiable onchain.": [
-  "合约没有出售或提取",
-  "₸USD",
-  "的功能，只会锁定、买入和销毁。一切均可在链上验证，任何人都能随时查看。"
- ],
+ "No function in the contract to sell or withdraw ₸USD. It only locks, buys and burns. Verifiable onchain.": "合约没有出售或提取₸USD的功能，只会锁定、买入和销毁。一切均可在链上验证，任何人都能随时查看。",
  "Last": "上次",
  "(Str. tokens)": "(战略代币)",
  "Str. Token Buys:": "战略代币买入：",

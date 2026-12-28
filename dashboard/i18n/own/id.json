@@ -126,11 +126,7 @@
  "Ask it why it made a move": "Tanyakan alasan di balik langkahnya",
  "Talk to AMI": "Bicara dengan AMI",
  "Amount": "Jumlah",
- "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys and burns. Verifiable onchain.": [
-  "Kontrak tidak bisa menjual atau menarik",
-  "₸USD",
-  ". Hanya kunci, beli, dan bakar."
- ],
+ "No function in the contract to sell or withdraw ₸USD. It only locks, buys and burns. Verifiable onchain.": "Kontrak tidak bisa menjual atau menarik ₸USD. Hanya kunci, beli, dan bakar.",
  "Last": "Terakhir",
  "(Str. tokens)": "(Token strat.)",
  "Str. Token Buys:": "Beli token str.:",

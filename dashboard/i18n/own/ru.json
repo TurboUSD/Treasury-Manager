@@ -126,11 +126,7 @@
  "Ask it why it made a move": "Спросите, почему она совершила операцию",
  "Talk to AMI": "Поговорить с AMI",
  "Amount": "Сумма",
- "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys and burns. Verifiable onchain.": [
-  "Контракт не может продать или вывести",
-  "₸USD",
-  ". Только блокирует, покупает и сжигает."
- ],
+ "No function in the contract to sell or withdraw ₸USD. It only locks, buys and burns. Verifiable onchain.": "Контракт не может продать или вывести ₸USD. Только блокирует, покупает и сжигает.",
  "Last": "Последний",
  "(Str. tokens)": "(Стратег.)",
  "Str. Token Buys:": "Страт. покупки:",

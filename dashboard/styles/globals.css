@@ -306,13 +306,13 @@ body {
 .tre-go { display: inline-flex; align-items: center; justify-content: center; flex: none; margin: -6px -6px -6px 0; padding: 8px 6px; border: 0; background: none; color: #43e397; cursor: pointer; opacity: 0.85; }
 .group:hover .tre-go, .tre-go:hover { opacity: 1; }
 
-.tre-zero-card { --z: clamp(10.4px, 3.05vw, 13px); display: flex; align-items: stretch; justify-content: space-between; gap: 14px; }
+.tre-zero-card { --z: clamp(10.4px, 3.05vw, 13px); display: flex; align-items: stretch; justify-content: space-between; gap: 14px; margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.1); text-align: start; }
 .tre-zero-text { flex: 1 1 0; min-width: 0; max-width: 37em; margin: 0; color: #9fe9c3; font-size: var(--z); font-weight: 500; line-height: 1.5; }
 .tre-zero { display: flex; flex: none; flex-direction: column; justify-content: space-between; text-align: end; }
 /* its box is taller than the digit, or the paint would cut the digit off */
-.tre-zero-n { height: calc(var(--z) * 4.55); margin-block: calc(var(--z) * -1); padding-block: calc(var(--z) * 0.9); box-sizing: border-box; font-size: calc(var(--z) * 3.5); font-weight: 900; line-height: calc(var(--z) * 2.75); }
+.tre-zero-n { height: calc(var(--z) * 4.55); margin-block: calc(var(--z) * -1); padding-block: calc(var(--z) * 0.9); box-sizing: border-box; font-size: calc(var(--z) * 2.8); font-weight: 900; line-height: calc(var(--z) * 2.75); }
 .tre-zero-l { font-size: calc(var(--z) * 0.88); font-weight: 800; line-height: calc(var(--z) * 1.5); white-space: nowrap; }
-@media (min-width: 640px) { .tre-zero-card { --z: 17px; } .tre-zero-text { flex: 0 1 auto; max-width: 21.5em; } }
+@media (min-width: 640px) { .tre-zero-card { --z: 14px; max-width: 30.5rem; margin-inline: auto; } .tre-zero-text { flex: 0 1 auto; max-width: 21.5em; } }
 
 /* the stat cards hug what they hold: no paragraph margins left under the last line */
 .tre-card > p, .tre-card > div > p { margin-bottom: 0; }

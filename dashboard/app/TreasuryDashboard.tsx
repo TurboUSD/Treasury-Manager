@@ -2895,6 +2895,16 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
           <p className="text-xs !mb-0 !mt-1" style={{ color: TEXT_MUTED }}>
             {fmtUsdShort(totalManagedUsd)} excluding burns
           </p>
+          {/* what the total rests on: three lines, and beside them the 0 over its own line, level with the third */}
+          <div className="tre-zero-card">
+            <p className="tre-zero-text">
+              {`No function in the contract to sell or withdraw \u20B8USD. It only locks, buys and burns. Verifiable onchain.`}
+            </p>
+            <div className="tre-zero">
+              <div className="tre-shine tre-zero-n" style={{ "--shine": "#43e397", "--glint": "#fff" } as React.CSSProperties}>0</div>
+              <div className="tre-shine tre-zero-l" style={{ "--shine": "#fff", "--glint": "#00ca6a" } as React.CSSProperties}>{`\u20B8USD sold \u00B7 ever`}</div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -2953,27 +2963,6 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
               ]} />
             }
           />
-        </div>
-      </div>
-
-      {/* Zero ₸USD Sold Banner */}
-      <div className="tre-top">
-        <div
-          className="tc-panel--neon rounded-2xl tre-zero-card px-4 py-5 sm:px-7 sm:py-6 w-full"
-          style={{
-            background: "radial-gradient(120% 160% at 100% 0%, rgba(0,202,106,0.3), transparent 60%), linear-gradient(135deg, #00240e 0%, #000f07 100%)",
-            borderWidth: 1,
-            borderStyle: "solid",
-          }}
-        >
-          {/* three lines, and beside them the 0 over its own line, which stands level with the third */}
-          <p className="tre-zero-text">
-            No function in the contract to sell or withdraw {`\u20B8USD`}. It only locks, buys and burns. Verifiable onchain.
-          </p>
-          <div className="tre-zero">
-            <div className="tre-shine tre-zero-n" style={{ "--shine": "#43e397", "--glint": "#fff" } as React.CSSProperties}>0</div>
-            <div className="tre-shine tre-zero-l" style={{ "--shine": "#fff", "--glint": "#00ca6a" } as React.CSSProperties}>{`\u20B8USD sold \u00B7 ever`}</div>
-          </div>
         </div>
       </div>
 

@@ -126,11 +126,7 @@
  "Ask it why it made a move": "Hỏi lý do một giao dịch",
  "Talk to AMI": "Trò chuyện với AMI",
  "Amount": "Số lượng",
- "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys and burns. Verifiable onchain.": [
-  "Hợp đồng không thể bán hay rút",
-  "₸USD",
-  ". Chỉ khóa, mua và đốt. Xác minh được onchain."
- ],
+ "No function in the contract to sell or withdraw ₸USD. It only locks, buys and burns. Verifiable onchain.": "Hợp đồng không thể bán hay rút ₸USD. Chỉ khóa, mua và đốt. Xác minh được onchain.",
  "Last": "Gần nhất",
  "(Str. tokens)": "(Token CL)",
  "Str. Token Buys:": "Mua token CL:",
