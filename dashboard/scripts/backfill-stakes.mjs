@@ -7,7 +7,7 @@
  * Después, /api/widget-data mantiene la tabla al día automáticamente.
  *
  * Uso (desde dashboard/):  node scripts/backfill-stakes.mjs
- * Env (.env.local): ANKR_RPC_URL, NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
+ * Env (.env.local): ALCHEMY_RPC_URL, NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
  */
 
 import { readFileSync, existsSync } from "node:fs";
@@ -18,11 +18,11 @@ if (existsSync(".env.local")) {
     if (m && !process.env[m[1]]) process.env[m[1]] = m[2];
   }
 }
-const RPC = process.env.ANKR_RPC_URL;
+const RPC = process.env.ALCHEMY_RPC_URL;
 const SB_URL = (process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\/$/, "");
 const SB_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 if (!RPC || !SB_URL || !SB_KEY || RPC.includes("SENSITIVE")) {
-  console.error("Faltan env vars: ANKR_RPC_URL, NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY");
+  console.error("Faltan env vars: ALCHEMY_RPC_URL, NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY");
   process.exit(1);
 }
 const SB_HEADERS = { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, "content-type": "application/json" };

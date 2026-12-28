@@ -7,16 +7,17 @@
  * dashboard (and AMI's /claim, which reads it) went down while a working
  * Alchemy key sat unused in the same line.
  *
+ * Ankr is no longer used (2026-12), so its variable is not read any more.
+ *
  * Now every configured endpoint is tried in order, per request:
  *
  *   1. BASE_RPC_URL                 (env, primary)
- *   2. ANKR_RPC_URL                 (env)
- *   3. ALCHEMY_RPC_URL              (env, full URL)
- *   4. NEXT_PUBLIC_ALCHEMY_API_KEY  (env, key only -> Alchemy Base URL)
- *   5. BASE_RPC_FALLBACK_URLS       (env, comma separated, any extra)
- *   6. Alchemy free key bundled with Scaffold-ETH
- *   7. Public Base RPCs: publicnode, blockpi, tenderly, base.org, 1rpc, drpc
- *   8. Etherscan V2 proxy API       (only with ETHERSCAN_API_KEY; see below)
+ *   2. ALCHEMY_RPC_URL              (env, full URL)
+ *   3. NEXT_PUBLIC_ALCHEMY_API_KEY  (env, key only -> Alchemy Base URL)
+ *   4. BASE_RPC_FALLBACK_URLS       (env, comma separated, any extra)
+ *   5. our Alchemy key
+ *   6. Public Base RPCs: publicnode, blockpi, tenderly, base.org, 1rpc, drpc
+ *   7. Etherscan V2 proxy API       (only with ETHERSCAN_API_KEY; see below)
  *
  * An endpoint that is DOWN (auth refused, 5xx, timeout, network) is benched
  * for a few minutes, so a dead primary costs one failed request per warm
@@ -71,7 +72,6 @@ export function rpcUrls(
       out.push([name, u]);
   };
   add("BASE_RPC_URL", env.BASE_RPC_URL);
-  add("ANKR_RPC_URL", env.ANKR_RPC_URL);
   add("ALCHEMY_RPC_URL", env.ALCHEMY_RPC_URL);
   if (env.NEXT_PUBLIC_ALCHEMY_API_KEY)
     add(

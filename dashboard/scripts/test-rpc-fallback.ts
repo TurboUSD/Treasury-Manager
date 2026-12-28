@@ -10,7 +10,7 @@ const erc20 = [{ type: "function", name: "totalSupply", stateMutability: "view",
                { type: "function", name: "nope", stateMutability: "view", inputs: [], outputs: [{ type: "uint256" }] }] as const;
 
 console.log("\n── the endpoint list ──");
-const env = { BASE_RPC_URL: DEAD_ANKR, ANKR_RPC_URL: DEAD_ANKR, NEXT_PUBLIC_ALCHEMY_API_KEY: "8GVG8WjDs-sGFRr6Rm839",
+const env = { BASE_RPC_URL: DEAD_ANKR, ALCHEMY_RPC_URL: DEAD_ANKR, NEXT_PUBLIC_ALCHEMY_API_KEY: "8GVG8WjDs-sGFRr6Rm839",
               BASE_RPC_FALLBACK_URLS: " https://example.invalid/rpc , ,notaurl" };
 const urls = R.rpcUrls(env);
 check("both env vars kept, deduplicated (same URL once)", urls[0][0] === "BASE_RPC_URL" && urls.filter(([, u]) => u === DEAD_ANKR).length === 1, urls);

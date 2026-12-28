@@ -8,7 +8,7 @@
  * el cursor `price_last_block` de scan_state y la última vela guardada.
  *
  * Uso (desde dashboard/):  node scripts/backfill-prices.mjs
- * Env: ANKR_RPC_URL, NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (.env.local)
+ * Env: ALCHEMY_RPC_URL, NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (.env.local)
  */
 
 import { readFileSync, existsSync } from "node:fs";
@@ -20,11 +20,11 @@ if (existsSync(".env.local")) {
     if (m && !process.env[m[1]]) process.env[m[1]] = m[2];
   }
 }
-const RPC = process.env.ANKR_RPC_URL;
+const RPC = process.env.ALCHEMY_RPC_URL;
 const SB_URL = (process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\/$/, "");
 const SB_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 if (!RPC || !SB_URL || !SB_KEY || RPC.includes("SENSITIVE")) {
-  console.error("Faltan env vars (o valen [SENSITIVE]): ANKR_RPC_URL, NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY");
+  console.error("Faltan env vars (o valen [SENSITIVE]): ALCHEMY_RPC_URL, NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY");
   process.exit(1);
 }
 const SB_HEADERS = { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, "content-type": "application/json" };
