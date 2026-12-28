@@ -2803,9 +2803,12 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
     <div className="flex flex-col items-center grow pb-12" style={{ background: "#000", paddingTop: 10 }}>
       {/* Page title, on every screen: the shared header no longer names the site */}
       <div className="text-center px-4 mb-1 pt-3 sm:pt-0">
-        <h1 className="text-[1.7rem] sm:text-4xl font-bold mb-1 text-white tracking-tight">₸USD Treasury</h1>
-        <p className="text-xs sm:text-sm" style={{ color: TEXT_MUTED, fontWeight: 600 }}>
-          Operated by AMI · Artificial Monetary Intelligence
+        <h1 className="tc-display text-[2rem] sm:text-5xl mb-3">
+          <span className="tc-turbo-text">₸USD Treasury</span>
+        </h1>
+        {/* always one line: the shared header's FitLines makes it a little smaller where it has to */}
+        <p className="fit-line text-xs sm:text-sm" data-fit-min="9" style={{ color: TEXT_MUTED, fontWeight: 600 }}>
+          Operated by AMI 9000 · Artificial Monetary Intelligence
         </p>
       </div>
 
