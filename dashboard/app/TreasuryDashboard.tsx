@@ -2912,11 +2912,12 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
             }
           />
           <StatCard
-            title={<><span className="sm:hidden">Buybacks</span><span className="hidden sm:inline">{"\u20B8"}USD Buybacks</span></>}
+            title="Buys"
             value={`₸${fmtBig(totalBuybackTusd)}`}
             subtitle={
               <>
-                {fmtUsdShort(strategicInvestedUsd)}
+                {/* an amount like the one above it, not a detail of it: the same white and weight */}
+                <span className="font-bold text-white">{fmtUsdShort(strategicInvestedUsd)}</span>
                 <br />
                 <span className="tre-stat-note">(Str. tokens)</span>
               </>
