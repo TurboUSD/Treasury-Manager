@@ -1493,6 +1493,34 @@
       color: #43e397;
     }
   }
+.tc-chrome .before\:absolute::before {
+    content: var(--tw-content);
+    position: absolute;
+  }
+.tc-chrome .before\:-inset-x-2::before {
+    content: var(--tw-content);
+    inset-inline: calc(var(--spacing) * -2);
+  }
+.tc-chrome .before\:-inset-y-2\.5::before {
+    content: var(--tw-content);
+    inset-block: calc(var(--spacing) * -2.5);
+  }
+.tc-chrome .before\:content-\[\'\'\]::before {
+    --tw-content: '';
+    content: var(--tw-content);
+  }
+.tc-chrome .after\:absolute::after {
+    content: var(--tw-content);
+    position: absolute;
+  }
+.tc-chrome .after\:inset-0::after {
+    content: var(--tw-content);
+    inset: 0px;
+  }
+.tc-chrome .after\:content-\[\'\'\]::after {
+    --tw-content: '';
+    content: var(--tw-content);
+  }
 .tc-chrome .last\:border-b-0:last-child {
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 0px;
@@ -2748,6 +2776,11 @@ html[data-pill] .tc-chrome {
   syntax: "*";
   inherits: false;
 }
+@property --tw-content {
+  syntax: "*";
+  initial-value: "";
+  inherits: false;
+}
 @property --tw-divide-y-reverse {
   syntax: "*";
   inherits: false;
@@ -2814,6 +2847,7 @@ html[data-pill] .tc-chrome {
       --tw-backdrop-saturate: initial;
       --tw-backdrop-sepia: initial;
       --tw-duration: initial;
+      --tw-content: "";
       --tw-divide-y-reverse: 0;
     }
   }
