@@ -128,5 +128,9 @@
  "Turbo‖Flywheel": [
   "Turbo",
   "Flywheel"
- ]
+ ],
+ "Burned": "已销毁",
+ "Buybacks": "回购",
+ "Ask it why it made a move.": "问问它为何执行某笔操作。",
+ "Talk to AMI": "与 AMI 对话"
 }

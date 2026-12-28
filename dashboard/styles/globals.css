@@ -248,3 +248,47 @@ body {
   .tre-sec::before { left: 1.5rem; right: 1.5rem; }
   .tre-eyebrow { font-size: 0.8rem !important; }
 }
+
+/* Managed Funds is glass: every few seconds a band of light crosses it and goes out in the far corner */
+.tre-glass { position: relative; }
+.tre-glass-light { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.tre-glass-light::before {
+  content: ""; position: absolute; top: -60%; bottom: -60%; left: 0; width: 34%; opacity: 0; transform: translateX(-140%) rotate(18deg);
+  background: linear-gradient(90deg, transparent, rgba(184, 251, 210, 0.05) 25%, rgba(255, 255, 255, 0.2) 48%, rgba(255, 255, 255, 0.07) 56%, rgba(67, 227, 151, 0.14) 70%, transparent);
+}
+.tre-glass-light::after {
+  content: ""; position: absolute; right: -120px; top: -120px; width: 240px; height: 240px; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.85), rgba(120, 255, 190, 0.4) 26%, transparent 68%);
+}
+.tre-glass--late .tre-glass-light::before, .tre-glass--late .tre-glass-light::after { animation-delay: 3.2s; }
+/* a line of text the light passes over: --shine is its colour, --glint the light's */
+.tre-shine {
+  color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(100deg, transparent 38%, var(--glint) 50%, transparent 62%), linear-gradient(var(--shine), var(--shine));
+  background-size: 300% 100%, 100% 100%; background-position: 130% 0, 0 0; background-repeat: no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tre-glass-light::before { animation: treGlass 7s ease-in-out infinite; }
+  .tre-glass-light::after { animation: treCorner 7s ease-out infinite; }
+  .tre-shine { animation: treShine 5s ease-in-out infinite; }
+}
+@keyframes treGlass { 0%, 22% { transform: translateX(-140%) rotate(18deg); opacity: 0; } 26% { opacity: 1; } 46% { opacity: 1; } 52%, 100% { transform: translateX(330%) rotate(18deg); opacity: 0; } }
+@keyframes treCorner { 0%, 42% { opacity: 0; transform: scale(0.6); } 50% { opacity: 1; transform: scale(1); } 66%, 100% { opacity: 0; transform: scale(1.12); } }
+@keyframes treShine { 0%, 12% { background-position: 130% 0, 0 0; } 55%, 100% { background-position: -40% 0, 0 0; } }
+
+/* AMI at the head of the onchain log: its eye, breathing, and a way to write to it */
+.tre-ami { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid #2a2a2a; border-radius: 12px 12px 0 0; background: radial-gradient(60% 180% at 0% 50%, rgba(0, 202, 106, 0.2), transparent 70%); }
+.tre-ami-eye { position: relative; flex: none; width: 46px; height: 46px; }
+.tre-ami-eye img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; }
+.tre-ami-eye::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; background: radial-gradient(circle, rgba(36, 255, 47, 0.5), transparent 68%); opacity: 0.6; }
+.tre-ami-t { color: #fff; font-size: 14px; font-weight: 600; line-height: 1.25; }
+.tre-ami-m { margin-top: 3px; color: #b9c2be; font-size: 12.5px; line-height: 1.35; }
+@media (min-width: 640px) {
+  .tre-ami { gap: 16px; padding: 16px 20px; }
+  .tre-ami-eye { width: 60px; height: 60px; }
+  .tre-ami-t { font-size: 17px; }
+  .tre-ami-m { font-size: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) { .tre-ami-eye::before { animation: treAmi 3.2s ease-in-out infinite; } }
+@keyframes treAmi { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.95; } }
+@media (max-width: 400px) { .tre-ami { gap: 10px; padding: 12px; } .tre-ami .tc-btn { padding-inline: 12px; font-size: 12.5px; } }

@@ -810,18 +810,16 @@ function StatCard({ title, value, subtitle, emoji, tooltip }: { title: React.Rea
       onMouseEnter={() => { if (tooltip && !isTouch.current) setTipOpen(true); }}
       onMouseLeave={() => { if (tooltip && !isTouch.current) setTipOpen(false); isTouch.current = false; }}
     >
-      {/* a phone's three cards are too narrow for it beside the title */}
-      {emoji && <span className="absolute bottom-2.5 right-2.5 select-none text-base leading-none sm:hidden" aria-hidden>{emoji}</span>}
       <h3
-        className="flex items-center justify-between gap-1 text-[10px] sm:text-xs font-medium uppercase tracking-wider"
+        className="fit-line text-[10px] sm:text-xs font-medium uppercase tracking-wider" data-fit-min="7.5"
         style={{ color: TEXT_MUTED, fontWeight: 600 }}
       >
-        <span className="min-w-0">{title}</span>
-        {emoji && <span className="hidden shrink-0 select-none text-lg leading-none sm:inline" aria-hidden>{emoji}</span>}
+        {emoji && <span className="mr-1 select-none text-[11px] sm:mr-1.5 sm:text-[15px]" aria-hidden>{emoji}</span>}
+        <span>{title}</span>
       </h3>
       <p className="text-base sm:text-xl font-bold mt-1 text-white">{value}</p>
       {subtitle && (
-        <div className="text-[13px] sm:text-base mt-2 leading-snug tabular-nums" style={{ color: TEXT_MUTED }}>
+        <div className="text-base sm:text-xl font-semibold mt-2 leading-snug tabular-nums" style={{ color: "#d4d8d6" }}>
           {subtitle}
         </div>
       )}
@@ -926,7 +924,7 @@ function SectionTitle({ children, eyebrow, end }: { children: React.ReactNode; e
   return (
     <div className="mb-5 sm:mb-6">
       {eyebrow ? <p className="tc-eyebrow tc-eyebrow--turbo tre-eyebrow !mb-2 !mt-0">{eyebrow}</p> : null}
-      <h2 className="tc-display text-[1.5rem] sm:text-[2rem] text-white" style={{ lineHeight: 1.1 }}>
+      <h2 className="tc-display text-[1.32rem] sm:text-[2rem] text-white" style={{ lineHeight: 1.1 }}>
         {children}
         {end ? <> <span className="tc-turbo-text">{end}</span></> : null}
       </h2>
@@ -2841,9 +2839,11 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
       {/* Hero: Managed Funds */}
       <div className="tre-top">
         <div
-          className="tc-panel--neon rounded-2xl px-5 py-5 sm:py-6 w-full text-center"
+          className="tc-panel--neon tre-glass rounded-2xl px-5 py-5 sm:py-6 w-full text-center"
           style={{ background: CARD_BG, borderWidth: 1, borderStyle: "solid" }}
         >
+          {/* light runs across the glass and dies in the corner */}
+          <span className="tre-glass-light" aria-hidden />
           <p className="text-xs uppercase tracking-widest !mb-1 !mt-0" style={{ color: GOLD }}>
             Managed Funds
           </p>
@@ -2858,7 +2858,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
       <div className="tre-top">
         <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
           <StatCard
-            title={`\u20B8USD Burned`}
+            title={<><span className="sm:hidden">Burned</span><span className="hidden sm:inline">₸USD Burned</span></>}
             value={fmtBig(tusdBurnedNum)}
             subtitle={<>{fmtUsdShort(burnUsd)}<br />{fmtPct(burnPct)}</>}
             emoji="🔥"
@@ -2871,7 +2871,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
             }
           />
           <StatCard
-            title={<span className="whitespace-nowrap tracking-tight sm:tracking-wider">{"\u20B8"}USD Buybacks</span>}
+            title={<><span className="sm:hidden">Buybacks</span><span className="hidden sm:inline">{"\u20B8"}USD Buybacks</span></>}
             value={fmtBig(totalBuybackTusd)}
             subtitle={
               <>
@@ -2915,24 +2915,26 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
       {/* Zero ₸USD Sold Banner */}
       <div className="tre-top">
         <div
-          className="relative rounded-xl overflow-hidden px-5 py-4 flex items-center gap-4 sm:gap-10 w-full"
+          className="tc-panel--neon tre-glass tre-glass--late rounded-2xl px-5 py-5 sm:px-7 sm:py-6 flex items-center gap-4 sm:gap-10 w-full"
           style={{
-            background: "linear-gradient(135deg, #002a10 0%, #00150a 100%)",
-            border: "1px solid #0f5a2a",
+            background: "radial-gradient(120% 160% at 100% 0%, rgba(0,202,106,0.3), transparent 60%), linear-gradient(135deg, #00240e 0%, #000f07 100%)",
+            borderWidth: 1,
+            borderStyle: "solid",
           }}
         >
+          <span className="tre-glass-light" aria-hidden />
           {/* Text */}
           <div className="flex-1 min-w-0">
-            <div className="text-xs sm:text-sm" style={{ color: "#2cab6f" }}>
+            <div className="text-[13px] sm:text-base font-medium" style={{ color: "#9fe9c3", lineHeight: 1.5 }}>
               No function in the contract to sell or withdraw {`\u20B8USD`}. It only locks, buys, and burns it. Fully verifiable onchain.
             </div>
           </div>
           {/* Big zero */}
           <div className="shrink-0 text-right">
-            <div className="text-3xl sm:text-4xl font-black" style={{ color: "#43e397", lineHeight: 1 }}>
+            <div className="tre-shine text-5xl sm:text-6xl font-black" style={{ "--shine": "#43e397", "--glint": "#fff", lineHeight: 1 } as React.CSSProperties}>
               0
             </div>
-            <div className="text-[10px] sm:text-xs mt-1 whitespace-nowrap" style={{ color: "#fff", fontWeight: 800 }}>
+            <div className="tre-shine text-[11px] sm:text-sm mt-1 whitespace-nowrap" style={{ "--shine": "#fff", "--glint": "#00ca6a", fontWeight: 800 } as React.CSSProperties}>
               {`\u20B8USD sold \u00B7 ever`}
             </div>
           </div>
@@ -3439,6 +3441,20 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
           className="rounded-xl text-xs sm:text-sm"
           style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}`, overflow: "visible" }}
         >
+          {/* who is behind the moves, and how to ask */}
+          <div className="tre-ami">
+            <span className="tre-ami-eye" aria-hidden>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/ami-eye.webp" alt="" width={96} height={96} loading="lazy" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="tre-ami-t">AMI 9000</div>
+              <div className="tre-ami-m">Ask it why it made a move.</div>
+            </div>
+            <a href="https://t.me/ami9000_bot" target="_blank" rel="noreferrer" className="tc-btn tc-btn--primary tc-btn--sm shrink-0">
+              Talk to AMI
+            </a>
+          </div>
           {/* Table */}
           <div className="overflow-x-auto">
             <table className="table table-xs sm:table-sm ops-table" style={{ color: "#e8e8e8" }}>
@@ -3747,7 +3763,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
       {/* Treasury Composition Chart — stacked area by asset category */}
       <div className="tre-sec">
         <SectionTitle eyebrow="Its history" end="over time">Treasury composition</SectionTitle>
-        <div className="rounded-xl p-6" style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}` }}>
+        <div className="rounded-xl p-4 sm:p-6" style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}` }}>
           {/* Top controls: view toggle left, time range right */}
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             {/* View toggle */}
@@ -3853,7 +3869,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
 
           {filteredChartData.length > 0 ? (
             <ResponsiveContainer width="100%" height={280}>
-              <AreaChart data={filteredChartData}>
+              <AreaChart data={filteredChartData} margin={{ top: 5, right: 14, bottom: 0, left: 0 }}>
                 <defs>
                   {chartLegendItems.map(({ key, color }) => (
                     <linearGradient key={key} id={`g_${key}`} x1="0" y1="0" x2="0" y2="1">
@@ -3874,10 +3890,10 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                   }}
                 />
                 <YAxis
-                  tickFormatter={(v: number) => fmtUsd(v)}
+                  tickFormatter={(v: number) => (v >= 1000 ? `$${+(v / 1000).toFixed(1)}K` : `$${Math.round(v)}`)}
                   tick={{ fontSize: 11, fill: "#a6a6a6" }}
                   stroke="#333"
-                  width={80}
+                  width={42}
                 />
                 <Tooltip
                   content={({ active, payload }) => {
