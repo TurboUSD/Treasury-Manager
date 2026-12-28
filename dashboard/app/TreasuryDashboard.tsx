@@ -2861,7 +2861,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
       <div className="tre-top">
         <div
           className="tc-panel--neon rounded-2xl px-5 py-5 sm:py-6 w-full text-center"
-          style={{ background: CARD_BG, borderWidth: 1, borderStyle: "solid" }}
+          style={{ background: `radial-gradient(75% 170% at 100% 0%, rgba(0,202,106,0.34), rgba(0,202,106,0.1) 45%, transparent 75%), ${CARD_BG}`, borderWidth: 1, borderStyle: "solid" }}
         >
           <p className="tre-total tre-total--label text-[13px] sm:text-sm font-bold uppercase tracking-widest !mb-1 !mt-0">
             Managed Funds
@@ -3234,7 +3234,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                   </p>
                   {totalPriceImpact > 0 && (
                     <p className="text-base font-semibold" style={{ color: GOLD, lineHeight: 1.3 }}>
-                      +{Math.round(totalPriceImpact)}% on price
+                      +{Math.round(totalPriceImpact).toLocaleString("en-US")}% on price
                     </p>
                   )}
                 </div>
@@ -3297,7 +3297,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                     </p>
                     {totalPriceImpact > 0 && (
                       <p className="text-sm font-semibold whitespace-nowrap" style={{ color: GOLD, margin: 0, padding: 0 }}>
-                        +{Math.round(totalPriceImpact)}% on price
+                        +{Math.round(totalPriceImpact).toLocaleString("en-US")}% on price
                       </p>
                     )}
                   </div>
@@ -3371,14 +3371,14 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                   {/* Row 2: tusd → price impact */}
                   <div className="flex items-center justify-end mt-2">
                     <span className="text-[10px] sm:text-xs" style={{ color: TEXT_MUTED }}>
-                      {fmtBigRound(row.tusdQuoted)} ₸USD{row.priceImpactPct > 0 ? ` → +${Math.round(row.priceImpactPct)}%` : ""}
+                      {fmtBigRound(row.tusdQuoted)} ₸USD{row.priceImpactPct > 0 ? ` → +${Math.round(row.priceImpactPct).toLocaleString("en-US")}%` : ""}
                       <InfoTip align={i % 2 === 0 ? "left" : "right"}>
                         <span style={{ color: "#fff", fontWeight: 600 }}>{fmtBigRound(row.tusdQuoted)} ₸USD</span> is the amount of
                         ₸USD AMI will buy back if {row.ticker} reaches a $100M market cap.
                         {row.priceImpactPct > 0 && (
                           <>
                             {" "}
-                            <span style={{ color: "#fff", fontWeight: 600 }}>+{Math.round(row.priceImpactPct)}%</span> is the estimated
+                            <span style={{ color: "#fff", fontWeight: 600 }}>+{Math.round(row.priceImpactPct).toLocaleString("en-US")}%</span> is the estimated
                             ₸USD price increase that buyback would cause at current liquidity.
                           </>
                         )}

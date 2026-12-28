@@ -14,6 +14,7 @@
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
     --font-weight-extrabold: 800;
+    --tracking-normal: 0em;
     --leading-tight: 1.25;
     --leading-relaxed: 1.625;
     --radius-sm: 0.25rem;
@@ -448,6 +449,9 @@
 .tc-chrome .h-\[19px\] {
     height: 19px;
   }
+.tc-chrome .h-\[22px\] {
+    height: 22px;
+  }
 .tc-chrome .h-\[23px\] {
     height: 23px;
   }
@@ -517,6 +521,9 @@
 .tc-chrome .w-\[7px\] {
     width: 7px;
   }
+.tc-chrome .w-\[13rem\] {
+    width: 13rem;
+  }
 .tc-chrome .w-\[15rem\] {
     width: 15rem;
   }
@@ -534,6 +541,9 @@
   }
 .tc-chrome .w-\[19px\] {
     width: 19px;
+  }
+.tc-chrome .w-\[22px\] {
+    width: 22px;
   }
 .tc-chrome .w-\[23px\] {
     width: 23px;
@@ -793,6 +803,9 @@
 .tc-chrome .rounded-2xl {
     border-radius: var(--radius-2xl);
   }
+.tc-chrome .rounded-\[6px\] {
+    border-radius: 6px;
+  }
 .tc-chrome .rounded-full {
     border-radius: calc(infinity * 1px);
   }
@@ -867,6 +880,9 @@
   }
 .tc-chrome .border-turbo\/40 {
     border-color: color-mix(in oklab, #00ca6a 40%, transparent);
+  }
+.tc-chrome .border-turbo\/50 {
+    border-color: color-mix(in oklab, #00ca6a 50%, transparent);
   }
 .tc-chrome .border-turbo\/60 {
     border-color: color-mix(in oklab, #00ca6a 60%, transparent);
@@ -1054,6 +1070,9 @@
 .tc-chrome .py-\[3px\] {
     padding-block: 3px;
   }
+.tc-chrome .py-px {
+    padding-block: 1px;
+  }
 .tc-chrome .pe-6 {
     padding-inline-end: calc(var(--spacing) * 6);
   }
@@ -1125,6 +1144,12 @@
   }
 .tc-chrome .font-\[family-name\:var\(--font-label\)\] {
     font-family: var(--font-label);
+  }
+.tc-chrome .font-\[family-name\:var\(--font-sans\)\] {
+    font-family: var(--font-sans);
+  }
+.tc-chrome .font-\[inherit\] {
+    font-family: inherit;
   }
 .tc-chrome .font-sans {
     font-family: "Tenge", var(--font-poppins);
@@ -1242,6 +1267,10 @@
 .tc-chrome .tracking-\[0\.16em\] {
     --tw-tracking: 0.16em;
     letter-spacing: 0.16em;
+  }
+.tc-chrome .tracking-normal {
+    --tw-tracking: var(--tracking-normal);
+    letter-spacing: var(--tracking-normal);
   }
 .tc-chrome .whitespace-nowrap {
     white-space: nowrap;
@@ -1599,6 +1628,9 @@
     .tc-chrome .max-sm\:w-auto {
       width: auto;
     }
+    .tc-chrome .max-sm\:w-full {
+      width: 100%;
+    }
     .tc-chrome .max-sm\:shrink-0 {
       flex-shrink: 0;
     }
@@ -1607,6 +1639,9 @@
     }
     .tc-chrome .max-sm\:flex-col {
       flex-direction: column;
+    }
+    .tc-chrome .max-sm\:items-start {
+      align-items: flex-start;
     }
     .tc-chrome .max-sm\:justify-between {
       justify-content: space-between;
@@ -2328,6 +2363,47 @@ html[dir="rtl"] .tc-chrome :is(.data, .mono) :lang(ar) {
 }
 html[data-t="1"]:not([data-pill]) .tc-chrome main ~ * {
   display: none !important;
+}
+.tc-chrome .pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.4rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  font-family: var(--font-label), var(--font-sans), sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  text-wrap: balance;
+  color: #fff;
+  text-shadow: 1px 0 0 #000, -1px 0 0 #000, 0 1px 0 #000, 0 -1px 0 #000, 0.8px 0.8px 0 #000, -0.8px 0.8px 0 #000, 0.8px -0.8px 0 #000, -0.8px -0.8px 0 #000;
+  background: var(--pill-img) center / 100% 100% no-repeat;
+  transform: rotate(-2deg);
+  transition: transform 0.18s ease, filter 0.18s ease;
+  cursor: pointer;
+}
+.tc-chrome .pill:hover {
+  transform: rotate(-2deg) translateY(-2px) scale(1.02);
+  filter: brightness(1.1);
+}
+.tc-chrome .pill:last-child {
+  transform: rotate(2deg);
+}
+.tc-chrome .pill:last-child:hover {
+  transform: rotate(2deg) translateY(-2px) scale(1.02);
+}
+@media (max-width: 639px) {
+  .tc-chrome .pill {
+    min-height: 3.6rem;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.03em;
+  }
 }
 html[data-pill] .tc-chrome {
   padding-bottom: calc(2.75rem + env(safe-area-inset-bottom));
