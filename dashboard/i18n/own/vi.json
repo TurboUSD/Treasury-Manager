@@ -9,11 +9,6 @@
  "Str. Token Buys": "Mua token CL",
  "In Contracts": "Trong hợp đồng",
  "₸USD In Contracts": "₸USD trong hợp đồng",
- "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys, and burns it. Fully verifiable onchain.": [
-  "Hợp đồng không có hàm nào để bán hay rút",
-  "₸USD",
-  ". Nó chỉ khóa, mua và đốt. Kiểm chứng được toàn bộ onchain."
- ],
  "₸USD sold · ever": "₸USD đã bán · mọi lúc",
  "The reserves": "Dự trữ",
  "Treasury‖balances": [
@@ -132,5 +127,12 @@
  "Burned": "Đã đốt",
  "Buybacks": "Mua lại",
  "Ask it why it made a move.": "Hỏi lý do một giao dịch.",
- "Talk to AMI": "Trò chuyện với AMI"
+ "Talk to AMI": "Trò chuyện với AMI",
+ "Amount": "Số lượng",
+ "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys and burns. Verifiable onchain.": [
+  "Hợp đồng không thể bán hay rút",
+  "₸USD",
+  ". Chỉ khóa, mua và đốt. Xác minh được onchain."
+ ],
+ "Last": "Gần nhất"
 }

@@ -811,10 +811,10 @@ function StatCard({ title, value, subtitle, emoji, tooltip }: { title: React.Rea
       onMouseLeave={() => { if (tooltip && !isTouch.current) setTipOpen(false); isTouch.current = false; }}
     >
       <h3
-        className="fit-line text-[10px] sm:text-xs font-medium uppercase tracking-wider" data-fit-min="7.5"
+        className="tre-stat-t fit-line font-medium uppercase" data-fit-min="7"
         style={{ color: TEXT_MUTED, fontWeight: 600 }}
       >
-        {emoji && <span className="mr-1 select-none text-[11px] sm:mr-1.5 sm:text-[15px]" aria-hidden>{emoji}</span>}
+        {emoji && <span className="tre-stat-e select-none" aria-hidden>{emoji}</span>}
         <span>{title}</span>
       </h3>
       <p className="text-base sm:text-xl font-bold mt-1 text-white">{value}</p>
@@ -920,24 +920,39 @@ function InfoTip({ children, align = "right" }: { children: React.ReactNode; ali
 }
 
 /** A section's heading, as on turbousd.com: a small green line, then the title in white with its end in green. */
-function SectionTitle({ children, eyebrow, end }: { children: React.ReactNode; eyebrow?: string; end?: string }) {
+/** `side` stands on the title's own line, centred on it, and adds nothing to its height. */
+function SectionTitle({ children, eyebrow, end, side }: { children: React.ReactNode; eyebrow?: string; end?: string; side?: React.ReactNode }) {
   return (
     <div className="mb-5 sm:mb-6">
       {eyebrow ? <p className="tc-eyebrow tc-eyebrow--turbo tre-eyebrow !mb-2 !mt-0">{eyebrow}</p> : null}
-      <h2 className="tc-display text-[1.32rem] sm:text-[2rem] text-white" style={{ lineHeight: 1.1 }}>
-        {children}
-        {end ? <> <span className="tc-turbo-text">{end}</span></> : null}
-      </h2>
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="tc-display !m-0 text-[1.32rem] sm:text-[2rem] text-white" style={{ lineHeight: 1.1 }}>
+          {children}
+          {end ? <> <span className="tc-turbo-text">{end}</span></> : null}
+        </h2>
+        {side ? <div className="-my-2 flex shrink-0 flex-wrap items-center justify-end gap-2">{side}</div> : null}
+      </div>
     </div>
+  );
+}
+
+/** A move's date and, at its end, the way to its transaction. */
+function TxDate({ hash, children }: { hash?: string | null; children: React.ReactNode }) {
+  if (!hash) return <>{children}</>;
+  return (
+    <a href={`https://basescan.org/tx/${hash}`} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center whitespace-nowrap">
+      {children}
+      <span className="tre-go"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M2 8l6-6M3.4 2H8v4.6" /></svg></span>
+    </a>
   );
 }
 
 /** Which way a column is sorted: both arrows dim while it is not, the one in use in green. */
 function SortMark({ dir }: { dir: "asc" | "desc" | null }) {
   return (
-    <svg width="9" height="13" viewBox="0 0 9 13" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="mx-1 inline-block align-[-2px]" aria-hidden>
-      <path d="M1.2 4.8 4.5 1.5l3.3 3.3" stroke={dir === "asc" ? GOLD : dir ? "#5c5c5c" : "#c5c5c5"} />
-      <path d="M1.2 8.2 4.5 11.5l3.3-3.3" stroke={dir === "desc" ? GOLD : dir ? "#5c5c5c" : "#c5c5c5"} />
+    <svg width="7" height="12" viewBox="0 0 9 15" fill="none" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className="mx-1 inline-block align-[-2px]" aria-hidden>
+      <path d="M1.6 4.6 4.5 1.7l2.9 2.9" stroke={dir === "asc" ? GOLD : dir ? "#4c4c4c" : "#858585"} />
+      <path d="M1.6 10.4l2.9 2.9 2.9-2.9" stroke={dir === "desc" ? GOLD : dir ? "#4c4c4c" : "#858585"} />
     </svg>
   );
 }
@@ -946,11 +961,11 @@ function SortMark({ dir }: { dir: "asc" | "desc" | null }) {
 function FilterMark({ on }: { on: boolean }) {
   return (
     <span
-      className="inline-flex h-[18px] w-[18px] items-center justify-center rounded-[5px] border transition-colors hover:border-[#43e397]"
-      style={{ borderColor: on ? GOLD : "rgba(255,255,255,0.3)", background: on ? "rgba(67,227,151,0.16)" : "rgba(255,255,255,0.05)", color: on ? GOLD : "#e8e8e8" }}
+      className="inline-flex h-[17px] w-[17px] items-center justify-center rounded-[5px] border transition-colors hover:border-[#43e397]"
+      style={{ borderColor: on ? GOLD : "rgba(255,255,255,0.2)", background: on ? "rgba(67,227,151,0.14)" : "transparent", color: on ? GOLD : "#9a9a9a" }}
     >
-      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-        <path d="M1 2.2h8M2.6 5h4.8M4.1 7.8h1.8" />
+      <svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="0.95" strokeLinecap="round" aria-hidden>
+        <path d="M1.4 2h7.2M3 5h4M4.3 8h1.4" />
       </svg>
     </span>
   );
@@ -2243,6 +2258,12 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
   const engineBurned = apiData?.engineBurned ?? 0;
   const engineCycles = apiData?.engineCycles ?? 0;
   const engineLastCycle = apiData?.engineLastCycleTs ? new Date(apiData.engineLastCycleTs * 1000) : null;
+  // the log's own row of that cycle: same contract, same minute
+  const engineLastTx: string | null = engineLastCycle
+    ? (((apiData as any).operations ?? []) as any[]).find(
+        op => op.op_type === "BurnEngine" && op.tx_hash && Math.abs(Date.parse(op.date_utc) - engineLastCycle.getTime()) < 60_000,
+      )?.tx_hash ?? null
+    : null;
   const ownerAddr = apiData?.ownerAddr ?? null;
   const operatorAddr = apiData?.operatorAddr ?? null;
 
@@ -2475,8 +2496,8 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
   const deflAssets = useMemo(() => [
     { key: "usd", label: "US Dollar (M2)", color: "#888888", category: "inflationary" as const },
     { key: "gold", label: "Gold", color: "#ffd700", category: "inflationary" as const },
-    { key: "btc", label: "Bitcoin", color: "#f7931a", category: "fixed" as const },
-    { key: "tusd", label: "TurboUSD", color: GOLD, category: "deflationary" as const },
+    { key: "btc", label: "BTC", color: "#f7931a", category: "fixed" as const },
+    { key: "tusd", label: "₸USD", color: GOLD, category: "deflationary" as const },
   ], []);
 
   const deflData = useMemo(() => {
@@ -2826,7 +2847,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
       {/* the main site's grid, behind the whole page: the panels stand out on it */}
       <div className="tre-grid" aria-hidden />
       {/* Page title, on every screen: the shared header no longer names the site */}
-      <div className="text-center px-4 mb-5 sm:mb-7 pt-6 sm:pt-12">
+      <div className="w-full min-w-0 max-w-full text-center px-4 mb-5 sm:mb-7 pt-6 sm:pt-12">
         <h1 className="tc-display text-[2rem] sm:text-5xl mb-3">
           <span className="tc-turbo-text">₸USD Treasury</span>
         </h1>
@@ -2847,7 +2868,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
           <p className="text-xs uppercase tracking-widest !mb-1 !mt-0" style={{ color: GOLD }}>
             Managed Funds
           </p>
-          <p className="text-[2.6rem] sm:text-5xl font-bold leading-tight text-white tabular-nums !my-0">{fmtUsd(totalManagedUsd + (engineBurned + treasuryBurnedTotal) * tusdPriceUsd)}</p>
+          <p className="tre-total text-[2.6rem] sm:text-5xl font-bold leading-tight tabular-nums !my-0">{fmtUsd(totalManagedUsd + (engineBurned + treasuryBurnedTotal) * tusdPriceUsd)}</p>
           <p className="text-xs !mb-0 !mt-1" style={{ color: TEXT_MUTED }}>
             {fmtUsdShort(totalManagedUsd)} excluding burns
           </p>
@@ -2915,7 +2936,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
       {/* Zero ₸USD Sold Banner */}
       <div className="tre-top">
         <div
-          className="tc-panel--neon tre-glass tre-glass--late rounded-2xl px-5 py-5 sm:px-7 sm:py-6 flex items-center gap-4 sm:gap-10 w-full"
+          className="tc-panel--neon tre-glass tre-glass--late rounded-2xl tre-zero-card px-4 py-5 sm:px-7 sm:py-6 w-full"
           style={{
             background: "radial-gradient(120% 160% at 100% 0%, rgba(0,202,106,0.3), transparent 60%), linear-gradient(135deg, #00240e 0%, #000f07 100%)",
             borderWidth: 1,
@@ -2923,20 +2944,13 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
           }}
         >
           <span className="tre-glass-light" aria-hidden />
-          {/* Text */}
-          <div className="flex-1 min-w-0">
-            <div className="text-[13px] sm:text-base font-medium" style={{ color: "#9fe9c3", lineHeight: 1.5 }}>
-              No function in the contract to sell or withdraw {`\u20B8USD`}. It only locks, buys, and burns it. Fully verifiable onchain.
-            </div>
-          </div>
-          {/* Big zero */}
-          <div className="shrink-0 text-right">
-            <div className="tre-shine text-5xl sm:text-6xl font-black" style={{ "--shine": "#43e397", "--glint": "#fff", lineHeight: 1 } as React.CSSProperties}>
-              0
-            </div>
-            <div className="tre-shine text-[11px] sm:text-sm mt-1 whitespace-nowrap" style={{ "--shine": "#fff", "--glint": "#00ca6a", fontWeight: 800 } as React.CSSProperties}>
-              {`\u20B8USD sold \u00B7 ever`}
-            </div>
+          {/* three lines, and beside them the 0 over its own line, which stands level with the third */}
+          <p className="tre-zero-text">
+            No function in the contract to sell or withdraw {`\u20B8USD`}. It only locks, buys and burns. Verifiable onchain.
+          </p>
+          <div className="tre-zero">
+            <div className="tre-shine tre-zero-n" style={{ "--shine": "#43e397", "--glint": "#fff" } as React.CSSProperties}>0</div>
+            <div className="tre-shine tre-zero-l" style={{ "--shine": "#fff", "--glint": "#00ca6a" } as React.CSSProperties}>{`\u20B8USD sold \u00B7 ever`}</div>
           </div>
         </div>
       </div>
@@ -3022,12 +3036,6 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                       ROI
                       <SortMark dir={stratSortIcon("roi")} />
                     </th>
-                    <th
-                      className="text-[10px] sm:text-xs uppercase tracking-wider"
-                      style={{ color: TEXT_MUTED, background: "transparent" }}
-                    >
-                      Tx
-                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -3064,6 +3072,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                           {buyPriceFmt}
                         </td>
                         <td style={{ color: TEXT_DIM }}>
+                          <span className="inline-flex items-center whitespace-nowrap">
                           {/* Desktop: show date */}
                           <span className="hidden sm:inline">{row.lastOpDate || "—"}</span>
                           {/* Mobile: tap to toggle ALL rows buy price */}
@@ -3077,26 +3086,26 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                               row.lastOpDate || "—"
                             )}
                           </span>
-                        </td>
-                        <td>
-                          <span style={{ color: roiColor, fontWeight: 600 }}>{roiLabel}</span>
-                        </td>
-                        <td>
+                          {/* its moves, in the onchain log below */}
                           <button
-                            className="hover:underline"
-                            style={{ color: GOLD, background: "none", border: "none", cursor: "pointer", padding: 0 }}
+                            type="button"
+                            aria-label={`${row.preset.ticker}: onchain activity`}
+                            className="tre-go"
                             onClick={() => {
-                              const ticker = row.preset.ticker;
                               setOpsTypeFilter(new Set());
-                              setOpsTokenFilter(new Set([ticker]));
+                              setOpsTokenFilter(new Set([row.preset.ticker]));
                               setOpsPage(1);
                               setTimeout(() => {
                                 opsSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
                               }, 100);
                             }}
                           >
-                            View
+                            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 1.5v7M2.2 5.8 5 8.5l2.8-2.7" /></svg>
                           </button>
+                          </span>
+                        </td>
+                        <td>
+                          <span style={{ color: roiColor, fontWeight: 600 }}>{roiLabel}</span>
                         </td>
                       </tr>
                     );
@@ -3387,9 +3396,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
 
       {/* Operations Table */}
       <div id="activity" ref={opsSectionRef} className="tre-sec">
-        <div className="flex items-end justify-between gap-3">
-          <SectionTitle eyebrow="Every move" end="activity">Onchain</SectionTitle>
-          <div className="mb-5 sm:mb-6 flex shrink-0 flex-wrap items-center justify-end gap-2">
+        <SectionTitle eyebrow="Every move" end="activity" side={<>
             <div className="flex rounded-md overflow-hidden" style={{ border: "1px solid #333" }}>
               {(["all", "treasury"] as const).map(a => (
                 <button
@@ -3435,8 +3442,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                 </button>
               </div>
             )}
-          </div>
-        </div>
+        </>}>Onchain</SectionTitle>
         <div
           className="rounded-xl text-xs sm:text-sm"
           style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}`, overflow: "visible" }}
@@ -3465,12 +3471,14 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                     style={{ color: TEXT_MUTED, background: "transparent" }}
                   >
                     <div ref={opsFilterRef} className="inline-flex items-center gap-1">
-                      Type
                       <button
+                        type="button"
                         onClick={() => setOpsFilterOpen(prev => !prev)}
-                        className="inline-flex items-center justify-center"
-                        style={{ color: (opsTypeFilter.size > 0 || opsTokenFilter.size > 0) ? GOLD : TEXT_MUTED }}
+                        aria-expanded={opsFilterOpen}
+                        className="-m-2 inline-flex cursor-pointer items-center gap-1.5 p-2 uppercase tracking-wider"
+                        style={{ color: (opsTypeFilter.size > 0 || opsTokenFilter.size > 0) ? GOLD : TEXT_MUTED, font: "inherit" }}
                       >
+                        <span>Type</span>
                         <FilterMark on={opsTypeFilter.size > 0 || opsTokenFilter.size > 0} />
                       </button>
                       {opsFilterOpen && (() => {
@@ -3606,18 +3614,12 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                     Date
                       <SortMark dir={sortIcon("date")} />
                   </th>
-                  <th
-                    className="text-[10px] sm:text-xs uppercase tracking-wider"
-                    style={{ color: TEXT_MUTED, background: "transparent" }}
-                  >
-                    Tx
-                  </th>
                 </tr>
               </thead>
               <tbody>
                 {filteredOps.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="text-center py-8" style={{ color: TEXT_DIM }}>
+                    <td colSpan={4} className="text-center py-8" style={{ color: TEXT_DIM }}>
                       No operations found
                     </td>
                   </tr>
@@ -3674,21 +3676,8 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
                       <td className="hidden sm:table-cell" style={{ color: TEXT_MUTED, fontWeight: 600 }}>
                         {op.usdValue}
                       </td>
-                      <td style={{ color: TEXT_DIM }}>{op.date}</td>
-                      <td>
-                        {op.txHash ? (
-                          <a
-                            href={`https://basescan.org/tx/${op.txHash}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="hover:underline"
-                            style={{ color: GOLD }}
-                          >
-                            View ↗
-                          </a>
-                        ) : (
-                          <span style={{ color: TEXT_DIM }}>{"\u2014"}</span>
-                        )}
+                      <td style={{ color: TEXT_DIM }}>
+                        <TxDate hash={op.txHash}>{op.date}</TxDate>
                       </td>
                     </tr>
                   ))
@@ -4155,13 +4144,13 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
           </ResponsiveContainer>
 
           {/* Annual rate badges */}
-          <div className="flex flex-wrap justify-center gap-3 mt-3">
+          <div className="mx-auto mt-3 grid max-w-[330px] grid-cols-2 gap-2 sm:max-w-none sm:grid-cols-4 sm:gap-3">
             {deflAssets.filter(a => !deflHidden.has(a.key)).map(({ key, label, color }) => {
               const rate = key === "usd" ? 4.5 : key === "gold" ? 1.0 : key === "btc" ? 0.83 : -1.28;
               return (
-                <div key={key} className="flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full" style={{ border: `1px solid ${color}30`, background: `${color}10` }}>
-                  <span className="w-2 h-2 rounded-full" style={{ background: color }} />
-                  <span style={{ color: TEXT_MUTED }}>{key === "usd" ? "US Dollar" : key === "gold" ? "Gold" : key === "btc" ? "Bitcoin" : "TurboUSD"}</span>
+                <div key={key} className="flex min-w-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] sm:px-3 sm:text-xs" style={{ border: `1px solid ${color}30`, background: `${color}10` }}>
+                  <span className="w-2 h-2 shrink-0 rounded-full" style={{ background: color }} />
+                  <span className="min-w-0 flex-1 truncate" style={{ color: TEXT_MUTED }}>{key === "usd" ? "USD" : key === "gold" ? "Gold" : key === "btc" ? "BTC" : "\u20B8USD"}</span>
                   <span className="font-semibold" style={{ color }}>
                     {rate >= 0 ? "+" : ""}{rate}%/yr
                   </span>
@@ -4206,7 +4195,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
           <StatCard
             title="Cycles"
             value={`${engineCycles} execution${engineCycles !== 1 ? "s" : ""}`}
-            subtitle={engineLastCycle ? `Last: ${engineLastCycle.toISOString().slice(0, 10)}` : "No cycles yet"}
+            subtitle={engineLastCycle ? <>Last<br /><TxDate hash={engineLastTx}>{engineLastCycle.toISOString().slice(0, 10)}</TxDate></> : "No cycles yet"}
           />
         </div>
       </div>

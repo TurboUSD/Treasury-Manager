@@ -9,11 +9,6 @@
  "Str. Token Buys": "Strat. aankopen",
  "In Contracts": "In contracten",
  "₸USD In Contracts": "₸USD in contracten",
- "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys, and burns it. Fully verifiable onchain.": [
-  "Het contract heeft geen functie om te verkopen of op te nemen:",
-  "₸USD",
-  ". Het vergrendelt, koopt en verbrandt alleen. Alles onchain te controleren."
- ],
  "₸USD sold · ever": "₸USD verkocht · ooit",
  "The reserves": "De reserves",
  "Treasury‖balances": [
@@ -132,5 +127,12 @@
  "Burned": "Verbrand",
  "Buybacks": "Teruggekocht",
  "Ask it why it made a move.": "Vraag waarom het iets deed.",
- "Talk to AMI": "Praat met AMI"
+ "Talk to AMI": "Praat met AMI",
+ "Amount": "Aantal",
+ "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys and burns. Verifiable onchain.": [
+  "Het contract kan geen",
+  "₸USD",
+  "verkopen of opnemen. Alleen kopen en verbranden."
+ ],
+ "Last": "Laatste"
 }

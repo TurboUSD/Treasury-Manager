@@ -9,11 +9,6 @@
  "Str. Token Buys": "戦略トークン購入",
  "In Contracts": "コントラクト内",
  "₸USD In Contracts": "コントラクト内 ₸USD",
- "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys, and burns it. Fully verifiable onchain.": [
-  "コントラクトに売却や引き出しの機能はありません。",
-  "₸USD",
-  " はロック、購入、バーンされるだけ。すべてオンチェーンで検証できます。"
- ],
  "₸USD sold · ever": "₸USD 累計売却",
  "The reserves": "準備資産",
  "Treasury‖balances": [
@@ -132,5 +127,12 @@
  "Burned": "バーン済み",
  "Buybacks": "買い戻し",
  "Ask it why it made a move.": "取引の理由を聞いてみましょう。",
- "Talk to AMI": "AMI と話す"
+ "Talk to AMI": "AMI と話す",
+ "Amount": "数量",
+ "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys and burns. Verifiable onchain.": [
+  "契約に",
+  "₸USD",
+  "を売却・引き出す機能はありません。できるのはロック、購入、バーンだけ。オンチェーンで検証できます。"
+ ],
+ "Last": "前回"
 }

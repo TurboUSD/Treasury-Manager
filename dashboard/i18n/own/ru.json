@@ -9,11 +9,6 @@
  "Str. Token Buys": "Страт. покупки",
  "In Contracts": "В контрактах",
  "₸USD In Contracts": "₸USD в контрактах",
- "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys, and burns it. Fully verifiable onchain.": [
-  "В контракте нет функции продажи или вывода",
-  "₸USD",
-  ". Он только блокирует, покупает и сжигает. Всё проверяется ончейн."
- ],
  "₸USD sold · ever": "₸USD продано · всего",
  "The reserves": "Резервы",
  "Treasury‖balances": [
@@ -132,5 +127,12 @@
  "Burned": "Сожжено",
  "Buybacks": "Выкуплено",
  "Ask it why it made a move.": "Спросите, почему она совершила операцию.",
- "Talk to AMI": "Поговорить с AMI"
+ "Talk to AMI": "Поговорить с AMI",
+ "Amount": "Сумма",
+ "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys and burns. Verifiable onchain.": [
+  "Контракт не может продать или вывести",
+  "₸USD",
+  ". Только блокирует, покупает и сжигает."
+ ],
+ "Last": "Последний"
 }

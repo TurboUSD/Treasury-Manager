@@ -9,11 +9,6 @@
  "Str. Token Buys": "전략 토큰 매수",
  "In Contracts": "컨트랙트 내",
  "₸USD In Contracts": "컨트랙트 내 ₸USD",
- "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys, and burns it. Fully verifiable onchain.": [
-  "컨트랙트에는 매도나 출금 기능이 없습니다.",
-  "₸USD",
-  "는 잠그고, 사고, 소각할 뿐입니다. 모두 온체인에서 검증 가능합니다."
- ],
  "₸USD sold · ever": "₸USD 누적 매도",
  "The reserves": "준비금",
  "Treasury‖balances": [
@@ -132,5 +127,12 @@
  "Burned": "소각됨",
  "Buybacks": "바이백",
  "Ask it why it made a move.": "어떤 거래를 왜 했는지 물어보세요.",
- "Talk to AMI": "AMI와 대화하기"
+ "Talk to AMI": "AMI와 대화하기",
+ "Amount": "수량",
+ "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys and burns. Verifiable onchain.": [
+  "계약에는",
+  "₸USD",
+  "를 매도하거나 출금하는 기능이 없습니다. 잠그고, 사고, 소각할 뿐입니다. 온체인에서 검증 가능."
+ ],
+ "Last": "최근"
 }

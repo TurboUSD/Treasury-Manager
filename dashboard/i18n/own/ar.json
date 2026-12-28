@@ -9,11 +9,6 @@
  "Str. Token Buys": "شراء استراتيجي",
  "In Contracts": "في العقود",
  "₸USD In Contracts": "₸USD في العقود",
- "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys, and burns it. Fully verifiable onchain.": [
-  "لا توجد في العقد دالة لبيع أو سحب",
-  "₸USD",
-  ". إنه يقفلها ويشتريها ويحرقها فقط. كل شيء قابل للتحقق على السلسلة."
- ],
  "₸USD sold · ever": "₸USD مُباعة · إطلاقًا",
  "The reserves": "الاحتياطيات",
  "Treasury‖balances": [
@@ -132,5 +127,12 @@
  "Burned": "محروقة",
  "Buybacks": "إعادة شراء",
  "Ask it why it made a move.": "اسألها لماذا نفّذت عملية ما.",
- "Talk to AMI": "تحدّث إلى AMI"
+ "Talk to AMI": "تحدّث إلى AMI",
+ "Amount": "الكمية",
+ "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys and burns. Verifiable onchain.": [
+  "لا يملك العقد أي وظيفة لبيع",
+  "₸USD",
+  "أو سحبه. إنه يقفل ويشتري ويحرق فقط. يمكن التحقق على السلسلة."
+ ],
+ "Last": "الأخير"
 }

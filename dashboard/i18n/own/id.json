@@ -9,11 +9,6 @@
  "Str. Token Buys": "Beli token str.",
  "In Contracts": "Dalam kontrak",
  "₸USD In Contracts": "₸USD dalam kontrak",
- "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys, and burns it. Fully verifiable onchain.": [
-  "Kontrak tidak punya fungsi untuk menjual atau menarik",
-  "₸USD",
-  ". Hanya mengunci, membeli, dan membakar. Semua bisa diverifikasi onchain."
- ],
  "₸USD sold · ever": "₸USD terjual · selamanya",
  "The reserves": "Cadangan",
  "Treasury‖balances": [
@@ -132,5 +127,12 @@
  "Burned": "Dibakar",
  "Buybacks": "Buyback",
  "Ask it why it made a move.": "Tanyakan alasan di balik langkahnya.",
- "Talk to AMI": "Bicara dengan AMI"
+ "Talk to AMI": "Bicara dengan AMI",
+ "Amount": "Jumlah",
+ "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys and burns. Verifiable onchain.": [
+  "Kontrak tidak bisa menjual atau menarik",
+  "₸USD",
+  ". Hanya kunci, beli, dan bakar."
+ ],
+ "Last": "Terakhir"
 }

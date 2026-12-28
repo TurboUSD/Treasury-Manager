@@ -9,11 +9,6 @@
  "Str. Token Buys": "戰略代幣買入",
  "In Contracts": "合約中",
  "₸USD In Contracts": "合約中的 ₸USD",
- "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys, and burns it. Fully verifiable onchain.": [
-  "合約中沒有賣出或提取的函式：",
-  "₸USD",
-  " 只會被鎖定、買入和銷毀。全部可在鏈上驗證。"
- ],
  "₸USD sold · ever": "累計賣出 ₸USD",
  "The reserves": "儲備",
  "Treasury‖balances": [
@@ -132,5 +127,12 @@
  "Burned": "已銷毀",
  "Buybacks": "回購",
  "Ask it why it made a move.": "問問它為何執行某筆操作。",
- "Talk to AMI": "與 AMI 對話"
+ "Talk to AMI": "與 AMI 對話",
+ "Amount": "數量",
+ "No function in the contract to sell or withdraw‖₸USD‖. It only locks, buys and burns. Verifiable onchain.": [
+  "合約沒有出售或提取",
+  "₸USD",
+  "的功能，只會鎖定、買入和銷毀。一切均可在鏈上驗證，任何人都能隨時查看。"
+ ],
+ "Last": "上次"
 }
