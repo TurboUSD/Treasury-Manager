@@ -247,18 +247,6 @@ body {
   .tre-eyebrow { font-size: 0.8rem !important; }
 }
 
-/* Managed Funds is glass: every few seconds a band of light crosses it and goes out in the far corner */
-.tre-glass { position: relative; }
-.tre-glass-light { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
-.tre-glass-light::before {
-  content: ""; position: absolute; top: -60%; bottom: -60%; left: 0; width: 34%; opacity: 0; transform: translateX(-140%) rotate(18deg);
-  background: linear-gradient(90deg, transparent, rgba(184, 251, 210, 0.05) 25%, rgba(255, 255, 255, 0.2) 48%, rgba(255, 255, 255, 0.07) 56%, rgba(67, 227, 151, 0.14) 70%, transparent);
-}
-.tre-glass-light::after {
-  content: ""; position: absolute; right: -120px; top: -120px; width: 240px; height: 240px; border-radius: 50%; opacity: 0;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.85), rgba(120, 255, 190, 0.4) 26%, transparent 68%);
-}
-.tre-glass--late .tre-glass-light::before, .tre-glass--late .tre-glass-light::after { animation-delay: 3.2s; }
 /* a line of text the light passes over: --shine is its colour, --glint the light's */
 .tre-shine {
   color: transparent; -webkit-background-clip: text; background-clip: text;
@@ -266,12 +254,8 @@ body {
   background-size: 300% 100%, 100% 100%; background-position: 130% 0, 0 0; background-repeat: no-repeat;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .tre-glass-light::before { animation: treGlass 7s ease-in-out infinite; }
-  .tre-glass-light::after { animation: treCorner 7s ease-out infinite; }
   .tre-shine { animation: treShine 5s ease-in-out infinite; }
 }
-@keyframes treGlass { 0%, 22% { transform: translateX(-140%) rotate(18deg); opacity: 0; } 26% { opacity: 1; } 46% { opacity: 1; } 52%, 100% { transform: translateX(330%) rotate(18deg); opacity: 0; } }
-@keyframes treCorner { 0%, 42% { opacity: 0; transform: scale(0.6); } 50% { opacity: 1; transform: scale(1); } 66%, 100% { opacity: 0; transform: scale(1.12); } }
 @keyframes treShine { 0%, 12% { background-position: 130% 0, 0 0; } 55%, 100% { background-position: -40% 0, 0 0; } }
 
 /* AMI at the head of the onchain log: its eye, breathing, and a way to write to it */

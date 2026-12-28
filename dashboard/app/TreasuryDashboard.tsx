@@ -2934,14 +2934,13 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
       {/* Zero ₸USD Sold Banner */}
       <div className="tre-top">
         <div
-          className="tc-panel--neon tre-glass tre-glass--late rounded-2xl tre-zero-card px-4 py-5 sm:px-7 sm:py-6 w-full"
+          className="tc-panel--neon rounded-2xl tre-zero-card px-4 py-5 sm:px-7 sm:py-6 w-full"
           style={{
             background: "radial-gradient(120% 160% at 100% 0%, rgba(0,202,106,0.3), transparent 60%), linear-gradient(135deg, #00240e 0%, #000f07 100%)",
             borderWidth: 1,
             borderStyle: "solid",
           }}
         >
-          <span className="tre-glass-light" aria-hidden />
           {/* three lines, and beside them the 0 over its own line, which stands level with the third */}
           <p className="tre-zero-text">
             No function in the contract to sell or withdraw {`\u20B8USD`}. It only locks, buys and burns. Verifiable onchain.
