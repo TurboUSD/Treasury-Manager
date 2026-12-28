@@ -2606,8 +2606,12 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
     if (days.length < 2) return { ticks: undefined, months: false };
     const span = (Date.parse(days[days.length - 1]) - Date.parse(days[0])) / 86_400_000;
     if (span < 75) {
+      // whole days between one and the next, always the same number: rounding each on its own put two of them together
       const n = Math.min(4, days.length);
-      return { ticks: Array.from({ length: n }, (_, i) => days[Math.round(((i + 0.5) * (days.length - 1)) / n)]), months: false };
+      const places = filteredChartData.length; // the days and, after them, "Today"
+      const step = Math.max(1, Math.floor(places / n));
+      const first = Math.max(0, Math.floor((places - 1 - step * (n - 1)) / 2));
+      return { ticks: Array.from({ length: n }, (_, i) => days[first + i * step]).filter(Boolean), months: false };
     }
     const step = span < 150 ? 1 : span < 400 ? 2 : span < 800 ? 4 : 6;
     const seen = new Set<string>();
