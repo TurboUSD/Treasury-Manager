@@ -16,7 +16,6 @@
  ],
  "₸USD Balance": "Số dư ₸USD",
  "Strategic Portfolio": "Danh mục chiến lược",
- "Combined value": "Tổng giá trị",
  "USDC Balance": "Số dư USDC",
  "WETH Balance": "Số dư WETH",
  "Token by token": "Từng token",
@@ -139,5 +138,7 @@
  "+${#}K Str. tokens": "+${#}K Token CL",
  "+${#} Str. tokens": "+${#} Token CL",
  "Gone for good": "Mất vĩnh viễn",
- "Out of circulation": "Ngoài lưu thông"
+ "Out of circulation": "Ngoài lưu thông",
+ "{#} tokens": "{#} token",
+ "{#} token": "{#} token"
 }

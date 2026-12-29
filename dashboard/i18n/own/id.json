@@ -16,7 +16,6 @@
  ],
  "₸USD Balance": "Saldo ₸USD",
  "Strategic Portfolio": "Portofolio strategis",
- "Combined value": "Nilai gabungan",
  "USDC Balance": "Saldo USDC",
  "WETH Balance": "Saldo WETH",
  "Token by token": "Token demi token",
@@ -139,5 +138,7 @@
  "+${#}K Str. tokens": "+${#}K Token strat.",
  "+${#} Str. tokens": "+${#} Token strat.",
  "Gone for good": "Hilang abadi",
- "Out of circulation": "Di luar pasar"
+ "Out of circulation": "Di luar pasar",
+ "{#} tokens": "{#} token",
+ "{#} token": "{#} token"
 }

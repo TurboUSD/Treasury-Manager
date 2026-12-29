@@ -832,7 +832,10 @@ function StatCard({ title, value, subtitle, note, emoji, tooltip, tip }: { title
         {emoji && <span className="tre-stat-e select-none" aria-hidden>{emoji}</span>}
         <span>{title}</span>
       </h3>
-      <p className="text-base sm:text-xl font-bold mt-1 text-white">{value}</p>
+      <p className="text-base sm:text-xl font-bold mt-1 text-white">
+        {/* the sign a hair apart from its figure, as in the ticker: glued to a 1 it was hard to read */}
+        {value.startsWith("\u20B8") ? <><span className="tre-sign">{"\u20B8"}</span>{value.slice(1)}</> : value}
+      </p>
       {subtitle && (
         <div className="text-base sm:text-xl font-semibold mt-2 leading-snug tabular-nums" style={{ color: "#d4d8d6" }}>
           {subtitle}
@@ -2972,22 +2975,26 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
       {/* Treasury Balances */}
       <div id="balances" className="tre-sec">
         <SectionTitle eyebrow="The reserves" end="balances">Treasury</SectionTitle>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="tre-bal grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <StatCard
             title={`\u20B8USD Balance`}
             value={`₸${tusdBalNum > 0 ? fmtBig(tusdBalNum) : "0"}`}
-            subtitle={tusdBalUsd > 0 ? fmtUsd(tusdBalUsd) : "\u2014"}
+            subtitle={tusdBalUsd > 0 ? fmtUsdShort(tusdBalUsd) : "\u2014"}
           />
-          <StatCard title="Strategic Portfolio" value={fmtUsd(strategicTotalUsd)} subtitle="Combined value" />
+          <StatCard
+            title="Strategic Portfolio"
+            value={(n => (n === 1 ? "1 token" : `${n} tokens`))(strategicRows.filter(row => row.balance > 0).length)}
+            subtitle={fmtUsdShort(strategicTotalUsd)}
+          />
           <StatCard
             title="USDC Balance"
             value={usdcBalNum > 0 ? `${usdcBalNum < 1000 ? usdcBalNum.toFixed(2) : fmtBig(usdcBalNum)} USDC` : "0 USDC"}
-            subtitle={usdcBalUsd > 0 ? fmtUsd(usdcBalUsd) : "\u2014"}
+            subtitle={usdcBalUsd > 0 ? fmtUsdShort(usdcBalUsd) : "\u2014"}
           />
           <StatCard
             title="WETH Balance"
             value={wethBalNum > 0 ? `${wethBalNum.toFixed(2)} WETH` : "0 WETH"}
-            subtitle={wethBalUsd > 0 ? fmtUsd(wethBalUsd) : "\u2014"}
+            subtitle={wethBalUsd > 0 ? fmtUsdShort(wethBalUsd) : "\u2014"}
           />
         </div>
       </div>

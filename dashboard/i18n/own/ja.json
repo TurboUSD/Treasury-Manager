@@ -16,7 +16,6 @@
  ],
  "₸USD Balance": "₸USD残高",
  "Strategic Portfolio": "戦略ポートフォリオ",
- "Combined value": "合計額",
  "USDC Balance": "USDC残高",
  "WETH Balance": "WETH残高",
  "Token by token": "トークンごと",
@@ -139,5 +138,7 @@
  "+${#}K Str. tokens": "+${#}K 戦略トークン",
  "+${#} Str. tokens": "+${#} 戦略トークン",
  "Gone for good": "永久に消滅",
- "Out of circulation": "流通外"
+ "Out of circulation": "流通外",
+ "{#} tokens": "{#}トークン",
+ "{#} token": "{#}トークン"
 }

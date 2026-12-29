@@ -1948,6 +1948,13 @@
       flex: 1;
     }
   }
+@supports (-webkit-touch-callout:none) {
+    @media (display-mode:standalone) {
+      .tc-chrome .supports-\[-webkit-touch-callout\:none\]\:\[\@media\(display-mode\:standalone\)\]\:pb-\[28px\] {
+        padding-bottom: 28px;
+      }
+    }
+  }
 @media (hover:hover) and (pointer:fine) {
     .tc-chrome .\[\@media\(hover\:hover\)_and_\(pointer\:fine\)\]\:inline-flex {
       display: inline-flex;

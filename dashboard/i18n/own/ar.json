@@ -16,7 +16,6 @@
  ],
  "₸USD Balance": "رصيد ⁦₸USD⁩",
  "Strategic Portfolio": "المحفظة الاستراتيجية",
- "Combined value": "القيمة الإجمالية",
  "USDC Balance": "رصيد USDC",
  "WETH Balance": "رصيد WETH",
  "Token by token": "رمزًا برمز",
@@ -139,5 +138,7 @@
  "+${#}K Str. tokens": "+${#}K استراتيجية",
  "+${#} Str. tokens": "+${#} استراتيجية",
  "Gone for good": "إلى الأبد",
- "Out of circulation": "خارج التداول"
+ "Out of circulation": "خارج التداول",
+ "{#} tokens": "{#} رموز",
+ "{#} token": "رمز {#}"
 }

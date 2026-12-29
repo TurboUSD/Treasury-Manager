@@ -331,12 +331,13 @@ body {
 .tre-tip-rows > :nth-child(even) { text-align: start; direction: ltr; font-variant-numeric: tabular-nums; }
 /* the three cards under the total: the figure, its dollars, and under a faint line what became of it */
 .tre-card--note > p { font-size: clamp(1rem, 4.6vw, 1.15rem); line-height: 1.3; }
-.tre-card--note > p + div { margin-top: 1px; font-size: 0.875rem; font-weight: 500; line-height: 1.4; color: #a9b0ad !important; }
+.tre-card--note > p + div, .tre-bal > .tre-card > p + div { margin-top: 1px; font-size: 0.875rem; font-weight: 500; line-height: 1.4; color: #a9b0ad !important; }
+.tre-sign { margin-right: 0.1em; }
 .tre-stat-foot { margin-top: 8px; padding-top: 7px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: clamp(8.6px, 2.52vw, 11px); line-height: 1.5; color: #8a8a8a; white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (max-width: 639.98px) { .tre-card--note { padding: 11px 10px 9px !important; } }
 @media (min-width: 640px) {
   .tre-card--note > p { font-size: 1.45rem; }
-  .tre-card--note > p + div { font-size: 1rem; }
+  .tre-card--note > p + div, .tre-bal > .tre-card > p + div { font-size: 1rem; }
   .tre-stat-foot { margin-top: 11px; padding-top: 10px; font-size: 13px; }
 }
 @media (max-width: 639px) {

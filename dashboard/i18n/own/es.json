@@ -16,7 +16,6 @@
  ],
  "₸USD Balance": "Saldo ₸USD",
  "Strategic Portfolio": "Cartera estratégica",
- "Combined value": "Valor conjunto",
  "USDC Balance": "Saldo USDC",
  "WETH Balance": "Saldo WETH",
  "Token by token": "Token a token",
@@ -139,5 +138,7 @@
  "+${#}K Str. tokens": "+${#}K en tokens",
  "+${#} Str. tokens": "+${#} Tokens estrat.",
  "Gone for good": "Para siempre",
- "Out of circulation": "Sin circular"
+ "Out of circulation": "Sin circular",
+ "{#} tokens": "{#} tokens",
+ "{#} token": "{#} token"
 }
