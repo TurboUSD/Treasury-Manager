@@ -138,6 +138,5 @@
  "Core": "핵심",
  "Str. tokens": "전략 토큰",
  "Total": "합계",
- "Incl. ${#}K tokens": "토큰 ${#}K 포함",
- "Incl. ${#} tokens": "토큰 ${#} 포함"
+ "Incl. Str. Tokens": "전략 토큰 포함"
 }

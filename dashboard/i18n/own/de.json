@@ -138,6 +138,5 @@
  "Core": "Kern",
  "Str. tokens": "Strat. Token",
  "Total": "Gesamt",
- "Incl. ${#}K tokens": "Inkl. ${#}K Token",
- "Incl. ${#} tokens": "Inkl. ${#} Token"
+ "Incl. Str. Tokens": "Inkl. strat. Token"
 }

@@ -138,6 +138,5 @@
  "Core": "コア",
  "Str. tokens": "戦略トークン",
  "Total": "合計",
- "Incl. ${#}K tokens": "うち${#}Kトークン",
- "Incl. ${#} tokens": "うち${#}トークン"
+ "Incl. Str. Tokens": "戦略トークン込み"
 }

@@ -2980,12 +2980,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
             title="Buys"
             value={fmtUsdShort(buybackPaidUsd + strategicInvestedUsd)}
             subtitle={<Tusd n={fmtBig(totalBuybackTusd)} />}
-            note={
-              <>
-                <span className="sm:hidden">{`Incl. ${strategicInvestedUsd < 1000 ? fmtUsdShort(strategicInvestedUsd) : `$${Math.round(strategicInvestedUsd / 1000)}K`} tokens`}</span>
-                <span className="hidden sm:inline">{`Incl. ${fmtUsdShort(strategicInvestedUsd)} tokens`}</span>
-              </>
-            }
+            note="Incl. Str. Tokens"
             emoji="💸"
             tooltip={
               <TipRows rows={[

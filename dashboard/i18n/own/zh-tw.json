@@ -138,6 +138,5 @@
  "Core": "核心",
  "Str. tokens": "戰略代幣",
  "Total": "合計",
- "Incl. ${#}K tokens": "含 ${#}K 代幣",
- "Incl. ${#} tokens": "含 ${#} 代幣"
+ "Incl. Str. Tokens": "含戰略代幣"
 }

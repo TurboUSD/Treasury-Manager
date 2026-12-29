@@ -138,6 +138,5 @@
  "Core": "Principal",
  "Str. tokens": "Tokens estrat.",
  "Total": "Total",
- "Incl. ${#}K tokens": "Incl. ${#}K tokens",
- "Incl. ${#} tokens": "Incl. ${#} tokens"
+ "Incl. Str. Tokens": "Incl. tokens estr."
 }

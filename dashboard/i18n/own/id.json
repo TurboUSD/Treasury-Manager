@@ -138,6 +138,5 @@
  "Core": "Inti",
  "Str. tokens": "Token strat.",
  "Total": "Total",
- "Incl. ${#}K tokens": "Incl. ${#}K token",
- "Incl. ${#} tokens": "Incl. ${#} token"
+ "Incl. Str. Tokens": "Incl. token strat."
 }

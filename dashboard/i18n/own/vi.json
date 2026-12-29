@@ -138,6 +138,5 @@
  "Core": "Chính",
  "Str. tokens": "Token CL",
  "Total": "Tổng",
- "Incl. ${#}K tokens": "Gồm ${#}K token",
- "Incl. ${#} tokens": "Gồm ${#} token"
+ "Incl. Str. Tokens": "Gồm token CL"
 }
