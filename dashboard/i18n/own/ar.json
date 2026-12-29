@@ -132,12 +132,12 @@
  "Liquid Staking:": "تخزين سائل:",
  "Connect Wallet": "اربط المحفظة",
  "Buys": "المشتريات",
- "+${#}K Str. tokens": "+${#}K استراتيجية",
- "+${#} Str. tokens": "+${#} استراتيجية",
  "Gone for good": "إلى الأبد",
  "Out of circulation": "خارج التداول",
  "Held": "محتفظ به",
  "Core": "الأساسية",
  "Str. tokens": "رموز استراتيجية",
- "Total": "المجموع"
+ "Total": "المجموع",
+ "Incl. ${#}K tokens": "منها ${#}K رموز",
+ "Incl. ${#} tokens": "منها ${#} رموز"
 }

@@ -132,12 +132,12 @@
  "Liquid Staking:": "Staking thanh khoản:",
  "Connect Wallet": "Kết nối ví",
  "Buys": "Mua",
- "+${#}K Str. tokens": "+${#}K Token CL",
- "+${#} Str. tokens": "+${#} Token CL",
  "Gone for good": "Mất vĩnh viễn",
  "Out of circulation": "Ngoài lưu thông",
  "Held": "Nắm giữ",
  "Core": "Chính",
  "Str. tokens": "Token CL",
- "Total": "Tổng"
+ "Total": "Tổng",
+ "Incl. ${#}K tokens": "Gồm ${#}K token",
+ "Incl. ${#} tokens": "Gồm ${#} token"
 }

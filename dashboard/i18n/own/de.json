@@ -132,12 +132,12 @@
  "Liquid Staking:": "Liquid Staking:",
  "Connect Wallet": "Wallet verbinden",
  "Buys": "Käufe",
- "+${#}K Str. tokens": "+${#}K Strat. Token",
- "+${#} Str. tokens": "+${#} Strat. Token",
  "Gone for good": "Für immer weg",
  "Out of circulation": "Außer Umlauf",
  "Held": "Gehalten",
  "Core": "Kern",
  "Str. tokens": "Strat. Token",
- "Total": "Gesamt"
+ "Total": "Gesamt",
+ "Incl. ${#}K tokens": "Inkl. ${#}K Token",
+ "Incl. ${#} tokens": "Inkl. ${#} Token"
 }

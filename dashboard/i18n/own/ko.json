@@ -132,12 +132,12 @@
  "Liquid Staking:": "리퀴드 스테이킹:",
  "Connect Wallet": "지갑 연결",
  "Buys": "매수",
- "+${#}K Str. tokens": "+${#}K 전략 토큰",
- "+${#} Str. tokens": "+${#} 전략 토큰",
  "Gone for good": "영원히 소각",
  "Out of circulation": "유통 밖",
  "Held": "보유",
  "Core": "핵심",
  "Str. tokens": "전략 토큰",
- "Total": "합계"
+ "Total": "합계",
+ "Incl. ${#}K tokens": "토큰 ${#}K 포함",
+ "Incl. ${#} tokens": "토큰 ${#} 포함"
 }

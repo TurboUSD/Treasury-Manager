@@ -132,12 +132,12 @@
  "Liquid Staking:": "リキッドステーキング：",
  "Connect Wallet": "ウォレットを接続",
  "Buys": "購入",
- "+${#}K Str. tokens": "+${#}K 戦略トークン",
- "+${#} Str. tokens": "+${#} 戦略トークン",
  "Gone for good": "永久に消滅",
  "Out of circulation": "流通外",
  "Held": "保有",
  "Core": "コア",
  "Str. tokens": "戦略トークン",
- "Total": "合計"
+ "Total": "合計",
+ "Incl. ${#}K tokens": "うち${#}Kトークン",
+ "Incl. ${#} tokens": "うち${#}トークン"
 }

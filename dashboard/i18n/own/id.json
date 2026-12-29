@@ -132,12 +132,12 @@
  "Liquid Staking:": "Liquid staking:",
  "Connect Wallet": "Hubungkan wallet",
  "Buys": "Pembelian",
- "+${#}K Str. tokens": "+${#}K Token strat.",
- "+${#} Str. tokens": "+${#} Token strat.",
  "Gone for good": "Hilang abadi",
  "Out of circulation": "Di luar pasar",
  "Held": "Disimpan",
  "Core": "Inti",
  "Str. tokens": "Token strat.",
- "Total": "Total"
+ "Total": "Total",
+ "Incl. ${#}K tokens": "Incl. ${#}K token",
+ "Incl. ${#} tokens": "Incl. ${#} token"
 }

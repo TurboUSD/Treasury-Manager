@@ -812,8 +812,13 @@ function fmtCoins(n: number): string {
   return v.toLocaleString("en-US", { maximumFractionDigits: v >= 100 ? 0 : v >= 10 ? 1 : 2 }) + unit;
 }
 
-/** A column of balances: each one's dollars and, in brackets, its coins. The sum closes it, level with its neighbour's. */
+/** A line of a breakdown: dollars and, in brackets, the ₸ they stand for. */
+const inTusd = (usd: number, tusd: number) => `${usd > 0 ? fmtUsdShort(usd) : "$0"} (₸${fmtCoins(tusd)})`;
+
+/** A column of balances in dollars; a tap on any amount shows them all in coins, and another brings the dollars back.
+ *  The sum closes it, level with its neighbour's. */
 function BalanceCard({ title, rows }: { title: string; rows: { name: string; usd: number; coins: React.ReactNode }[] }) {
+  const [coins, setCoins] = useState(false);
   const usd = (n: number) => (n > 0 ? fmtUsdShort(n) : "$0");
   return (
     <div className="tre-card tre-bal rounded-xl" style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}` }}>
@@ -822,7 +827,9 @@ function BalanceCard({ title, rows }: { title: string; rows: { name: string; usd
         {rows.map(row => (
           <div key={row.name}>
             <dt translate="no" dir="ltr">{row.name}</dt>
-            <dd translate="no"><b>{usd(row.usd)}</b> ({row.coins})</dd>
+            <dd translate="no">
+              <button type="button" onClick={() => setCoins(v => !v)} aria-pressed={coins}>{coins ? row.coins : usd(row.usd)}</button>
+            </dd>
           </div>
         ))}
         <div className="tre-bal-sum">
@@ -2217,6 +2224,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
     buybackWethTusd: number;
     buybackUsdcTusd: number;
     buybackPaidUsd?: number;
+    buybackWethPaidUsd?: number;
     strategicPaidUsd?: number;
     totalBuybackTusd: number;
     flywheelData: {
@@ -2356,17 +2364,17 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
   const totalBuybackTusd = buybackWethTusd + buybackUsdcTusd;
   // Dollars paid, at the price of each purchase. The API adds them up over every operation; the last 200, which are
   // what the page has, only stand in for an answer cached before it did.
-  const [buybackPaidUsd, strategicInvestedUsd] = useMemo(() => {
-    const paid = (kind: string) =>
+  const [buybackPaidUsd, buybackWethPaidUsd, strategicInvestedUsd] = useMemo(() => {
+    const paid = (kind: string, only?: string) =>
       (apiData?.operations ?? []).reduce(
         (sum, op) =>
-          op.op_type === kind && op.type === "Trade"
+          op.op_type === kind && op.type === "Trade" && (!only || (op.sell_currency || "").toUpperCase() === only)
             ? sum + (op.sell_amount || 0) * ((op.sell_currency || "").toUpperCase() === "USDC" ? 1 : op.weth_price_usd || 0)
             : sum,
         0,
       );
-    return [apiData?.buybackPaidUsd ?? paid("Buyback"), apiData?.strategicPaidUsd ?? paid("StrategicBuy")];
-  }, [apiData?.operations, apiData?.buybackPaidUsd, apiData?.strategicPaidUsd]);
+    return [apiData?.buybackPaidUsd ?? paid("Buyback"), apiData?.buybackWethPaidUsd ?? paid("Buyback", "WETH"), apiData?.strategicPaidUsd ?? paid("StrategicBuy")];
+  }, [apiData?.operations, apiData?.buybackPaidUsd, apiData?.buybackWethPaidUsd, apiData?.strategicPaidUsd]);
   const buybackPct = tusdSupplyNum > 0 ? (totalBuybackTusd / tusdSupplyNum) * 100 : 0;
   const buybackUsd = totalBuybackTusd * tusdPriceUsd;
 
@@ -2962,9 +2970,9 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
             tip="start"
             tooltip={
               <TipRows rows={[
-                ["BurnEngine:", `₸${fmtBigRound(engineBurned)}`],
-                ["Treasury:", `₸${fmtBigRound(treasuryBurnedTotal)}`],
-                ["External:", `₸${fmtBigRound(externalBurned)}`],
+                ["BurnEngine:", inTusd(engineBurned * tusdPriceUsd, engineBurned)],
+                ["Treasury:", inTusd(treasuryBurnedTotal * tusdPriceUsd, treasuryBurnedTotal)],
+                ["External:", inTusd(externalBurned * tusdPriceUsd, externalBurned)],
               ]} />
             }
           />
@@ -2974,15 +2982,15 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
             subtitle={<Tusd n={fmtBig(totalBuybackTusd)} />}
             note={
               <>
-                <span className="sm:hidden">{`+${strategicInvestedUsd < 1000 ? fmtUsdShort(strategicInvestedUsd) : `$${Math.round(strategicInvestedUsd / 1000)}K`} Str. tokens`}</span>
-                <span className="hidden sm:inline">{`+${fmtUsdShort(strategicInvestedUsd)} Str. tokens`}</span>
+                <span className="sm:hidden">{`Incl. ${strategicInvestedUsd < 1000 ? fmtUsdShort(strategicInvestedUsd) : `$${Math.round(strategicInvestedUsd / 1000)}K`} tokens`}</span>
+                <span className="hidden sm:inline">{`Incl. ${fmtUsdShort(strategicInvestedUsd)} tokens`}</span>
               </>
             }
             emoji="💸"
             tooltip={
               <TipRows rows={[
-                ["WETH Buyback:", `₸${fmtBigRound(buybackWethTusd)}`],
-                ["USDC Buyback:", `₸${fmtBigRound(buybackUsdcTusd)}`],
+                ["WETH Buyback:", inTusd(buybackWethPaidUsd, buybackWethTusd)],
+                ["USDC Buyback:", inTusd(buybackPaidUsd - buybackWethPaidUsd, buybackUsdcTusd)],
                 ["Str. Token Buys:", fmtUsdShort(strategicInvestedUsd)],
               ]} />
             }
@@ -2996,9 +3004,9 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
             tip="end"
             tooltip={
               <TipRows rows={[
-                ["Staking:", `₸${fmtBigRound(tusdStakedNum)}`],
-                ["Liquid Staking:", `₸${fmtBigRound(tusdLiquidStakedNum)}`],
-                ["Treasury:", `₸${fmtBigRound(tusdBalNum)}`],
+                ["Staking:", inTusd(tusdStakedNum * tusdPriceUsd, tusdStakedNum)],
+                ["Liquid Staking:", inTusd(tusdLiquidStakedNum * tusdPriceUsd, tusdLiquidStakedNum)],
+                ["Treasury:", inTusd(tusdBalNum * tusdPriceUsd, tusdBalNum)],
               ]} />
             }
           />

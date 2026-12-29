@@ -239,6 +239,8 @@ type OperationTotals = {
   buybackUsdcTusd: number;
   /** what was paid, at the price of each purchase */
   buybackPaidUsd: number;
+  /** the part of it paid in WETH; the rest was USDC */
+  buybackWethPaidUsd: number;
   strategicPaidUsd: number;
 };
 
@@ -247,6 +249,7 @@ const TOTAL_KEYS: (keyof OperationTotals)[] = [
   "buybackWethTusd",
   "buybackUsdcTusd",
   "buybackPaidUsd",
+  "buybackWethPaidUsd",
   "strategicPaidUsd",
 ];
 
@@ -274,6 +277,7 @@ async function readOperationTotals(sb: any): Promise<OperationTotals> {
   let buybackWethTusd = 0;
   let buybackUsdcTusd = 0;
   let buybackPaidUsd = 0;
+  let buybackWethPaidUsd = 0;
   let strategicPaidUsd = 0;
   for (const op of buyOps || []) {
     if (op.op_type === "StrategicBuy") {
@@ -281,11 +285,12 @@ async function readOperationTotals(sb: any): Promise<OperationTotals> {
       continue;
     }
     buybackPaidUsd += paidUsd(op);
+    if ((op.sell_currency || "").toUpperCase() !== "USDC") buybackWethPaidUsd += paidUsd(op);
     const amt = op.buy_amount || 0;
     if ((op.sell_currency || "").toUpperCase() === "USDC") buybackUsdcTusd += amt;
     else buybackWethTusd += amt;
   }
-  return { treasuryBurnedTotal, buybackWethTusd, buybackUsdcTusd, buybackPaidUsd, strategicPaidUsd };
+  return { treasuryBurnedTotal, buybackWethTusd, buybackUsdcTusd, buybackPaidUsd, buybackWethPaidUsd, strategicPaidUsd };
 }
 
 
@@ -317,7 +322,7 @@ export async function GET() {
         sb.from("operations").select("*").order("date_utc", { ascending: false }).limit(200),
         stored ? Promise.resolve(null) : readOperationTotals(sb),
       ]);
-      const { treasuryBurnedTotal, buybackWethTusd, buybackUsdcTusd, buybackPaidUsd, strategicPaidUsd } =
+      const { treasuryBurnedTotal, buybackWethTusd, buybackUsdcTusd, buybackPaidUsd, buybackWethPaidUsd, strategicPaidUsd } =
         stored ?? fallback!;
 
       return NextResponse.json({
@@ -327,6 +332,7 @@ export async function GET() {
         buybackWethTusd,
         buybackUsdcTusd,
         buybackPaidUsd,
+        buybackWethPaidUsd,
         strategicPaidUsd,
         totalBuybackTusd: buybackWethTusd + buybackUsdcTusd,
         cached: true,
@@ -1110,7 +1116,7 @@ export async function GET() {
       .order("date_utc", { ascending: false })
       .limit(200);
 
-    const { treasuryBurnedTotal, buybackWethTusd, buybackUsdcTusd, buybackPaidUsd, strategicPaidUsd } = totals;
+    const { treasuryBurnedTotal, buybackWethTusd, buybackUsdcTusd, buybackPaidUsd, buybackWethPaidUsd, strategicPaidUsd } = totals;
     const totalBuybackTusd = buybackWethTusd + buybackUsdcTusd;
 
     return NextResponse.json({
@@ -1120,6 +1126,7 @@ export async function GET() {
       buybackWethTusd,
       buybackUsdcTusd,
       buybackPaidUsd,
+      buybackWethPaidUsd,
       strategicPaidUsd,
       totalBuybackTusd,
       cached: false,

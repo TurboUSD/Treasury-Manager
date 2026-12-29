@@ -132,12 +132,12 @@
  "Liquid Staking:": "Ликвидный стейкинг:",
  "Connect Wallet": "Подключить кошелёк",
  "Buys": "Покупки",
- "+${#}K Str. tokens": "+${#}K Страт. ток.",
- "+${#} Str. tokens": "+${#} Страт. ток.",
  "Gone for good": "Навсегда",
  "Out of circulation": "Вне обращения",
  "Held": "Хранится",
  "Core": "Основные",
  "Str. tokens": "Страт. токены",
- "Total": "Всего"
+ "Total": "Всего",
+ "Incl. ${#}K tokens": "Вкл. ${#}K ток.",
+ "Incl. ${#} tokens": "Вкл. ${#} ток."
 }

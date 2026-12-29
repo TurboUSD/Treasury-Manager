@@ -132,12 +132,12 @@
  "Liquid Staking:": "流动性质押：",
  "Connect Wallet": "连接钱包",
  "Buys": "买入",
- "+${#}K Str. tokens": "+${#}K 战略代币",
- "+${#} Str. tokens": "+${#} 战略代币",
  "Gone for good": "永久消失",
  "Out of circulation": "退出流通",
  "Held": "持有",
  "Core": "核心",
  "Str. tokens": "战略代币",
- "Total": "合计"
+ "Total": "合计",
+ "Incl. ${#}K tokens": "含 ${#}K 代币",
+ "Incl. ${#} tokens": "含 ${#} 代币"
 }
