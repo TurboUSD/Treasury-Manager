@@ -4,10 +4,7 @@
  "Operated by AMI {#} · Artificial Monetary Intelligence": "تديرها AMI {#} · الذكاء النقدي الاصطناعي",
  "Managed Funds": "الأموال المُدارة",
  "excluding burns": "باستثناء الحرق",
- "₸USD Burned": "⁦₸USD⁩ محروقة",
  "USD Buybacks": "USD مُعاد شراؤها",
- "In Contracts": "في العقود",
- "₸USD In Contracts": "⁦₸USD⁩ في العقود",
  "₸USD sold · ever": "⁦₸USD⁩ مُباعة · إطلاقًا",
  "The reserves": "الاحتياطيات",
  "Treasury‖balances": [
@@ -139,6 +136,8 @@
  "+${#} Str. tokens": "+${#} استراتيجية",
  "Gone for good": "إلى الأبد",
  "Out of circulation": "خارج التداول",
- "{#} tokens": "{#} رموز",
- "{#} token": "رمز {#}"
+ "Held": "محتفظ به",
+ "Core": "الأساسية",
+ "Str. tokens": "رموز استراتيجية",
+ "Total": "المجموع"
 }

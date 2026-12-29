@@ -4,10 +4,7 @@
  "Operated by AMI {#} · Artificial Monetary Intelligence": "Vận hành bởi AMI {#} · Trí tuệ tiền tệ nhân tạo",
  "Managed Funds": "Quỹ quản lý",
  "excluding burns": "không tính phần đốt",
- "₸USD Burned": "₸USD đã đốt",
  "USD Buybacks": "USD mua lại",
- "In Contracts": "Trong hợp đồng",
- "₸USD In Contracts": "₸USD trong hợp đồng",
  "₸USD sold · ever": "₸USD đã bán · mọi lúc",
  "The reserves": "Dự trữ",
  "Treasury‖balances": [
@@ -139,6 +136,8 @@
  "+${#} Str. tokens": "+${#} Token CL",
  "Gone for good": "Mất vĩnh viễn",
  "Out of circulation": "Ngoài lưu thông",
- "{#} tokens": "{#} token",
- "{#} token": "{#} token"
+ "Held": "Nắm giữ",
+ "Core": "Chính",
+ "Str. tokens": "Token CL",
+ "Total": "Tổng"
 }

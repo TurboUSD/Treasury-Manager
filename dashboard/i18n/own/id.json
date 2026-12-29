@@ -4,10 +4,7 @@
  "Operated by AMI {#} · Artificial Monetary Intelligence": "Dioperasikan AMI {#} · Kecerdasan Moneter Buatan",
  "Managed Funds": "Dana kelolaan",
  "excluding burns": "di luar burn",
- "₸USD Burned": "₸USD dibakar",
  "USD Buybacks": "USD buyback",
- "In Contracts": "Dalam kontrak",
- "₸USD In Contracts": "₸USD dalam kontrak",
  "₸USD sold · ever": "₸USD terjual · selamanya",
  "The reserves": "Cadangan",
  "Treasury‖balances": [
@@ -139,6 +136,8 @@
  "+${#} Str. tokens": "+${#} Token strat.",
  "Gone for good": "Hilang abadi",
  "Out of circulation": "Di luar pasar",
- "{#} tokens": "{#} token",
- "{#} token": "{#} token"
+ "Held": "Disimpan",
+ "Core": "Inti",
+ "Str. tokens": "Token strat.",
+ "Total": "Total"
 }

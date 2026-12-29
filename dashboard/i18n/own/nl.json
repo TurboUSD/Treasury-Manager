@@ -4,10 +4,7 @@
  "Operated by AMI {#} · Artificial Monetary Intelligence": "Beheerd door AMI {#} · Kunstmatige monetaire intelligentie",
  "Managed Funds": "Beheerd vermogen",
  "excluding burns": "zonder burns",
- "₸USD Burned": "₸USD verbrand",
  "USD Buybacks": "USD teruggekocht",
- "In Contracts": "In contracten",
- "₸USD In Contracts": "₸USD in contracten",
  "₸USD sold · ever": "₸USD verkocht · ooit",
  "The reserves": "De reserves",
  "Treasury‖balances": [
@@ -139,6 +136,8 @@
  "+${#} Str. tokens": "+${#} Strat. tokens",
  "Gone for good": "Voorgoed weg",
  "Out of circulation": "Uit circulatie",
- "{#} tokens": "{#} tokens",
- "{#} token": "{#} token"
+ "Held": "In bezit",
+ "Core": "Kern",
+ "Str. tokens": "Strat. tokens",
+ "Total": "Totaal"
 }

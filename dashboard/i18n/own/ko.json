@@ -4,10 +4,7 @@
  "Operated by AMI {#} · Artificial Monetary Intelligence": "AMI {#} 운영 · 인공 통화 지능",
  "Managed Funds": "운용 자금",
  "excluding burns": "소각 제외",
- "₸USD Burned": "소각된 ₸USD",
  "USD Buybacks": "USD 바이백",
- "In Contracts": "컨트랙트 내",
- "₸USD In Contracts": "컨트랙트 내 ₸USD",
  "₸USD sold · ever": "₸USD 누적 매도",
  "The reserves": "준비금",
  "Treasury‖balances": [
@@ -139,6 +136,8 @@
  "+${#} Str. tokens": "+${#} 전략 토큰",
  "Gone for good": "영원히 소각",
  "Out of circulation": "유통 밖",
- "{#} tokens": "토큰 {#}개",
- "{#} token": "토큰 {#}개"
+ "Held": "보유",
+ "Core": "핵심",
+ "Str. tokens": "전략 토큰",
+ "Total": "합계"
 }

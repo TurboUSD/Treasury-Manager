@@ -4,10 +4,7 @@
  "Operated by AMI {#} · Artificial Monetary Intelligence": "由 AMI {#} 營運 · 人工貨幣智慧",
  "Managed Funds": "管理資金",
  "excluding burns": "不含銷毀",
- "₸USD Burned": "已銷毀 ₸USD",
  "USD Buybacks": "USD 回購",
- "In Contracts": "合約中",
- "₸USD In Contracts": "合約中的 ₸USD",
  "₸USD sold · ever": "累計賣出 ₸USD",
  "The reserves": "儲備",
  "Treasury‖balances": [
@@ -139,6 +136,8 @@
  "+${#} Str. tokens": "+${#} 戰略代幣",
  "Gone for good": "永久消失",
  "Out of circulation": "退出流通",
- "{#} tokens": "{#} 種代幣",
- "{#} token": "{#} 種代幣"
+ "Held": "持有",
+ "Core": "核心",
+ "Str. tokens": "戰略代幣",
+ "Total": "合計"
 }

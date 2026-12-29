@@ -4,10 +4,7 @@
  "Operated by AMI {#} · Artificial Monetary Intelligence": "Operada pela AMI {#} · Inteligência Monetária Artificial",
  "Managed Funds": "Fundos geridos",
  "excluding burns": "sem contar as queimas",
- "₸USD Burned": "₸USD queimados",
  "USD Buybacks": "USD recomprados",
- "In Contracts": "Em contratos",
- "₸USD In Contracts": "₸USD em contratos",
  "₸USD sold · ever": "₸USD vendidos · nunca",
  "The reserves": "As reservas",
  "Treasury‖balances": [
@@ -139,6 +136,8 @@
  "+${#} Str. tokens": "+${#} Tokens estrat.",
  "Gone for good": "Para sempre",
  "Out of circulation": "Fora do mercado",
- "{#} tokens": "{#} tokens",
- "{#} token": "{#} token"
+ "Held": "Guardados",
+ "Core": "Principal",
+ "Str. tokens": "Tokens estrat.",
+ "Total": "Total"
 }

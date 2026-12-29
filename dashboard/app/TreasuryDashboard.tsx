@@ -800,6 +800,40 @@ function TipRows({ rows }: { rows: [string, string][] }) {
   );
 }
 
+/** ₸ a hair apart from its figure, as in the ticker: glued to a 1 it was hard to read. */
+function Tusd({ n }: { n: string }) {
+  return <><span className="tre-sign">{"\u20B8"}</span>{n}</>;
+}
+
+/** Coins in three figures at most: 2B, 14.4M, 115M, 147, 0.27 */
+function fmtCoins(n: number): string {
+  const [d, unit] = n >= 999.5e6 ? [1e9, "B"] : n >= 999.5e3 ? [1e6, "M"] : n >= 1e4 ? [1e3, "K"] : [1, ""] as const;
+  const v = n / d;
+  return v.toLocaleString("en-US", { maximumFractionDigits: v >= 100 ? 0 : v >= 10 ? 1 : 2 }) + unit;
+}
+
+/** A column of balances: each one's dollars and, in brackets, its coins. The sum closes it, level with its neighbour's. */
+function BalanceCard({ title, rows }: { title: string; rows: { name: string; usd: number; coins: React.ReactNode }[] }) {
+  const usd = (n: number) => (n > 0 ? fmtUsdShort(n) : "$0");
+  return (
+    <div className="tre-card tre-bal rounded-xl" style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}` }}>
+      <h3 className="tre-stat-t uppercase" style={{ color: TEXT_MUTED, fontWeight: 600 }}>{title}</h3>
+      <dl>
+        {rows.map(row => (
+          <div key={row.name}>
+            <dt translate="no" dir="ltr">{row.name}</dt>
+            <dd translate="no"><b>{usd(row.usd)}</b> ({row.coins})</dd>
+          </div>
+        ))}
+        <div className="tre-bal-sum">
+          <dt>Total</dt>
+          <dd translate="no"><b>{usd(rows.reduce((t, row) => t + row.usd, 0))}</b></dd>
+        </div>
+      </dl>
+    </div>
+  );
+}
+
 /** `tip`: on a phone the breakdown is wider than its card, so the first and last ones of a row open from their own edge */
 function StatCard({ title, value, subtitle, note, emoji, tooltip, tip }: { title: React.ReactNode; value: string; subtitle?: React.ReactNode; note?: React.ReactNode; emoji?: string; tooltip?: React.ReactNode; tip?: "start" | "end" }) {
   const [tipOpen, setTipOpen] = useState(false);
@@ -833,8 +867,7 @@ function StatCard({ title, value, subtitle, note, emoji, tooltip, tip }: { title
         <span>{title}</span>
       </h3>
       <p className="text-base sm:text-xl font-bold mt-1 text-white">
-        {/* the sign a hair apart from its figure, as in the ticker: glued to a 1 it was hard to read */}
-        {value.startsWith("\u20B8") ? <><span className="tre-sign">{"\u20B8"}</span>{value.slice(1)}</> : value}
+        {value.startsWith("\u20B8") ? <Tusd n={value.slice(1)} /> : value}
       </p>
       {subtitle && (
         <div className="text-base sm:text-xl font-semibold mt-2 leading-snug tabular-nums" style={{ color: "#d4d8d6" }}>
@@ -2921,9 +2954,9 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
       <div className="tre-top">
         <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
           <StatCard
-            title={<><span className="sm:hidden">Burned</span><span className="hidden sm:inline">₸USD Burned</span></>}
-            value={`₸${fmtBig(tusdBurnedNum)}`}
-            subtitle={fmtUsdShort(burnUsd)}
+            title="Burned"
+            value={fmtUsdShort(burnUsd)}
+            subtitle={<Tusd n={fmtBig(tusdBurnedNum)} />}
             note="Gone for good"
             emoji="🔥"
             tip="start"
@@ -2937,8 +2970,8 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
           />
           <StatCard
             title="Buys"
-            value={`₸${fmtBig(totalBuybackTusd)}`}
-            subtitle={fmtUsdShort(buybackPaidUsd)}
+            value={fmtUsdShort(buybackPaidUsd + strategicInvestedUsd)}
+            subtitle={<Tusd n={fmtBig(totalBuybackTusd)} />}
             note={
               <>
                 <span className="sm:hidden">{`+${strategicInvestedUsd < 1000 ? fmtUsdShort(strategicInvestedUsd) : `$${Math.round(strategicInvestedUsd / 1000)}K`} Str. tokens`}</span>
@@ -2955,9 +2988,9 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
             }
           />
           <StatCard
-            title={<><span className="sm:hidden">In Contracts</span><span className="hidden sm:inline">₸USD In Contracts</span></>}
-            value={totalLockedTusd > 0 ? `₸${fmtBig(totalLockedTusd)}` : "\u2014"}
-            subtitle={totalLockedTusd > 0 ? fmtUsdShort(totalLockedTusd * tusdPriceUsd) : "\u2014"}
+            title="Held"
+            value={totalLockedTusd > 0 ? fmtUsdShort(totalLockedTusd * tusdPriceUsd) : "\u2014"}
+            subtitle={totalLockedTusd > 0 ? <Tusd n={fmtBig(totalLockedTusd)} /> : "\u2014"}
             note="Out of circulation"
             emoji="🔓"
             tip="end"
@@ -2975,26 +3008,20 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
       {/* Treasury Balances */}
       <div id="balances" className="tre-sec">
         <SectionTitle eyebrow="The reserves" end="balances">Treasury</SectionTitle>
-        <div className="tre-bal grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <StatCard
-            title={`\u20B8USD Balance`}
-            value={`₸${tusdBalNum > 0 ? fmtBig(tusdBalNum) : "0"}`}
-            subtitle={tusdBalUsd > 0 ? fmtUsdShort(tusdBalUsd) : "\u2014"}
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+          <BalanceCard
+            title="Core"
+            rows={[
+              { name: "\u20B8USD", usd: tusdBalUsd, coins: <Tusd n={fmtCoins(tusdBalNum)} /> },
+              { name: "USDC", usd: usdcBalUsd, coins: fmtCoins(usdcBalNum) },
+              { name: "WETH", usd: wethBalUsd, coins: fmtCoins(wethBalNum) },
+            ]}
           />
-          <StatCard
-            title="Strategic Portfolio"
-            value={(n => (n === 1 ? "1 token" : `${n} tokens`))(strategicRows.filter(row => row.balance > 0).length)}
-            subtitle={fmtUsdShort(strategicTotalUsd)}
-          />
-          <StatCard
-            title="USDC Balance"
-            value={usdcBalNum > 0 ? `${usdcBalNum < 1000 ? usdcBalNum.toFixed(2) : fmtBig(usdcBalNum)} USDC` : "0 USDC"}
-            subtitle={usdcBalUsd > 0 ? fmtUsdShort(usdcBalUsd) : "\u2014"}
-          />
-          <StatCard
-            title="WETH Balance"
-            value={wethBalNum > 0 ? `${wethBalNum.toFixed(2)} WETH` : "0 WETH"}
-            subtitle={wethBalUsd > 0 ? fmtUsdShort(wethBalUsd) : "\u2014"}
+          <BalanceCard
+            title="Str. tokens"
+            rows={[...strategicRows]
+              .sort((a, b) => b.valueUsd - a.valueUsd)
+              .map(row => ({ name: row.preset.ticker, usd: row.valueUsd, coins: fmtCoins(row.balance) }))}
           />
         </div>
       </div>
