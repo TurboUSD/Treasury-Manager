@@ -297,6 +297,9 @@
 .tc-chrome .-mx-1 {
     margin-inline: calc(var(--spacing) * -1);
   }
+.tc-chrome .-mx-1\.5 {
+    margin-inline: calc(var(--spacing) * -1.5);
+  }
 .tc-chrome .-mx-2 {
     margin-inline: calc(var(--spacing) * -2);
   }
@@ -1565,6 +1568,9 @@
     .tc-chrome .hover\:bg-turbo\/15:hover {
       background-color: color-mix(in oklab, #00ca6a 15%, transparent);
     }
+    .tc-chrome .hover\:bg-turbo\/25:hover {
+      background-color: color-mix(in oklab, #00ca6a 25%, transparent);
+    }
     .tc-chrome .hover\:bg-turbo\/\[0\.07\]:hover {
       background-color: color-mix(in oklab, #00ca6a 7.000000000000001%, transparent);
     }
@@ -1574,14 +1580,6 @@
     @supports (color: color-mix(in lab, red, red)) {
       .tc-chrome .hover\:bg-white\/5:hover {
         background-color: color-mix(in oklab, var(--color-white) 5%, transparent);
-      }
-    }
-    .tc-chrome .hover\:bg-white\/10:hover {
-      background-color: color-mix(in srgb, #fff 10%, transparent);
-    }
-    @supports (color: color-mix(in lab, red, red)) {
-      .tc-chrome .hover\:bg-white\/10:hover {
-        background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
       }
     }
     .tc-chrome .hover\:bg-white\/\[0\.05\]:hover {
@@ -1620,10 +1618,6 @@
     }
     .tc-chrome .hover\:brightness-125:hover {
       --tw-brightness: brightness(125%);
-      filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
-    }
-    .tc-chrome .hover\:brightness-150:hover {
-      --tw-brightness: brightness(150%);
       filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
     }
     .tc-chrome .hover\:\[text-shadow\:0_0_10px_rgba\(0\,255\,135\,0\.45\)\]:hover {
