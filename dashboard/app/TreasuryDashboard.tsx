@@ -817,12 +817,15 @@ const inTusd = (usd: number, tusd: number) => `${usd > 0 ? fmtUsdShort(usd) : "$
 
 /** A column of balances in dollars; a tap on any amount shows them all in coins, and another brings the dollars back.
  *  The sum closes it, level with its neighbour's. */
-function BalanceCard({ title, rows }: { title: string; rows: { name: string; usd: number; coins: React.ReactNode }[] }) {
+function BalanceCard({ title, dot, rows }: { title: string; /** its colour, before the title */ dot: string; rows: { name: string; usd: number; coins: React.ReactNode }[] }) {
   const [coins, setCoins] = useState(false);
   const usd = (n: number) => (n > 0 ? fmtUsdShort(n) : "$0");
   return (
     <div className="tre-card tre-bal rounded-xl" style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}` }}>
-      <h3 className="tre-stat-t uppercase" style={{ color: TEXT_MUTED, fontWeight: 600 }}>{title}</h3>
+      <h3 className="tre-stat-t uppercase" style={{ color: "#fff", fontWeight: 600 }}>
+        <i style={{ background: dot }} aria-hidden />
+        <span>{title}</span>
+      </h3>
       <dl>
         {rows.map(row => (
           <div key={row.name}>
@@ -1081,7 +1084,7 @@ function ClaimBurnButton() {
       <button
         onClick={handleClaimBurn}
         disabled={cbPending || cbConfirming}
-        className="tc-btn tc-btn--primary w-full"
+        className="tc-btn tc-btn--primary mx-auto !flex w-fit"
       >
         {cbPending || cbConfirming ? "Confirming…" : "Claim & Burn"}
       </button>
@@ -1143,7 +1146,7 @@ function LegacyFeeBurnerPanel() {
           }}
         >
           <div>
-            <p className="text-xs !m-0" style={{ color: TEXT_DIM }}>
+            <p className="text-xs !m-0" style={{ color: "#b4b4b4" }}>
               Everyone can claim the fees at any moment. No owner, no admin, no pause: a permissionless hyperstructure.
             </p>
           </div>
@@ -1153,7 +1156,7 @@ function LegacyFeeBurnerPanel() {
             <button
               // the first tap connects the wallet; once it is there the same button claims
               onClick={connect}
-              className="tc-btn tc-btn--primary w-full"
+              className="tc-btn tc-btn--primary mx-auto !flex w-fit"
             >
               Claim & Burn
             </button>
@@ -2980,7 +2983,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
             title="Buys"
             value={fmtUsdShort(buybackPaidUsd + strategicInvestedUsd)}
             subtitle={<Tusd n={fmtBig(totalBuybackTusd)} />}
-            note="Incl. Str. Tokens"
+            note={<><span className="sm:hidden">Incl. Str. Tokens</span><span className="hidden sm:inline">Including Strategic Tokens</span></>}
             emoji="💸"
             tooltip={
               <TipRows rows={[
@@ -3014,6 +3017,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
         <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
           <BalanceCard
             title="Core"
+            dot="#00ca6a"
             rows={[
               { name: "\u20B8USD", usd: tusdBalUsd, coins: <Tusd n={fmtCoins(tusdBalNum)} /> },
               { name: "USDC", usd: usdcBalUsd, coins: fmtCoins(usdcBalNum) },
@@ -3022,6 +3026,7 @@ const Home = ({ initialData = null }: { initialData?: Record<string, unknown> | 
           />
           <BalanceCard
             title="Str. tokens"
+            dot="#f050a0"
             rows={[...strategicRows]
               .sort((a, b) => b.valueUsd - a.valueUsd)
               .map(row => ({ name: row.preset.ticker, usd: row.valueUsd, coins: fmtCoins(row.balance) }))}

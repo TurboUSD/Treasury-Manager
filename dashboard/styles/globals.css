@@ -339,11 +339,14 @@ body {
 /* the balances: two columns with their sums on the same line */
 .tre-bal { display: flex; flex-direction: column; padding: 12px 11px 11px; }
 .tre-bal dl { display: flex; flex: 1; flex-direction: column; margin: 9px 0 0; }
-.tre-bal h3 { margin: 0; }
+.tre-bal h3 { display: flex; align-items: center; gap: 7px; margin: 0; }
+.tre-bal h3 i { flex: none; width: 7px; height: 7px; border-radius: 50%; }
+/* the tokens hang from the title: they start under its first letter, past the dot */
+.tre-bal dl > div:not(.tre-bal-sum) { padding-inline-start: 14px; }
 .tre-bal dd button { margin: -5px -6px; padding: 5px 6px; border: 0; background: none; color: #fff; font: inherit; font-size: clamp(12px, 3.5vw, 14.5px); font-weight: 700; cursor: pointer; transition: color 0.15s; }
 .tre-bal dd button[aria-pressed="true"] { color: #a9b0ad; }
 @media (hover: hover) { .tre-bal dd button:hover { color: #43e397; } }
-.tre-bal dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding: 3.5px 0; white-space: nowrap; }
+.tre-bal dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding-block: 3.5px; white-space: nowrap; }
 .tre-bal dt { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: clamp(10px, 2.9vw, 12.5px); font-weight: 500; color: #a9b0ad; }
 .tre-bal dd { margin: 0; font-size: clamp(9.6px, 2.8vw, 12px); color: #a9b0ad; font-variant-numeric: tabular-nums; direction: ltr; }
 .tre-bal dd b { font-size: clamp(12px, 3.5vw, 14.5px); font-weight: 700; color: #fff; }
@@ -359,7 +362,7 @@ body {
   .tre-card--note > .tre-stat-t > .tre-stat-e.tre-stat-e { margin-inline-end: 8px; }
   .tre-bal { padding: 1rem 1.25rem; }
   .tre-bal dl { margin-top: 12px; }
-  .tre-bal dl > div { padding: 5px 0; }
+  .tre-bal dl > div { padding-block: 5px; }
   .tre-bal dt { font-size: 14px; } .tre-bal dd { font-size: 14px; } .tre-bal dd b, .tre-bal dd button { font-size: 17px; }
   .tre-bal dl > .tre-bal-sum { padding-top: 10px; } .tre-bal dl > div:nth-last-child(2) { padding-bottom: 11px; }
   .tre-stat-foot { margin-top: 11px; padding-top: 10px; font-size: 13px; }
