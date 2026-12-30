@@ -813,7 +813,7 @@ function fmtCoins(n: number): string {
 }
 
 /** A line of a breakdown: dollars and, in brackets, the ₸ they stand for. */
-const inTusd = (usd: number, tusd: number) => `${usd > 0 ? fmtUsdShort(usd) : "$0"} (₸${fmtCoins(tusd)})`;
+const inTusd = (usd: number, tusd: number) => `${usd > 0 ? fmtUsdShort(usd) : "$0"} (₸\u200a${fmtCoins(tusd)})`;
 
 /** A column of balances in dollars; a tap on any amount shows them all in coins, and another brings the dollars back.
  *  The sum closes it, level with its neighbour's. */

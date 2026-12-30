@@ -309,6 +309,9 @@
 .tc-chrome .ms-2 {
     margin-inline-start: calc(var(--spacing) * 2);
   }
+.tc-chrome .-mt-2 {
+    margin-top: calc(var(--spacing) * -2);
+  }
 .tc-chrome .mt-0\.5 {
     margin-top: calc(var(--spacing) * 0.5);
   }
@@ -474,8 +477,8 @@
 .tc-chrome .h-\[32px\] {
     height: 32px;
   }
-.tc-chrome .h-\[42px\] {
-    height: 42px;
+.tc-chrome .h-\[38px\] {
+    height: 38px;
   }
 .tc-chrome .h-\[46px\] {
     height: 46px;
@@ -1942,6 +1945,24 @@
   }
 .tc-chrome .\[\&\:\:-webkit-scrollbar\]\:hidden::-webkit-scrollbar {
     display: none;
+  }
+@media (width >= 64rem) {
+    @media (width < 1359px) {
+      .tc-chrome .lg\:max-\[1359px\]\:\[\&\:is\(\:lang\(ru\)\,\:lang\(es\)\,\:lang\(nl\)\,\:lang\(pt\)\,\:lang\(de\)\,\:lang\(fr\)\,\:lang\(vi\)\,\:lang\(id\)\)\]\:col-span-4:is(:lang(ru), :lang(es), :lang(nl), :lang(pt), :lang(de), :lang(fr), :lang(vi), :lang(id)) {
+        grid-column: span 4 / span 4;
+      }
+      .tc-chrome .lg\:max-\[1359px\]\:\[\&\:is\(\:lang\(ru\)\,\:lang\(es\)\,\:lang\(nl\)\,\:lang\(pt\)\,\:lang\(de\)\,\:lang\(fr\)\,\:lang\(vi\)\,\:lang\(id\)\)\]\:grid-cols-\[repeat\(4\,auto\)\]:is(:lang(ru), :lang(es), :lang(nl), :lang(pt), :lang(de), :lang(fr), :lang(vi), :lang(id)) {
+        grid-template-columns: repeat(4,auto);
+      }
+    }
+    @media (width < 1099px) {
+      .tc-chrome .lg\:max-\[1099px\]\:\[\&\:lang\(ru\)\]\:gap-x-4:lang(ru) {
+        column-gap: calc(var(--spacing) * 4);
+      }
+      .tc-chrome .lg\:max-\[1099px\]\:\[\&\:lang\(ru\)_li_a\]\:text-\[12px\]:lang(ru) li a {
+        font-size: 12px;
+      }
+    }
   }
 @media (width < 40rem) {
     .tc-chrome .max-sm\:\[\&\>\*\]\:flex-1 > * {
