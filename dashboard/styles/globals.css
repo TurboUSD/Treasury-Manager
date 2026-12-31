@@ -339,10 +339,10 @@ body {
 /* the balances: two columns with their sums on the same line */
 .tre-bal { display: flex; flex-direction: column; padding: 12px 11px 11px; }
 .tre-bal dl { display: flex; flex: 1; flex-direction: column; margin: 9px 0 0; }
-.tre-bal h3 { display: flex; align-items: center; gap: 7px; margin: 0; }
-.tre-bal h3 i { flex: none; width: 7px; height: 7px; border-radius: 50%; }
-/* the tokens hang from the title: they start under its first letter, past the dot */
+.tre-bal h3 { margin: 0; }
+/* the tokens hang from the title: set in, and in white against its grey */
 .tre-bal dl > div:not(.tre-bal-sum) { padding-inline-start: 14px; }
+.tre-bal dl > div:not(.tre-bal-sum) dt { color: #fff; }
 .tre-bal dd button { margin: -5px -6px; padding: 5px 6px; border: 0; background: none; color: #fff; font: inherit; font-size: clamp(12px, 3.5vw, 14.5px); font-weight: 700; cursor: pointer; transition: color 0.15s; }
 .tre-bal dd button[aria-pressed="true"] { color: #a9b0ad; }
 @media (hover: hover) { .tre-bal dd button:hover { color: #43e397; } }
